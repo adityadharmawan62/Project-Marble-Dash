@@ -44,7 +44,6 @@ public class MarbleController : MonoBehaviour
 
             agent.updatePosition = false;
             agent.updateRotation = false;
-            agent.autoTraverseOffMeshLink = false;
         }
         else
         {
@@ -76,11 +75,6 @@ public class MarbleController : MonoBehaviour
             else
             {
                 moveDir = Vector2.zero;
-            }
-
-            if (agent.isOnOffMeshLink && IsGrounded())
-            {
-                jumpRequested = true;
             }
         }
     }

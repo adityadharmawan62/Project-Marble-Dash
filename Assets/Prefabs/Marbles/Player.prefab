@@ -101,7 +101,7 @@ SphereCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7595349809807280337}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 555416370f7d7014a9fa2929652f11ca, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -185,6 +185,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MarbleController
   isPlayer: 1
+  cameraTransform: {fileID: 0}
   moveForce: 10
   maxSpeed: 5
   jumpForce: 5
