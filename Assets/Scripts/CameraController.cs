@@ -17,19 +17,27 @@ public class CameraController : MonoBehaviour
     private float currentX = 0f;
     private float currentY = 20f; // Sudut awal agar sedikit menghadap ke bawah
 
+    private MarbleController playerController;
+
     private void Start()
     {
         // Menyembunyikan dan mengunci kursor mouse di tengah layar
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        // Mengambil referensi MarbleController dari target
+        if (target != null)
+        {
+            playerController = target.GetComponent<MarbleController>();
+        }
     }
 
     private void LateUpdate()
     {
-        if (target == null) return;
+        if (target == null || playerController == null) return;
 
-        // Membaca pergerakan mouse dari Input System baru
-        Vector2 mouseDelta = Mouse.current.delta.ReadValue();
+        // Membaca input rotasi kamera yang ditangkap oleh MarbleController (OnLook)
+        Vector2 mouseDelta = playerController.lookInput;
 
         currentX += mouseDelta.x * sensitivity * 0.1f;
         currentY -= mouseDelta.y * sensitivity * 0.1f;

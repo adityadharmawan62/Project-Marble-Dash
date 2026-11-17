@@ -22,6 +22,9 @@ public class MarbleController : MonoBehaviour
     [Header("Sistem Respawn")]
     public float fallThreshold = -10f; 
 
+    // Variabel untuk menyimpan input rotasi kamera yang akan dibaca CameraController
+    [HideInInspector] public Vector2 lookInput; 
+
     private Rigidbody rb;
     private Vector2 moveDir;
     private bool jumpRequested;
@@ -142,6 +145,7 @@ public class MarbleController : MonoBehaviour
         }
     }
 
+    // --- INPUT SYSTEM METHODS ---
     public void OnMove(InputValue value)
     {
         if (isPlayer) moveDir = value.Get<Vector2>();
@@ -150,5 +154,11 @@ public class MarbleController : MonoBehaviour
     public void OnJump(InputValue value)
     {
         if (isPlayer && value.isPressed) jumpRequested = true;
+    }
+
+    // Method baru untuk menangkap input pergeseran mouse
+    public void OnLook(InputValue value)
+    {
+        if (isPlayer) lookInput = value.Get<Vector2>();
     }
 }
