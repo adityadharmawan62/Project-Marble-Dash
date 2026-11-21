@@ -16,6 +16,11 @@ public class SkillItem : MonoBehaviour
                 other.GetComponent<MarbleController>().moveForce *= 2;
                 other.GetComponent<MarbleController>().maxSpeed *= 2;
             }
+
+            else if (itemName == ItemName.Freeze)
+            {
+                
+            }
         }
     }
 }
