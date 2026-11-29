@@ -4,17 +4,15 @@ using UnityEngine;
 public class FinishSystem : MonoBehaviour
 {
     [Header("UI References")]
-    [SerializeField] private GameObject finishUIPanel; // Panel UI utama yang akan muncul
+    [SerializeField] private GameObject finishUIPanel; // Panel UI utama yang akan muncul secara lokal
     [SerializeField] private Transform statsContainer;   // GameObject dengan Vertical Layout Group
     [SerializeField] private GameObject statPrefab;      // Prefab UI Stats
 
     private int currentRank = 1;
-    // Menggunakan HashSet agar objek yang sama tidak mentrigger garis finish lebih dari 1 kali
     private HashSet<GameObject> finishedObjects = new HashSet<GameObject>();
 
     private void Start()
     {
-        // Pastikan panel UI disembunyikan saat game dimulai
         if (finishUIPanel != null)
         {
             finishUIPanel.SetActive(false);
@@ -23,30 +21,38 @@ public class FinishSystem : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        // Memastikan objek belum pernah melewati garis finish sebelumnya
         if (!finishedObjects.Contains(other.gameObject))
         {
+            MarbleController marble = other.GetComponent<MarbleController>();
+            if (marble == null) return; // Abaikan objek selain Player/NPC
+
             finishedObjects.Add(other.gameObject);
 
-            // Spawn prefab UI ke dalam container
+            // Spawn prefab UI ke dalam container menggunakan nama GameObject yang sudah di-set
             SpawnStatUI(other.gameObject.name, currentRank);
             currentRank++;
 
-            // Jika objek yang masuk memiliki tag "Player", munculkan UI Finish
-            if (other.CompareTag("Player"))
+            if (other.CompareTag("Player") && marble.IsLocalControlled)
             {
-                finishUIPanel.SetActive(true);
+                if (finishUIPanel != null)
+                {
+                    finishUIPanel.SetActive(true);
+                }
+
+                // Buka kunci kursor mouse agar pemain bisa klik tombol di Finish UI
+                if (Camera.main != null && Camera.main.TryGetComponent(out CameraController camCtrl))
+                {
+                    camCtrl.UnlockCursor();
+                }
             }
         }
     }
 
     private void SpawnStatUI(string objectName, int rank)
     {
-        // Instantiate prefab dan jadikan statsContainer sebagai parent-nya
         GameObject newStat = Instantiate(statPrefab, statsContainer);
-        
-        // Ambil komponen StatItem dari prefab yang baru dibuat lalu set datanya
         StatItem statItem = newStat.GetComponent<StatItem>();
+
         if (statItem != null)
         {
             statItem.SetData(rank, objectName);

@@ -4,53 +4,91 @@ using UnityEngine.InputSystem;
 public class CameraController : MonoBehaviour
 {
     [Header("Target Follow")]
-    public Transform target; // Masukkan objek Bola Player ke sini
+    public Transform target; // Akan terisi otomatis oleh Player Lokal saat spawn
 
     [Header("Pengaturan Jarak & Mouse")]
-    public float distance = 5f; // Jarak kamera dari bola
-    public float sensitivity = 2f; // Kecepatan putar mouse
+    public float distance = 5f;
+    public float sensitivity = 2f;
     
     [Header("Batas Putaran Kamera (Y)")]
     public float minYAngle = -20f;
     public float maxYAngle = 80f;
 
     private float currentX = 0f;
-    private float currentY = 20f; // Sudut awal agar sedikit menghadap ke bawah
+    private float currentY = 20f;
 
     private MarbleController playerController;
 
     private void Start()
     {
-        // Menyembunyikan dan mengunci kursor mouse di tengah layar
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        LockCursor();
 
-        // Mengambil referensi MarbleController dari target
         if (target != null)
         {
-            playerController = target.GetComponent<MarbleController>();
+            SetTarget(target);
+        }
+        else
+        {
+            FindLocalPlayer();
         }
     }
 
     private void LateUpdate()
     {
-        if (target == null || playerController == null) return;
+        // Jika target belum ditemukan (misal jaringan Photon sedikit terlambat spawn), cari terus
+        if (target == null || playerController == null)
+        {
+            FindLocalPlayer();
+            return;
+        }
 
-        // Membaca input rotasi kamera yang ditangkap oleh MarbleController (OnLook)
+        // Hentikan rotasi kamera jika kursor sedang terbuka (misal saat panel Finish muncul)
+        if (Cursor.lockState != CursorLockMode.Locked) return;
+
         Vector2 mouseDelta = playerController.lookInput;
 
         currentX += mouseDelta.x * sensitivity * 0.1f;
         currentY -= mouseDelta.y * sensitivity * 0.1f;
-
-        // Batasi kamera agar tidak terbalik saat melihat ke atas/bawah
         currentY = Mathf.Clamp(currentY, minYAngle, maxYAngle);
 
-        // Hitung posisi dan rotasi baru
         Vector3 dir = new Vector3(0, 0, -distance);
         Quaternion rotation = Quaternion.Euler(currentY, currentX, 0);
 
-        // Terapkan ke kamera
         transform.position = target.position + rotation * dir;
         transform.LookAt(target.position);
+    }
+
+    public void SetTarget(Transform newTarget)
+    {
+        target = newTarget;
+        playerController = target.GetComponent<MarbleController>();
+        
+        // Samakan sudut awal kamera dengan arah hadap titik spawn
+        currentX = target.eulerAngles.y;
+    }
+
+    private void FindLocalPlayer()
+    {
+        MarbleController[] allMarbles = FindObjectsByType<MarbleController>(FindObjectsSortMode.None);
+        foreach (MarbleController marble in allMarbles)
+        {
+            if (marble.IsLocalControlled)
+            {
+                SetTarget(marble.transform);
+                break;
+            }
+        }
+    }
+
+    public void LockCursor()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
+    public void UnlockCursor()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 }

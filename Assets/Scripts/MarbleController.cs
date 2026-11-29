@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.AI;
+using Photon.Pun;
 
 public class MarbleController : MonoBehaviour
 {
@@ -20,19 +21,19 @@ public class MarbleController : MonoBehaviour
     public Transform finishLine;
 
     [Header("Lompat NPC lewat NavMeshLink")]
-    [SerializeField] private float npcJumpExtraHeight = 1f; // tinggi lengkung lompatan di atas titik tertinggi
-    [SerializeField] private float npcJumpTimeout = 3f;     // batas waktu lompatan sebelum dianggap selesai
+    [SerializeField] private float npcJumpExtraHeight = 1f;
+    [SerializeField] private float npcJumpTimeout = 3f;
 
     [Header("Sistem Respawn")]
     public float fallThreshold = -10f;
 
-    // Variabel untuk menyimpan input rotasi kamera yang akan dibaca CameraController
     [HideInInspector] public Vector2 lookInput;
 
     private Rigidbody rb;
     private Vector2 moveDir;
     private bool jumpRequested;
     private NavMeshAgent agent;
+    private PhotonView photonView;
 
     private Vector3 currentRespawnPosition;
     private int currentCheckpointIndex = -1;
@@ -44,47 +45,84 @@ public class MarbleController : MonoBehaviour
     private Vector3 jumpTarget;
     private float defaultLinearDamping;
 
+    // Mengecek apakah objek ini dikendalikan oleh klien lokal
+    public bool IsLocalControlled
+    {
+        get
+        {
+            if (!isPlayer) return false;
+            if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom && photonView != null)
+            {
+                return photonView.IsMine;
+            }
+            return true; // Mode Offline (AI)
+        }
+    }
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        photonView = GetComponent<PhotonView>();
         defaultLinearDamping = rb.linearDamping;
         currentRespawnPosition = transform.position;
 
         if (!isPlayer)
         {
             agent = GetComponent<NavMeshAgent>();
-
-            if (agent == null)
-                agent = gameObject.AddComponent<NavMeshAgent>();
+            if (agent == null) agent = gameObject.AddComponent<NavMeshAgent>();
 
             agent.updatePosition = false;
             agent.updateRotation = false;
-            agent.autoTraverseOffMeshLink = false; // lompatan ditangani manual lewat fisika
-        }
-        else
-        {
-            // Cari kamera utama otomatis jika belum di-set di Inspector
-            if (cameraTransform == null && Camera.main != null)
-            {
-                cameraTransform = Camera.main.transform;
-            }
+            agent.autoTraverseOffMeshLink = false;
         }
     }
 
     private void Start()
     {
+        // Setup khusus Mode Online (Photon PUN 2)
+        if (isPlayer && PhotonNetwork.IsConnected && PhotonNetwork.InRoom && photonView != null)
+        {
+            // 1. Ganti nama GameObject sesuai PlayerNameInputField milik pemilik bola ini
+            string ownerName = photonView.Owner.NickName;
+            gameObject.name = string.IsNullOrWhiteSpace(ownerName) ? "Player" : ownerName;
+
+            // 2. Jika ini BUKAN bola milik kita (pemain lawan), matikan input & fisika lokal
+            if (!photonView.IsMine)
+            {
+                rb.isKinematic = true; // Posisi digerakkan oleh PhotonTransformView
+                PlayerInput playerInput = GetComponent<PlayerInput>();
+                if (playerInput != null) playerInput.enabled = false;
+                return;
+            }
+        }
+
+        if (IsLocalControlled)
+        {
+            if (cameraTransform == null && Camera.main != null)
+            {
+                cameraTransform = Camera.main.transform;
+            }
+
+            if (cameraTransform != null && cameraTransform.TryGetComponent(out CameraController camCtrl))
+            {
+                camCtrl.SetTarget(transform);
+            }
+        }
+
         if (!isPlayer && agent != null && finishLine != null)
         {
-            agent.baseOffset = 0.5f; // samakan dengan radius bola
+            agent.baseOffset = 0.5f;
             agent.SetDestination(finishLine.position);
         }
     }
 
     private void Update()
     {
+        // Abaikan update logika jika ini adalah bola pemain lawan di jaringan
+        if (isPlayer && !IsLocalControlled) return;
+
         if (transform.position.y < fallThreshold) Respawn();
 
-        // Sedang melompat: hanya pantau pendaratan
         if (!isPlayer && agent != null && isJumpingLink)
         {
             HandleLinkJump();
@@ -95,14 +133,12 @@ public class MarbleController : MonoBehaviour
         {
             agent.nextPosition = transform.position;
 
-            // Agent sudah sampai di awal NavMeshLink -> lompat
             if (agent.isOnOffMeshLink)
             {
                 StartLinkJump();
                 return;
             }
 
-            // perbarui tujuan tiap 0.5 detik saja
             repathTimer -= Time.deltaTime;
             if (repathTimer <= 0f)
             {
@@ -124,37 +160,31 @@ public class MarbleController : MonoBehaviour
                     moveDir = Vector2.zero;
                 }
             }
-            // kalau masih pending, moveDir lama dipertahankan
         }
     }
 
     private void FixedUpdate()
     {
-        // Saat melompat, kecepatan sudah diatur sekali di StartLinkJump
+        // Abaikan fisika jika ini bola pemain lawan
+        if (isPlayer && !IsLocalControlled) return;
         if (isJumpingLink) return;
 
         Vector3 finalMoveDirection = Vector3.zero;
 
-        // Jika ini Player dan ada kamera
         if (isPlayer && cameraTransform != null)
         {
-            // Ambil arah depan dan kanan dari kamera
             Vector3 camForward = cameraTransform.forward;
             Vector3 camRight = cameraTransform.right;
 
-            // Ratakan di sumbu Y agar dorongan bola tidak terbang ke atas / menembus tanah
             camForward.y = 0f;
             camRight.y = 0f;
-
             camForward.Normalize();
             camRight.Normalize();
 
-            // Gabungkan arah kamera dengan input player (W/S untuk maju/mundur, A/D untuk kiri/kanan)
             finalMoveDirection = (camForward * moveDir.y + camRight * moveDir.x).normalized;
         }
         else
         {
-            // Untuk NPC atau jika tidak ada kamera, gunakan pergerakan global (X dan Z biasa)
             finalMoveDirection = new Vector3(moveDir.x, 0f, moveDir.y).normalized;
         }
 
@@ -163,7 +193,6 @@ public class MarbleController : MonoBehaviour
         if (horizontalVel.magnitude < maxSpeed)
             rb.AddForce(finalMoveDirection * moveForce, ForceMode.Acceleration);
 
-        // Lompat
         if (jumpRequested && IsGrounded())
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
 
@@ -176,10 +205,9 @@ public class MarbleController : MonoBehaviour
         OffMeshLinkData link = agent.currentOffMeshLinkData;
 
         Vector3 start = transform.position;
-        Vector3 end = link.endPos + Vector3.up * agent.baseOffset; // titik tengah bola di tujuan
+        Vector3 end = link.endPos + Vector3.up * agent.baseOffset;
         jumpTarget = end;
 
-        // Hitung kecepatan awal untuk lengkung lompatan (proyektil)
         float g = Mathf.Max(-Physics.gravity.y, 0.01f);
         float apex = Mathf.Max(start.y, end.y) + npcJumpExtraHeight;
 
@@ -194,7 +222,7 @@ public class MarbleController : MonoBehaviour
         Vector3 velocity = flat / totalTime;
         velocity.y = vy;
 
-        rb.linearDamping = 0f; // matikan damping agar lengkung lompatan tidak terpotong
+        rb.linearDamping = 0f;
         rb.linearVelocity = velocity;
 
         isJumpingLink = true;
@@ -259,17 +287,16 @@ public class MarbleController : MonoBehaviour
     // --- INPUT SYSTEM METHODS ---
     public void OnMove(InputValue value)
     {
-        if (isPlayer) moveDir = value.Get<Vector2>();
+        if (IsLocalControlled) moveDir = value.Get<Vector2>();
     }
 
     public void OnJump(InputValue value)
     {
-        if (isPlayer && value.isPressed) jumpRequested = true;
+        if (IsLocalControlled && value.isPressed) jumpRequested = true;
     }
 
-    // Method baru untuk menangkap input pergeseran mouse
     public void OnLook(InputValue value)
     {
-        if (isPlayer) lookInput = value.Get<Vector2>();
+        if (IsLocalControlled) lookInput = value.Get<Vector2>();
     }
 }
