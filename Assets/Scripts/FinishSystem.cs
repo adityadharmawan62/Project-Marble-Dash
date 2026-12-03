@@ -4,9 +4,32 @@ using UnityEngine.UI;
 using TMPro;
 using Photon.Pun;
 
+[System.Serializable]
+public class RankImageDatabase
+{
+    public Sprite rank1Sprite;      // Gambar untuk Juara 1
+    public Sprite rank2Sprite;      // Gambar untuk Juara 2
+    public Sprite rank3Sprite;      // Gambar untuk Juara 3
+    public Sprite otherRankSprite;  // Gambar untuk Peringkat 4 ke atas (selain 3 besar)
+
+    public Sprite GetSpriteByRank(int rank)
+    {
+        switch (rank)
+        {
+            case 1: return rank1Sprite;
+            case 2: return rank2Sprite;
+            case 3: return rank3Sprite;
+            default: return otherRankSprite;
+        }
+    }
+}
+
 [RequireComponent(typeof(PhotonView))]
 public class FinishSystem : MonoBehaviourPun
 {
+    [Header("=== DATABASE GAMBAR PERINGKAT ===")]
+    [SerializeField] private RankImageDatabase rankImageDatabase;
+
     [Header("=== UI PANEL LEVEL BIASA (LEVEL 1 & 2) ===")]
     [SerializeField] private GameObject winLosePanel;      // Panel hasil per level
     [SerializeField] private Transform rankContent;        // Transform parent dengan Vertical Layout Group
@@ -167,7 +190,8 @@ public class FinishSystem : MonoBehaviourPun
         GameObject newStat = Instantiate(playerStatsPrefab, rankContent);
         if (newStat.TryGetComponent(out PlayerStatsItem statItem))
         {
-            statItem.SetupStats(rank, playerName, finishTime, totalWins);
+            Sprite rankSprite = rankImageDatabase != null ? rankImageDatabase.GetSpriteByRank(rank) : null;
+            statItem.SetupStats(rank, playerName, finishTime, totalWins, rankSprite);
         }
     }
 

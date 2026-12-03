@@ -1,8 +1,15 @@
 using UnityEngine;
+using UnityEngine.UI; // <-- TAMBAHKAN INI UNTUK KOMPONEN IMAGE
 using TMPro;
 
 public class PlayerStatsItem : MonoBehaviour
 {
+    [Header("=== DATABASE GAMBAR PERINGKAT ===")]
+    [Tooltip("Komponen Image dari RankImgPrefab yang ada di dalam prefab ini")]
+    public Image rankIconImage;
+    [Tooltip("Database Sprite berdasarkan Rank:\nElement 0 = Rank 1 (Emas)\nElement 1 = Rank 2 (Perak)\nElement 2 = Rank 3 (Perunggu)\nElement 3 = Rank 4 ke atas (Selain 3 Besar)")]
+    public Sprite[] rankBadgeSprites;
+
     [Header("=== REFERENSI UI PREFAB ===")]
     [Tooltip("Teks di dalam RankImgPrefab untuk peringkat (1st, 2nd, 3rd, dst)")]
     public TMP_Text rankText;
@@ -17,24 +24,46 @@ public class PlayerStatsItem : MonoBehaviour
     [Tooltip("Prefab gambar simbol pemenang (mahkota/piala)")]
     public GameObject winnerImgPrefab;
 
-    public void SetupStats(int rank, string playerName, float finishTime, int totalWins)
+    public void SetupStats(int rank, string playerName, float finishTime, int totalWins, Sprite overrideRankSprite = null)
     {
+        // 1. Atur Gambar RankImgPrefab berdasarkan database
+        if (rankIconImage != null)
+        {
+            if (overrideRankSprite != null)
+            {
+                // Menggunakan sprite dari database FinishSystem jika diisi
+                rankIconImage.sprite = overrideRankSprite;
+            }
+            else if (rankBadgeSprites != null && rankBadgeSprites.Length > 0)
+            {
+                // Rank 1 -> index 0, Rank 2 -> index 1, Rank 3 -> index 2, Rank 4+ -> index 3 (elemen terakhir)
+                int spriteIndex = Mathf.Clamp(rank - 1, 0, rankBadgeSprites.Length - 1);
+                if (rankBadgeSprites[spriteIndex] != null)
+                {
+                    rankIconImage.sprite = rankBadgeSprites[spriteIndex];
+                }
+            }
+        }
+
+        // 2. Atur Teks Peringkat
         if (rankText != null)
         {
             rankText.text = FormatOrdinalRank(rank);
         }
 
+        // 3. Atur Nama Player
         if (playerNameText != null)
         {
             playerNameText.text = playerName;
         }
 
+        // 4. Atur Catatan Waktu
         if (timeText != null)
         {
             timeText.text = LevelGameManager.FormatRaceTime(finishTime);
         }
 
-        // Bersihkan WinnerContent terlebih dahulu
+        // 5. Bersihkan dan Spawn WinnerImg sebanyak total Juara 1
         if (winnerContent != null)
         {
             foreach (Transform child in winnerContent)
@@ -42,7 +71,6 @@ public class PlayerStatsItem : MonoBehaviour
                 Destroy(child.gameObject);
             }
 
-            // Spawn WinnerImg sebanyak jumlah total juara 1 dari level sebelumnya hingga saat ini
             if (totalWins > 0 && winnerImgPrefab != null)
             {
                 for (int i = 0; i < totalWins; i++)
