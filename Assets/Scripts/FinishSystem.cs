@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI; // <-- TAMBAHKAN INI
 using Photon.Pun;
 
 [RequireComponent(typeof(PhotonView))]
@@ -9,6 +10,7 @@ public class FinishSystem : MonoBehaviourPun
     [SerializeField] private GameObject winLosePanel;      // Panel UI utama yang muncul saat player lokal finish
     [SerializeField] private Transform rankContent;        // Transform parent dengan Vertical Layout Group
     [SerializeField] private GameObject playerStatsPrefab; // Prefab yang memiliki komponen PlayerStatsItem
+    [SerializeField] private Button mainMenuButton;        // <-- TOMBOL KEMBALI KE MAIN MENU
 
     private int currentRank = 1;
     private HashSet<string> finishedIdentifiers = new HashSet<string>();
@@ -18,6 +20,35 @@ public class FinishSystem : MonoBehaviourPun
         if (winLosePanel != null)
         {
             winLosePanel.SetActive(false);
+        }
+
+        // Daftarkan listener tombol secara otomatis
+        if (mainMenuButton != null)
+        {
+            mainMenuButton.onClick.RemoveAllListeners();
+            mainMenuButton.onClick.AddListener(OnMainMenuButtonClicked);
+        }
+    }
+
+    private void OnMainMenuButtonClicked()
+    {
+        // Nonaktifkan tombol agar tidak diklik berkali-kali saat proses LeaveRoom
+        if (mainMenuButton != null)
+        {
+            mainMenuButton.interactable = false;
+        }
+
+        if (LevelGameManager.Instance != null)
+        {
+            LevelGameManager.Instance.ReturnToMainMenu();
+        }
+        else
+        {
+            // Fallback jika LevelGameManager tidak ditemukan
+            if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
+                PhotonNetwork.LeaveRoom();
+            else
+                UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
         }
     }
 
@@ -30,7 +61,6 @@ public class FinishSystem : MonoBehaviourPun
         if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
         {
             PhotonView targetView = other.GetComponent<PhotonView>();
-            // Hanya pemilik bola lokal yang melaporkan bahwa dirinya telah menyentuh finish
             if (targetView != null && targetView.IsMine)
             {
                 string playerId = targetView.Owner.UserId ?? targetView.Owner.ActorNumber.ToString();
@@ -39,7 +69,6 @@ public class FinishSystem : MonoBehaviourPun
                 string playerName = string.IsNullOrWhiteSpace(targetView.Owner.NickName) ? "Player" : targetView.Owner.NickName;
                 float finishTime = LevelGameManager.Instance != null ? LevelGameManager.Instance.CurrentRaceTime : Time.timeSinceLevelLoad;
 
-                // Kirim data finish ke semua pemain di room agar urutan & waktu seragam
                 photonView.RPC(nameof(RPC_RecordPlayerFinish), RpcTarget.AllBuffered, playerId, playerName, finishTime);
 
                 ShowLocalWinLosePanel();
@@ -98,7 +127,6 @@ public class FinishSystem : MonoBehaviourPun
             winLosePanel.SetActive(true);
         }
 
-        // Buka kunci kursor mouse agar pemain bisa menekan tombol di WinLosePanel
         if (Camera.main != null && Camera.main.TryGetComponent(out CameraController camCtrl))
         {
             camCtrl.UnlockCursor();

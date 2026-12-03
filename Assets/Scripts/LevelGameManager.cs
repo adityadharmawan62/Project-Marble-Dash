@@ -3,6 +3,8 @@ using UnityEngine;
 using TMPro;
 using Photon.Pun;
 using Photon.Realtime;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement; // <-- TAMBAHKAN INI
 
 public class LevelGameManager : MonoBehaviourPunCallbacks
 {
@@ -18,12 +20,15 @@ public class LevelGameManager : MonoBehaviourPunCallbacks
     [Tooltip("Target garis finish untuk navigasi AI")]
     public Transform finishLineTransform;
 
-    [Header("=== UI TIMER BALAPAN ===")]
+    [Header("=== UI & SCENE ===")]
     [Tooltip("Teks UI untuk menampilkan waktu berjalan (Format: 0.00)")]
     public TMP_Text raceTimerText;
+    [Tooltip("Nama scene Main Menu Anda")]
+    public string mainMenuSceneName = "MainMenu"; // <-- SESUAIKAN NAMA SCENE DI INSPECTOR
 
     private float elapsedTime = 0f;
     private bool isRaceRunning = false;
+    private bool isReturningToMenu = false;
 
     public float CurrentRaceTime => elapsedTime;
 
@@ -51,12 +56,39 @@ public class LevelGameManager : MonoBehaviourPunCallbacks
         }
     }
 
-    /// <summary>
-    /// Format waktu: 0 (detik).00 (milidetik 2 digit) -> Contoh: 12.45
-    /// </summary>
     public static string FormatRaceTime(float timeInSeconds)
     {
         return timeInSeconds.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    // =========================================================
+    // FUNGSI KEMBALI KE MAIN MENU (ONLINE & OFFLINE)
+    // =========================================================
+    public void ReturnToMainMenu()
+    {
+        if (isReturningToMenu) return;
+        isReturningToMenu = true;
+
+        Time.timeScale = 1f; // Pastikan waktu berjalan normal jika sempat di-pause
+
+        if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
+        {
+            // Keluar dari room terlebih dahulu, pindah scene dilakukan di OnLeftRoom()
+            PhotonNetwork.LeaveRoom();
+        }
+        else
+        {
+            SceneManager.LoadScene(mainMenuSceneName);
+        }
+    }
+
+    public override void OnLeftRoom()
+    {
+        // Dipanggil otomatis setelah berhasil keluar dari Photon Room
+        if (isReturningToMenu)
+        {
+            SceneManager.LoadScene(mainMenuSceneName);
+        }
     }
 
     private void SpawnMarbles()
@@ -65,8 +97,6 @@ public class LevelGameManager : MonoBehaviourPunCallbacks
 
         if (!isAIMode && PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
         {
-            // === MODE PVP (MULTIPLAYER ONLINE) ===
-            // Tentukan indeks spawn berdasarkan urutan player di room agar tidak bertabrakan
             int spawnIndex = 0;
             Player[] players = PhotonNetwork.PlayerList;
             for (int i = 0; i < players.Length; i++)
@@ -80,7 +110,6 @@ public class LevelGameManager : MonoBehaviourPunCallbacks
 
             Transform chosenSpawn = spawnPoints[spawnIndex % spawnPoints.Length];
 
-            // Ambil indeks tipe kelereng yang dipilih di RoomPvp
             int marbleIndex = 0;
             if (PhotonNetwork.LocalPlayer.CustomProperties.TryGetValue(MainMenuManager.PREF_MARBLE_INDEX, out object val))
             {
@@ -94,12 +123,10 @@ public class LevelGameManager : MonoBehaviourPunCallbacks
             marbleIndex = Mathf.Clamp(marbleIndex, 0, marblePrefabNames.Length - 1);
             string prefabToSpawn = marblePrefabNames[marbleIndex];
 
-            // Spawn via PhotonNetwork (Prefab WAJIB berada di dalam folder Assets/Resources/)
             PhotonNetwork.Instantiate(prefabToSpawn, chosenSpawn.position, chosenSpawn.rotation);
         }
         else
         {
-            // === MODE AI (OFFLINE / LOKAL) ===
             int playerMarbleIndex = PlayerPrefs.GetInt(MainMenuManager.PREF_MARBLE_INDEX, 0);
             playerMarbleIndex = Mathf.Clamp(playerMarbleIndex, 0, marblePrefabNames.Length - 1);
 
@@ -110,7 +137,6 @@ public class LevelGameManager : MonoBehaviourPunCallbacks
                 pObj.name = PlayerPrefs.GetString(MainMenuManager.PREF_PLAYER_NAME, "Player");
             }
 
-            // Spawn AI1 .. AIx
             int aiCount = PlayerPrefs.GetInt(MainMenuManager.PREF_AI_COUNT, 1);
             for (int i = 1; i <= aiCount; i++)
             {

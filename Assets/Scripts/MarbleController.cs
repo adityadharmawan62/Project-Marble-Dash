@@ -73,16 +73,6 @@ public class MarbleController : MonoBehaviour
         photonView = GetComponent<PhotonView>();
         defaultLinearDamping = rb.linearDamping;
         currentRespawnPosition = transform.position;
-
-        if (!isPlayer)
-        {
-            agent = GetComponent<NavMeshAgent>();
-            if (agent == null) agent = gameObject.AddComponent<NavMeshAgent>();
-
-            agent.updatePosition = false;
-            agent.updateRotation = false;
-            agent.autoTraverseOffMeshLink = false;
-        }
     }
 
     private void Start()
@@ -92,14 +82,12 @@ public class MarbleController : MonoBehaviour
         // Setup khusus Mode Online (Photon PUN 2)
         if (isPlayer && PhotonNetwork.IsConnected && PhotonNetwork.InRoom && photonView != null)
         {
-            // 1. Ganti nama GameObject sesuai PlayerNameInputField milik pemilik bola ini
             string ownerName = photonView.Owner.NickName;
             gameObject.name = string.IsNullOrWhiteSpace(ownerName) ? "Player" : ownerName;
 
-            // 2. Jika ini BUKAN bola milik kita (pemain lawan), matikan input & fisika lokal
             if (!photonView.IsMine)
             {
-                rb.isKinematic = true; // Posisi digerakkan oleh PhotonTransformView
+                rb.isKinematic = true;
                 PlayerInput playerInput = GetComponent<PlayerInput>();
                 if (playerInput != null) playerInput.enabled = false;
                 return;
@@ -119,9 +107,43 @@ public class MarbleController : MonoBehaviour
             }
         }
 
-        if (!isPlayer && agent != null && finishLine != null)
+        // Inisialisasi NPC dipindahkan ke Start() setelah isPlayer & finishLine di-set oleh LevelGameManager
+        if (!isPlayer)
         {
-            agent.baseOffset = 0.5f;
+            InitializeNPC();
+        }
+    }
+
+    public void InitializeNPC()
+    {
+        isPlayer = false;
+
+        PlayerInput playerInput = GetComponent<PlayerInput>();
+        if (playerInput != null) playerInput.enabled = false;
+
+        agent = GetComponent<NavMeshAgent>();
+        if (agent == null) agent = gameObject.AddComponent<NavMeshAgent>();
+
+        agent.updatePosition = false;
+        agent.updateRotation = false;
+        agent.autoTraverseOffMeshLink = false;
+        agent.baseOffset = 0f; // Ubah dari ballRadius (0.5f) menjadi 0f!
+        agent.speed = maxSpeed;
+
+        // Cari permukaan NavMesh tepat di bawah bagian dasar bola
+        Vector3 groundCheckPos = transform.position - Vector3.up * ballRadius;
+        if (NavMesh.SamplePosition(groundCheckPos, out NavMeshHit hit, 10f, NavMesh.AllAreas))
+        {
+            agent.Warp(hit.position);
+        }
+        else
+        {
+            Debug.LogError($"[MarbleController] Tidak ditemukan NavMesh di sekitar {groundCheckPos}!");
+            return;
+        }
+
+        if (agent.isOnNavMesh && finishLine != null)
+        {
             agent.SetDestination(finishLine.position);
         }
     }
@@ -141,9 +163,22 @@ public class MarbleController : MonoBehaviour
             return;
         }
 
-        if (!isPlayer && finishLine != null && agent != null && agent.isOnNavMesh)
+        if (!isPlayer && finishLine != null && agent != null)
         {
-            agent.nextPosition = transform.position;
+            Vector3 bottomOfBall = transform.position - Vector3.up * ballRadius;
+
+            if (!agent.isOnNavMesh)
+            {
+                if (NavMesh.SamplePosition(bottomOfBall, out NavMeshHit hit, 5f, NavMesh.AllAreas))
+                {
+                    agent.Warp(hit.position);
+                    agent.SetDestination(finishLine.position);
+                }
+                return;
+            }
+
+            // Sinkronkan nextPosition dengan bagian bawah bola (menyentuh lantai NavMesh biru)
+            agent.nextPosition = bottomOfBall;
 
             if (agent.isOnOffMeshLink)
             {

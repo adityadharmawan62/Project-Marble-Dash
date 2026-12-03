@@ -11,7 +11,8 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
 {
     [Header("=== KONFIGURASI SCENE & PREFAB ===")]
     [Tooltip("Nama scene level 1 yang akan diload")]
-    public string level1SceneName = "Level 1";
+    public string level1SceneAIMode = "Level 1";
+    public string level1ScenePVPMode = "Level 1";
     [Tooltip("Prefab item player di dalam list room (harus punya komponen TMP_Text)")]
     public GameObject playerRoomPrefab;
 
@@ -31,6 +32,12 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
     public GameObject optionPanel;
     public GameObject creditPanel;
     public GameObject exitPanel;
+
+    [Header("=== OPTION PANEL UI (AUDIO) ===")]
+    [Tooltip("Slider untuk mengatur volume suara (Min Value: 0, Max Value: 1)")]
+    public Slider soundVolumeSlider;
+    [Tooltip("Opsional: Teks persentase volume (misal: 100%)")]
+    public TMP_Text volumePercentageText;
 
     [Header("=== TOMBOL CLOSE PANEL ===")]
     public Button closeOptionBtn;
@@ -60,7 +67,7 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
 
     [Header("=== DATA KELERENG (MARBLE) ===")]
     [Tooltip("Masukkan 3 Sprite gambar kelereng secara berurutan")]
-    public Sprite[] marbleSprites; // Index 0 = Marble 1, Index 1 = Marble 2, Index 2 = Marble 3
+    public Sprite[] marbleSprites; 
 
     // Variabel Internal
     private int currentMarbleIndex = 0;
@@ -68,19 +75,21 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
     private int currentMaxPlayers = 2;
     private bool isConnectedToMaster = false;
 
-    // Key untuk menyimpan data ke Level 1
+    // Key untuk menyimpan data ke PlayerPrefs
     public const string PREF_PLAYER_NAME = "PlayerName";
     public const string PREF_MARBLE_INDEX = "SelectedMarble";
     public const string PREF_IS_AI_MODE = "IsAIMode";
     public const string PREF_AI_COUNT = "AICount";
+    public const string PREF_SOUND_VOLUME = "SoundVolume";
 
     private void Start()
     {
         // Sinkronisasi scene otomatis untuk Photon PUN 2
         PhotonNetwork.AutomaticallySyncScene = true;
 
-        // Inisialisasi Awal UI
+        // Inisialisasi Awal UI & Audio
         InitializeUI();
+        InitializeAudioSlider();
         SetupListeners();
 
         // Koneksi ke Photon Server di background saat menu dibuka
@@ -122,10 +131,32 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
         CloseAllPanels();
     }
 
+    private void InitializeAudioSlider()
+    {
+        if (soundVolumeSlider == null) return;
+
+        // Pastikan rentang slider 0 hingga 1
+        soundVolumeSlider.minValue = 0f;
+        soundVolumeSlider.maxValue = 1f;
+
+        // Ambil nilai default dari AudioManager atau PlayerPrefs
+        float defaultVol = AudioManager.instance != null ? AudioManager.instance.GetBGMVolume() : 1f;
+        float savedVolume = PlayerPrefs.GetFloat(PREF_SOUND_VOLUME, defaultVol);
+
+        soundVolumeSlider.value = savedVolume;
+        ApplySoundVolume(savedVolume);
+    }
+
     private void SetupListeners()
     {
         // Input Nama
         playerNameInput.onValueChanged.AddListener(OnPlayerNameChanged);
+
+        // Slider Volume Suara
+        if (soundVolumeSlider != null)
+        {
+            soundVolumeSlider.onValueChanged.AddListener(OnSoundVolumeChanged);
+        }
 
         // Tombol Menu Utama -> Semua menutup panel lain secara otomatis sebelum membuka panel target
         aiBtn.onClick.AddListener(OpenRoomAI);
@@ -182,6 +213,29 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
     {
         CloseAllPanels();
     }
+
+    #region === PENGATURAN VOLUME SUARA ===
+
+    private void OnSoundVolumeChanged(float value)
+    {
+        ApplySoundVolume(value);
+        PlayerPrefs.SetFloat(PREF_SOUND_VOLUME, value);
+    }
+
+    private void ApplySoundVolume(float volume)
+    {
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.SetSoundVolume(volume);
+        }
+
+        if (volumePercentageText != null)
+        {
+            volumePercentageText.text = Mathf.RoundToInt(volume * 100f) + "%";
+        }
+    }
+
+    #endregion
 
     #region === NAMA PLAYER & KUSTOMISASI MARBLE ===
 
@@ -291,7 +345,7 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
             PhotonNetwork.Disconnect();
         }
 
-        SceneManager.LoadScene(level1SceneName);
+        SceneManager.LoadScene(level1SceneAIMode);
     }
 
     #endregion
@@ -398,7 +452,7 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
         PhotonNetwork.CurrentRoom.IsVisible = false;
 
         // Pindah ke Level 1 untuk semua pemain di room
-        PhotonNetwork.LoadLevel(level1SceneName);
+        PhotonNetwork.LoadLevel(level1ScenePVPMode);
     }
 
     private void LeavePvpRoom()

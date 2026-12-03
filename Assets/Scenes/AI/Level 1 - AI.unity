@@ -3084,7 +3084,7 @@ MonoBehaviour:
   - Marble 1
   - Marble 2
   - Marble 3
-  aiMarblePrefab: {fileID: 3446539024706800896, guid: f70f0470b09548f4c806323557c1f0aa, type: 3}
+  aiMarblePrefab: {fileID: 5156105317759391412, guid: ac1f9248e8eceaf4a99a03e553ad8af1, type: 3}
   spawnPoints:
   - {fileID: 602642314}
   - {fileID: 2006023747}
