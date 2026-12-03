@@ -1327,7 +1327,7 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.083333336
+  m_VoxelSize: 0.033333335
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: 2255ecd8dca42514ba98a5d45f92bf89, type: 2}
   m_BuildHeightMesh: 0
@@ -1522,6 +1522,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2632373727308408933, guid: 2c38b617a8ae65f43894f8213e6581fb, type: 3}
+      propertyPath: sceneViewId
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2748576393706493121, guid: 2c38b617a8ae65f43894f8213e6581fb, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.42
@@ -1888,6 +1892,7 @@ GameObject:
   - component: {fileID: 1040325463}
   - component: {fileID: 1040325462}
   - component: {fileID: 1040325466}
+  - component: {fileID: 1040325467}
   m_Layer: 0
   m_Name: FinishLine
   m_TagString: Untagged
@@ -1999,9 +2004,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89979cf490f73654b9619a9fcac8784e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FinishSystem
-  finishUIPanel: {fileID: 1070603600}
-  statsContainer: {fileID: 317953947}
-  statPrefab: {fileID: 4977297345337521818, guid: 2796c10d5ab51bb4a8755122de8ec3e6, type: 3}
+  winLosePanel: {fileID: 0}
+  rankContent: {fileID: 0}
+  playerStatsPrefab: {fileID: 0}
+--- !u!114 &1040325467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1040325461}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonView
+  ObservedComponentsFoldoutOpen: 1
+  Group: 0
+  prefixField: -1
+  Synchronization: 3
+  OwnershipTransfer: 0
+  observableSearch: 2
+  ObservedComponents: []
+  sceneViewId: 1
+  InstantiationId: 0
+  isRuntimeInstantiated: 0
 --- !u!4 &1060946691 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2748576393706493121, guid: 2c38b617a8ae65f43894f8213e6581fb, type: 3}

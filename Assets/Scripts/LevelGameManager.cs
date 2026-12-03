@@ -1,52 +1,132 @@
+using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 using Photon.Pun;
+using Photon.Realtime;
 
-public class LevelGameManager : MonoBehaviour
+public class LevelGameManager : MonoBehaviourPunCallbacks
 {
-    [Header("Spawn Settings")]
-    [Tooltip("Masukkan prefab Player yang berada di dalam folder Assets/Resources")]
-    [SerializeField] private GameObject playerPrefab;
-    
-    [Tooltip("Titik-titik spawn untuk pemain (Index 0 untuk AI/Host, Index 1-7 untuk Player lain)")]
-    [SerializeField] private Transform[] spawnPoints;
+    public static LevelGameManager Instance { get; private set; }
 
-    [Header("Mode AI Settings")]
-    [Tooltip("Parent yang berisi semua objek NPC/AI di scene (akan otomatis dimatikan saat mode PvP)")]
-    [SerializeField] private GameObject npcContainer;
+    [Header("=== KONFIGURASI SPAWN ===")]
+    [Tooltip("Masukkan nama prefab kelereng yang ada di folder Resources (Urutan: Marble 1, Marble 2, Marble 3)")]
+    public string[] marblePrefabNames = { "Marble 1", "Marble 2", "Marble 3" };
+    [Tooltip("Prefab AI untuk mode offline (AI1, AI2, dst)")]
+    public GameObject aiMarblePrefab;
+    [Tooltip("Titik spawn berurutan (minimal 6 titik untuk 6 player)")]
+    public Transform[] spawnPoints;
+    [Tooltip("Target garis finish untuk navigasi AI")]
+    public Transform finishLineTransform;
+
+    [Header("=== UI TIMER BALAPAN ===")]
+    [Tooltip("Teks UI untuk menampilkan waktu berjalan (Format: 0.00)")]
+    public TMP_Text raceTimerText;
+
+    private float elapsedTime = 0f;
+    private bool isRaceRunning = false;
+
+    public float CurrentRaceTime => elapsedTime;
+
+    private void Awake()
+    {
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject);
+    }
 
     private void Start()
     {
-        if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
+        SpawnMarbles();
+        isRaceRunning = true;
+    }
+
+    private void Update()
+    {
+        if (!isRaceRunning) return;
+
+        elapsedTime += Time.deltaTime;
+
+        if (raceTimerText != null)
         {
-            // MODE PVP (ONLINE)
-            if (npcContainer != null) npcContainer.SetActive(false);
-            SpawnOnlinePlayer();
+            raceTimerText.text = FormatRaceTime(elapsedTime);
+        }
+    }
+
+    /// <summary>
+    /// Format waktu: 0 (detik).00 (milidetik 2 digit) -> Contoh: 12.45
+    /// </summary>
+    public static string FormatRaceTime(float timeInSeconds)
+    {
+        return timeInSeconds.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    private void SpawnMarbles()
+    {
+        bool isAIMode = PlayerPrefs.GetInt(MainMenuManager.PREF_IS_AI_MODE, 0) == 1;
+
+        if (!isAIMode && PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
+        {
+            // === MODE PVP (MULTIPLAYER ONLINE) ===
+            // Tentukan indeks spawn berdasarkan urutan player di room agar tidak bertabrakan
+            int spawnIndex = 0;
+            Player[] players = PhotonNetwork.PlayerList;
+            for (int i = 0; i < players.Length; i++)
+            {
+                if (players[i] == PhotonNetwork.LocalPlayer)
+                {
+                    spawnIndex = i;
+                    break;
+                }
+            }
+
+            Transform chosenSpawn = spawnPoints[spawnIndex % spawnPoints.Length];
+
+            // Ambil indeks tipe kelereng yang dipilih di RoomPvp
+            int marbleIndex = 0;
+            if (PhotonNetwork.LocalPlayer.CustomProperties.TryGetValue(MainMenuManager.PREF_MARBLE_INDEX, out object val))
+            {
+                marbleIndex = (int)val;
+            }
+            else
+            {
+                marbleIndex = PlayerPrefs.GetInt(MainMenuManager.PREF_MARBLE_INDEX, 0);
+            }
+
+            marbleIndex = Mathf.Clamp(marbleIndex, 0, marblePrefabNames.Length - 1);
+            string prefabToSpawn = marblePrefabNames[marbleIndex];
+
+            // Spawn via PhotonNetwork (Prefab WAJIB berada di dalam folder Assets/Resources/)
+            PhotonNetwork.Instantiate(prefabToSpawn, chosenSpawn.position, chosenSpawn.rotation);
         }
         else
         {
-            // MODE AI (OFFLINE)
-            if (npcContainer != null) npcContainer.SetActive(true);
-            SpawnOfflinePlayer();
+            // === MODE AI (OFFLINE / LOKAL) ===
+            int playerMarbleIndex = PlayerPrefs.GetInt(MainMenuManager.PREF_MARBLE_INDEX, 0);
+            playerMarbleIndex = Mathf.Clamp(playerMarbleIndex, 0, marblePrefabNames.Length - 1);
+
+            GameObject localPrefab = Resources.Load<GameObject>(marblePrefabNames[playerMarbleIndex]);
+            if (localPrefab != null && spawnPoints.Length > 0)
+            {
+                GameObject pObj = Instantiate(localPrefab, spawnPoints[0].position, spawnPoints[0].rotation);
+                pObj.name = PlayerPrefs.GetString(MainMenuManager.PREF_PLAYER_NAME, "Player");
+            }
+
+            // Spawn AI1 .. AIx
+            int aiCount = PlayerPrefs.GetInt(MainMenuManager.PREF_AI_COUNT, 1);
+            for (int i = 1; i <= aiCount; i++)
+            {
+                if (aiMarblePrefab != null && spawnPoints.Length > 0)
+                {
+                    Transform aiSpawn = spawnPoints[i % spawnPoints.Length];
+                    GameObject aiObj = Instantiate(aiMarblePrefab, aiSpawn.position, aiSpawn.rotation);
+                    aiObj.name = "AI" + i;
+
+                    if (aiObj.TryGetComponent(out MarbleController ctrl))
+                    {
+                        ctrl.isPlayer = false;
+                        ctrl.finishLine = finishLineTransform;
+                    }
+                }
+            }
         }
-    }
-
-    private void SpawnOnlinePlayer()
-    {
-        // Tentukan titik spawn berdasarkan urutan masuk room (ActorNumber) agar tidak bertumpuk
-        int actorIndex = (PhotonNetwork.LocalPlayer.ActorNumber - 1) % spawnPoints.Length;
-        Transform targetSpawn = spawnPoints[actorIndex];
-
-        // Prefab wajib berada di dalam folder "Resources" untuk PhotonNetwork.Instantiate
-        PhotonNetwork.Instantiate(playerPrefab.name, targetSpawn.position, targetSpawn.rotation);
-    }
-
-    private void SpawnOfflinePlayer()
-    {
-        Transform targetSpawn = spawnPoints[0];
-        GameObject localPlayer = Instantiate(playerPrefab, targetSpawn.position, targetSpawn.rotation);
-
-        // Set nama GameObject dari PlayerPrefs yang diisi di Main Menu
-        string savedName = PlayerPrefs.GetString("PlayerName", "Player");
-        localPlayer.name = string.IsNullOrWhiteSpace(savedName) ? "Player" : savedName;
     }
 }

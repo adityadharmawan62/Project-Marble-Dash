@@ -2,228 +2,336 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using TMPro; // Pastikan menggunakan TextMeshPro
+using TMPro; // Menggunakan TextMeshPro (Standar UI Unity Modern)
 using Photon.Pun;
 using Photon.Realtime;
+using ExitGames.Client.Photon;
 
 public class MainMenuManager : MonoBehaviourPunCallbacks
 {
-    public static MainMenuManager Instance;
+    [Header("=== KONFIGURASI SCENE & PREFAB ===")]
+    [Tooltip("Nama scene level 1 yang akan diload")]
+    public string level1SceneName = "Level 1";
+    [Tooltip("Prefab item player di dalam list room (harus punya komponen TMP_Text)")]
+    public GameObject playerRoomPrefab;
 
-    [Header("Scene Settings")]
-    [SerializeField] private string level1SceneName = "Level 1";
+    [Header("=== MAIN MENU UI ===")]
+    public TMP_InputField playerNameInput;
+    public Button aiBtn;
+    public Button buatRoomBtn;
+    public Button joinRoomBtn;
+    public Button optionBtn;
+    public Button creditBtn;
+    public Button exitBtn;
 
-    [Header("Main Menu UI")]
-    [SerializeField] private TMP_InputField playerNameInputField;
-    [SerializeField] private Button playButton;
-    [SerializeField] private Button optionButton;
-    [SerializeField] private Button creditButton;
-    [SerializeField] private Button quitButton;
+    [Header("=== PANEL UTAMA & POPUP ===")]
+    public GameObject roomAIPanel;
+    public GameObject roomPvpPanel;
+    public GameObject searchRoomPanel;
+    public GameObject optionPanel;
+    public GameObject creditPanel;
+    public GameObject exitPanel;
 
-    [Header("Panels")]
-    [SerializeField] private GameObject selectModePanel;
-    [SerializeField] private GameObject pvpPanel;
-    [SerializeField] private GameObject createRoomPanel;
-    [SerializeField] private GameObject joinRoomPanel;
-    [SerializeField] private GameObject roomPanel;
-    [SerializeField] private GameObject optionPanel;
-    [SerializeField] private GameObject creditPanel;
+    [Header("=== TOMBOL CLOSE PANEL ===")]
+    public Button closeOptionBtn;
+    public Button closeCreditBtn;
+    public Button closeExitBtn;
+    public Button confirmExitAppBtn; // Opsional: Tombol "Yes" di dalam ExitPanel
+    public Button leaveRoomAIBtn;    // Tombol kembali dari RoomAI
+    public Button leaveRoomPvpBtn;   // Tombol kembali dari RoomPvp
 
-    [Header("Select Mode Panel Buttons")]
-    [SerializeField] private Button selectModeBackBtn;
-    [SerializeField] private Button aiBtn;
-    [SerializeField] private Button pvpBtn;
+    [Header("=== ROOM AI UI ===")]
+    public Transform aiPlayerListContainer; // Tempat spawn PlayerRoomPrefab di RoomAI
+    public Image aiMarbleImg;
+    public TMP_Text aiMarbleTypeText;
+    public Button aiPrevBtn;
+    public Button aiNextBtn;
+    public TMP_Dropdown maxAIDropdown;
+    public Button aiStartBtn;
 
-    [Header("PvP Panel Buttons")]
-    [SerializeField] private Button pvpBackBtn;
-    [SerializeField] private Button createRoomBtn;
-    [SerializeField] private Button joinRoomBtn;
+    [Header("=== ROOM PVP UI ===")]
+    public Transform pvpPlayerListContainer; // Tempat spawn PlayerRoomPrefab di RoomPvp
+    public Image pvpMarbleImg;
+    public TMP_Text pvpMarbleTypeText;
+    public Button pvpPrevBtn;
+    public Button pvpNextBtn;
+    public TMP_Dropdown maxPlayerDropdown;
+    public Button pvpStartBtn;
 
-    [Header("Create Room Panel UI")]
-    [SerializeField] private TMP_InputField roomNameInputField;
-    [SerializeField] private TMP_InputField maxPlayerInputField;
-    [SerializeField] private Button createBtn;
-    [SerializeField] private Button cancelCreateBtn;
+    [Header("=== DATA KELERENG (MARBLE) ===")]
+    [Tooltip("Masukkan 3 Sprite gambar kelereng secara berurutan")]
+    public Sprite[] marbleSprites; // Index 0 = Marble 1, Index 1 = Marble 2, Index 2 = Marble 3
 
-    [Header("Join Room Panel UI")]
-    [SerializeField] private Button joinRoomBackBtn;
-    [SerializeField] private Transform roomListContent; // Content dari ScrollView List Room
-    [SerializeField] private GameObject listRoomPrefab;
+    // Variabel Internal
+    private int currentMarbleIndex = 0;
+    private int currentMaxAI = 1;
+    private int currentMaxPlayers = 2;
+    private bool isConnectedToMaster = false;
 
-    [Header("Room Panel UI")]
-    [SerializeField] private Transform playerListContent; // Content/Parent untuk List Player
-    [SerializeField] private GameObject listPlayerPrefab;
-    [SerializeField] private Button roomPlayBtn;
-    [SerializeField] private Button roomExitBtn;
-
-    [Header("Option & Credit Buttons")]
-    [SerializeField] private Button optionCloseBtn;
-    [SerializeField] private Button creditCloseBtn;
-
-    // Menyimpan daftar prefab yang sedang aktif agar mudah di-update
-    private Dictionary<string, GameObject> roomListItems = new Dictionary<string, GameObject>();
-    private Dictionary<int, GameObject> playerListItems = new Dictionary<int, GameObject>();
-
-    private void Awake()
-    {
-        if (Instance == null) Instance = this;
-        else Destroy(gameObject);
-    }
+    // Key untuk menyimpan data ke Level 1
+    public const string PREF_PLAYER_NAME = "PlayerName";
+    public const string PREF_MARBLE_INDEX = "SelectedMarble";
+    public const string PREF_IS_AI_MODE = "IsAIMode";
+    public const string PREF_AI_COUNT = "AICount";
 
     private void Start()
     {
-        // Penting: Agar saat MasterClient pindah scene, semua client ikut pindah
+        // Sinkronisasi scene otomatis untuk Photon PUN 2
         PhotonNetwork.AutomaticallySyncScene = true;
 
-        // Batasan input karakter sesuai spesifikasi
-        roomNameInputField.characterLimit = 10;
-        maxPlayerInputField.contentType = TMP_InputField.ContentType.IntegerNumber;
+        // Inisialisasi Awal UI
+        InitializeUI();
+        SetupListeners();
 
-        // Set default nama jika kosong atau load dari PlayerPrefs
-        string savedName = PlayerPrefs.GetString("PlayerName", "");
-        playerNameInputField.text = savedName;
-        UpdatePlayerNickname(savedName);
-
-        // Setup Listener InputField & Buttons
-        SetupUIListeners();
-        CloseAllPanels();
-
-        // Koneksi awal ke Photon Server
+        // Koneksi ke Photon Server di background saat menu dibuka
         if (!PhotonNetwork.IsConnected)
         {
             PhotonNetwork.ConnectUsingSettings();
         }
-    }
-
-    private void SetupUIListeners()
-    {
-        // Input Nama Pemain
-        playerNameInputField.onValueChanged.AddListener(UpdatePlayerNickname);
-
-        // Main Menu
-        playButton.onClick.AddListener(() => OpenPanel(selectModePanel));
-        optionButton.onClick.AddListener(() => OpenPanel(optionPanel));
-        creditButton.onClick.AddListener(() => OpenPanel(creditPanel));
-        quitButton.onClick.AddListener(QuitGame);
-
-        // Select Mode Panel
-        selectModeBackBtn.onClick.AddListener(() => ClosePanel(selectModePanel));
-        aiBtn.onClick.AddListener(StartAIMode);
-        pvpBtn.onClick.AddListener(OnPvPButtonClicked);
-
-        // PvP Panel
-        pvpBackBtn.onClick.AddListener(() => SwitchPanel(pvpPanel, selectModePanel));
-        createRoomBtn.onClick.AddListener(() => SwitchPanel(pvpPanel, createRoomPanel));
-        joinRoomBtn.onClick.AddListener(() => SwitchPanel(pvpPanel, joinRoomPanel));
-
-        // Create Room Panel
-        createBtn.onClick.AddListener(CreateRoom);
-        cancelCreateBtn.onClick.AddListener(() => SwitchPanel(createRoomPanel, pvpPanel));
-
-        // Join Room Panel
-        joinRoomBackBtn.onClick.AddListener(() => SwitchPanel(joinRoomPanel, pvpPanel));
-
-        // Room Panel
-        roomPlayBtn.onClick.AddListener(StartOnlineGame);
-        roomExitBtn.onClick.AddListener(LeaveRoom);
-
-        // Option & Credit Close
-        optionCloseBtn.onClick.AddListener(() => ClosePanel(optionPanel));
-        creditCloseBtn.onClick.AddListener(() => ClosePanel(creditPanel));
-    }
-
-    #region UI Navigation Helpers
-    private void CloseAllPanels()
-    {
-        selectModePanel.SetActive(false);
-        pvpPanel.SetActive(false);
-        createRoomPanel.SetActive(false);
-        joinRoomPanel.SetActive(false);
-        roomPanel.SetActive(false);
-        optionPanel.SetActive(false);
-        creditPanel.SetActive(false);
-    }
-
-    private void OpenPanel(GameObject panel) => panel.SetActive(true);
-    private void ClosePanel(GameObject panel) => panel.SetActive(false);
-
-    private void SwitchPanel(GameObject panelToClose, GameObject panelToOpen)
-    {
-        panelToClose.SetActive(false);
-        panelToOpen.SetActive(true);
-    }
-    #endregion
-
-    #region Core Menu Functions
-    private void UpdatePlayerNickname(string inputName)
-    {
-        if (string.IsNullOrWhiteSpace(inputName))
-        {
-            PhotonNetwork.NickName = "Player";
-        }
         else
         {
-            PhotonNetwork.NickName = inputName;
+            isConnectedToMaster = true;
         }
-        PlayerPrefs.SetString("PlayerName", inputName);
     }
 
-    private void StartAIMode()
+    private void InitializeUI()
     {
-        // Putuskan koneksi atau masuk mode offline sebelum load scene AI
+        // Set nama default jika kosong
+        string savedName = PlayerPrefs.GetString(PREF_PLAYER_NAME, "Player_" + Random.Range(100, 999));
+        playerNameInput.text = savedName;
+        PhotonNetwork.NickName = savedName;
+
+        // Setup Dropdown Max AI (1 sampai 5)
+        maxAIDropdown.ClearOptions();
+        List<string> aiOptions = new List<string> { "1 AI", "2 AI", "3 AI", "4 AI", "5 AI" };
+        maxAIDropdown.AddOptions(aiOptions);
+        maxAIDropdown.value = 0; // Default 1 AI
+        currentMaxAI = 1;
+
+        // Setup Dropdown Max Player PvP (2 sampai 6)
+        maxPlayerDropdown.ClearOptions();
+        List<string> playerOptions = new List<string> { "2 Players", "3 Players", "4 Players", "5 Players", "6 Players" };
+        maxPlayerDropdown.AddOptions(playerOptions);
+        maxPlayerDropdown.value = 0; // Default 2 Players
+        currentMaxPlayers = 2;
+
+        // Update tampilan Marble awal
+        UpdateMarbleDisplay();
+
+        // Pastikan semua panel tertutup di awal
+        CloseAllPanels();
+    }
+
+    private void SetupListeners()
+    {
+        // Input Nama
+        playerNameInput.onValueChanged.AddListener(OnPlayerNameChanged);
+
+        // Tombol Menu Utama -> Semua menutup panel lain secara otomatis sebelum membuka panel target
+        aiBtn.onClick.AddListener(OpenRoomAI);
+        buatRoomBtn.onClick.AddListener(CreatePvpRoom);
+        joinRoomBtn.onClick.AddListener(JoinPvpRoom);
+        optionBtn.onClick.AddListener(() => ShowOnlyPanel(optionPanel));
+        creditBtn.onClick.AddListener(() => ShowOnlyPanel(creditPanel));
+        exitBtn.onClick.AddListener(() => ShowOnlyPanel(exitPanel));
+
+        // Tombol Close Popup
+        closeOptionBtn.onClick.AddListener(() => optionPanel.SetActive(false));
+        closeCreditBtn.onClick.AddListener(() => creditPanel.SetActive(false));
+        closeExitBtn.onClick.AddListener(() => exitPanel.SetActive(false));
+        if (confirmExitAppBtn != null) confirmExitAppBtn.onClick.AddListener(QuitApplication);
+
+        // Kontrol Room AI
+        aiPrevBtn.onClick.AddListener(() => ChangeMarble(-1));
+        aiNextBtn.onClick.AddListener(() => ChangeMarble(1));
+        maxAIDropdown.onValueChanged.AddListener(OnMaxAIChanged);
+        aiStartBtn.onClick.AddListener(StartAIGame);
+        if (leaveRoomAIBtn != null) leaveRoomAIBtn.onClick.AddListener(BackToMainMenu);
+
+        // Kontrol Room PvP
+        pvpPrevBtn.onClick.AddListener(() => ChangeMarble(-1));
+        pvpNextBtn.onClick.AddListener(() => ChangeMarble(1));
+        maxPlayerDropdown.onValueChanged.AddListener(OnMaxPlayerChanged);
+        pvpStartBtn.onClick.AddListener(StartPvpGame);
+        if (leaveRoomPvpBtn != null) leaveRoomPvpBtn.onClick.AddListener(LeavePvpRoom);
+    }
+
+    /// <summary>
+    /// Menutup seluruh panel terlebih dahulu lalu mengaktifkan hanya satu panel yang dituju.
+    /// </summary>
+    private void ShowOnlyPanel(GameObject targetPanel)
+    {
+        CloseAllPanels();
+        if (targetPanel != null)
+        {
+            targetPanel.SetActive(true);
+        }
+    }
+
+    private void CloseAllPanels()
+    {
+        if (roomAIPanel != null) roomAIPanel.SetActive(false);
+        if (roomPvpPanel != null) roomPvpPanel.SetActive(false);
+        if (searchRoomPanel != null) searchRoomPanel.SetActive(false);
+        if (optionPanel != null) optionPanel.SetActive(false);
+        if (creditPanel != null) creditPanel.SetActive(false);
+        if (exitPanel != null) exitPanel.SetActive(false);
+    }
+
+    private void BackToMainMenu()
+    {
+        CloseAllPanels();
+    }
+
+    #region === NAMA PLAYER & KUSTOMISASI MARBLE ===
+
+    private void OnPlayerNameChanged(string newName)
+    {
+        string finalName = string.IsNullOrWhiteSpace(newName) ? "Player" : newName;
+        PhotonNetwork.NickName = finalName;
+        PlayerPrefs.SetString(PREF_PLAYER_NAME, finalName);
+
+        // Jika sedang berada di RoomAI, langsung perbarui daftar nama
+        if (roomAIPanel.activeSelf)
+        {
+            RefreshAIPlayerList();
+        }
+    }
+
+    private void ChangeMarble(int direction)
+    {
+        if (marbleSprites == null || marbleSprites.Length == 0) return;
+
+        currentMarbleIndex += direction;
+        if (currentMarbleIndex >= marbleSprites.Length) currentMarbleIndex = 0;
+        if (currentMarbleIndex < 0) currentMarbleIndex = marbleSprites.Length - 1;
+
+        UpdateMarbleDisplay();
+
+        // Simpan ke PlayerPrefs & Photon Custom Properties (agar terbaca di Level 1)
+        PlayerPrefs.SetInt(PREF_MARBLE_INDEX, currentMarbleIndex);
+        if (PhotonNetwork.IsConnected)
+        {
+            Hashtable props = new Hashtable { { PREF_MARBLE_INDEX, currentMarbleIndex } };
+            PhotonNetwork.LocalPlayer.SetCustomProperties(props);
+        }
+    }
+
+    private void UpdateMarbleDisplay()
+    {
+        if (marbleSprites == null || marbleSprites.Length == 0) return;
+
+        // Format teks "Marble 1" hingga "Marble 3"
+        string marbleLabel = "Marble " + (currentMarbleIndex + 1);
+        Sprite selectedSprite = marbleSprites[currentMarbleIndex];
+
+        // Update UI di Room AI
+        if (aiMarbleImg != null) aiMarbleImg.sprite = selectedSprite;
+        if (aiMarbleTypeText != null) aiMarbleTypeText.text = marbleLabel;
+
+        // Update UI di Room PvP
+        if (pvpMarbleImg != null) pvpMarbleImg.sprite = selectedSprite;
+        if (pvpMarbleTypeText != null) pvpMarbleTypeText.text = marbleLabel;
+    }
+
+    #endregion
+
+    #region === ALUR MODE AI (OFFLINE / LOKAL) ===
+
+    private void OpenRoomAI()
+    {
+        // Jika sebelumnya sedang berada di dalam room Photon, keluar otomatis
+        if (PhotonNetwork.InRoom)
+        {
+            PhotonNetwork.LeaveRoom();
+        }
+
+        ShowOnlyPanel(roomAIPanel);
+        UpdateMarbleDisplay();
+        RefreshAIPlayerList();
+    }
+
+    private void OnMaxAIChanged(int index)
+    {
+        // Index 0 = 1 AI, Index 4 = 5 AI
+        currentMaxAI = index + 1;
+        RefreshAIPlayerList();
+    }
+
+    private void RefreshAIPlayerList()
+    {
+        // Bersihkan daftar lama
+        foreach (Transform child in aiPlayerListContainer)
+        {
+            Destroy(child.gameObject);
+        }
+
+        // 1. Spawn Prefab untuk Player Utama
+        string pName = string.IsNullOrWhiteSpace(playerNameInput.text) ? "Player" : playerNameInput.text;
+        SpawnPlayerItem(aiPlayerListContainer, pName);
+
+        // 2. Spawn Prefab untuk AI sesuai jumlah dropdown ("AI1", "AI2", dst)
+        for (int i = 1; i <= currentMaxAI; i++)
+        {
+            SpawnPlayerItem(aiPlayerListContainer, "AI" + i);
+        }
+    }
+
+    private void StartAIGame()
+    {
+        // Simpan konfigurasi AI untuk dibaca saat scene Level 1 dimuat
+        PlayerPrefs.SetInt(PREF_IS_AI_MODE, 1);
+        PlayerPrefs.SetInt(PREF_AI_COUNT, currentMaxAI);
+        PlayerPrefs.SetInt(PREF_MARBLE_INDEX, currentMarbleIndex);
+        PlayerPrefs.Save();
+
+        // Putuskan koneksi online sementara atau gunakan OfflineMode Photon
         if (PhotonNetwork.IsConnected)
         {
             PhotonNetwork.Disconnect();
         }
+
         SceneManager.LoadScene(level1SceneName);
     }
 
-    private void OnPvPButtonClicked()
+    #endregion
+
+    #region === ALUR MODE PVP (PHOTON PUN 2) ===
+
+    private void CreatePvpRoom()
     {
-        if (!PhotonNetwork.IsConnectedAndReady)
+        if (!isConnectedToMaster)
         {
             Debug.LogWarning("Belum terhubung ke Photon Master Server. Mencoba menghubungkan ulang...");
             PhotonNetwork.ConnectUsingSettings();
             return;
         }
 
-        // Pastikan masuk ke Lobby agar bisa menerima daftar room (OnRoomListUpdate)
-        if (!PhotonNetwork.InLobby)
+        // Tutup semua panel lain dan langsung aktifkan RoomPvp tanpa SearchRoomPanel
+        ShowOnlyPanel(roomPvpPanel);
+        UpdateMarbleDisplay();
+
+        // Tampilkan kontrol Master Client secara langsung
+        pvpStartBtn.gameObject.SetActive(true);
+        maxPlayerDropdown.interactable = true;
+
+        // Tampilkan nama pemain lokal terlebih dahulu sebelum Photon selesai membuat room di background
+        foreach (Transform child in pvpPlayerListContainer)
         {
-            PhotonNetwork.JoinLobby();
+            Destroy(child.gameObject);
         }
+        string localName = string.IsNullOrWhiteSpace(playerNameInput.text) ? "Player" : playerNameInput.text;
+        SpawnPlayerItem(pvpPlayerListContainer, localName);
 
-        SwitchPanel(selectModePanel, pvpPanel);
-    }
+        // Simpan pilihan marble ke Custom Properties sebelum masuk room
+        Hashtable props = new Hashtable { { PREF_MARBLE_INDEX, currentMarbleIndex } };
+        PhotonNetwork.LocalPlayer.SetCustomProperties(props);
 
-    private void QuitGame()
-    {
-        Application.Quit();
-        #if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-        #endif
-    }
-    #endregion
-
-    #region Photon Room Management
-    private void CreateRoom()
-    {
-        string roomName = roomNameInputField.text;
-        if (string.IsNullOrWhiteSpace(roomName))
-        {
-            roomName = "Room_" + Random.Range(100, 999);
-        }
-
-        // Validasi Max Player (1 sampai 8)
-        int maxPlayers = 4; // Default jika kosong
-        if (int.TryParse(maxPlayerInputField.text, out int parsedMax))
-        {
-            maxPlayers = Mathf.Clamp(parsedMax, 2, 8); // Minimal 2 untuk PvP, maksimal 8
-        }
-
+        // Buat room dengan maksimal pemain awal sesuai dropdown
+        string roomName = "Room_" + Random.Range(1000, 9999);
         RoomOptions options = new RoomOptions
         {
-            MaxPlayers = (byte)maxPlayers,
+            MaxPlayers = (byte)currentMaxPlayers,
             IsVisible = true,
             IsOpen = true
         };
@@ -231,121 +339,168 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
         PhotonNetwork.CreateRoom(roomName, options);
     }
 
-    public void JoinRoomByName(string roomName)
+    private void JoinPvpRoom()
     {
-        PhotonNetwork.JoinRoom(roomName);
-    }
-
-    private void LeaveRoom()
-    {
-        PhotonNetwork.LeaveRoom();
-    }
-
-    private void StartOnlineGame()
-    {
-        // Hanya pembuat room (MasterClient) yang bisa memulai game
-        if (PhotonNetwork.IsMasterClient)
+        if (!isConnectedToMaster)
         {
-            PhotonNetwork.CurrentRoom.IsOpen = false; // Tutup room saat game mulai
-            PhotonNetwork.LoadLevel(level1SceneName);
+            Debug.LogWarning("Belum terhubung ke Photon Master Server.");
+            PhotonNetwork.ConnectUsingSettings();
+            return;
+        }
+
+        // Tutup semua panel lain dan aktifkan SearchRoomPanel selama mencari/memuat room
+        ShowOnlyPanel(searchRoomPanel);
+
+        Hashtable props = new Hashtable { { PREF_MARBLE_INDEX, currentMarbleIndex } };
+        PhotonNetwork.LocalPlayer.SetCustomProperties(props);
+
+        // Gabung ke room acak yang tersedia
+        PhotonNetwork.JoinRandomRoom();
+    }
+
+    private void OnMaxPlayerChanged(int index)
+    {
+        // Index 0 = 2 Players, Index 4 = 6 Players
+        currentMaxPlayers = index + 2;
+
+        // Jika Master Client mengubah dropdown saat sudah di dalam RoomPvp, perbarui MaxPlayers room
+        if (PhotonNetwork.InRoom && PhotonNetwork.IsMasterClient)
+        {
+            PhotonNetwork.CurrentRoom.MaxPlayers = (byte)currentMaxPlayers;
         }
     }
+
+    private void RefreshPvpPlayerList()
+    {
+        foreach (Transform child in pvpPlayerListContainer)
+        {
+            Destroy(child.gameObject);
+        }
+
+        // Loop seluruh player yang ada di dalam Photon Room saat ini
+        foreach (Player p in PhotonNetwork.PlayerList)
+        {
+            string displayName = string.IsNullOrEmpty(p.NickName) ? "Player" : p.NickName;
+            SpawnPlayerItem(pvpPlayerListContainer, displayName);
+        }
+    }
+
+    private void StartPvpGame()
+    {
+        if (!PhotonNetwork.IsMasterClient) return;
+
+        // Tandai bukan mode AI
+        PlayerPrefs.SetInt(PREF_IS_AI_MODE, 0);
+        PlayerPrefs.Save();
+
+        // Kunci room agar tidak ada yang masuk saat game dimulai
+        PhotonNetwork.CurrentRoom.IsOpen = false;
+        PhotonNetwork.CurrentRoom.IsVisible = false;
+
+        // Pindah ke Level 1 untuk semua pemain di room
+        PhotonNetwork.LoadLevel(level1SceneName);
+    }
+
+    private void LeavePvpRoom()
+    {
+        if (PhotonNetwork.InRoom)
+        {
+            PhotonNetwork.LeaveRoom();
+        }
+        else
+        {
+            BackToMainMenu();
+        }
+    }
+
     #endregion
 
-    #region Photon Callbacks
+    #region === PHOTON CALLBACKS ===
+
     public override void OnConnectedToMaster()
     {
-        Debug.Log("Terhubung ke Photon Master Server!");
+        isConnectedToMaster = true;
         PhotonNetwork.JoinLobby();
+        Debug.Log("Terhubung ke Photon Master Server.");
     }
 
     public override void OnJoinedRoom()
     {
-        // Tutup CreateRoomPanel atau JoinRoomPanel, lalu buka RoomPanel
-        createRoomPanel.SetActive(false);
-        joinRoomPanel.SetActive(false);
-        roomPanel.SetActive(true);
+        // Tutup SearchRoomPanel dan masuk otomatis ke RoomPvp
+        ShowOnlyPanel(roomPvpPanel);
 
-        // Hanya tampilkan/aktifkan tombol Play untuk Host (MasterClient)
-        roomPlayBtn.gameObject.SetActive(PhotonNetwork.IsMasterClient);
+        UpdateMarbleDisplay();
+        RefreshPvpPlayerList();
 
-        RefreshPlayerList();
+        // Atur visibilitas StartBtn dan MaxPlayerDropDown: hanya Master Client yang bisa melihat/mengatur
+        bool isMaster = PhotonNetwork.IsMasterClient;
+        pvpStartBtn.gameObject.SetActive(isMaster);
+        maxPlayerDropdown.interactable = isMaster;
+
+        if (isMaster)
+        {
+            PhotonNetwork.CurrentRoom.MaxPlayers = (byte)currentMaxPlayers;
+        }
     }
 
-    public override void OnLeftRoom()
+    public override void OnCreateRoomFailed(short returnCode, string message)
     {
-        roomPanel.SetActive(false);
-        pvpPanel.SetActive(true); // Kembali ke PvP panel setelah keluar room
-        ClearPlayerList();
+        Debug.LogError("Gagal membuat room: " + message);
+        BackToMainMenu();
+    }
+
+    public override void OnJoinRandomFailed(short returnCode, string message)
+    {
+        Debug.Log("Tidak ada room tersedia: " + message);
+        BackToMainMenu();
     }
 
     public override void OnPlayerEnteredRoom(Player newPlayer)
     {
-        RefreshPlayerList();
+        RefreshPvpPlayerList();
     }
 
     public override void OnPlayerLeftRoom(Player otherPlayer)
     {
-        RefreshPlayerList();
-        // Jika host lama keluar, host baru mendapatkan tombol Play
-        roomPlayBtn.gameObject.SetActive(PhotonNetwork.IsMasterClient);
+        RefreshPvpPlayerList();
     }
 
-    public override void OnRoomListUpdate(List<RoomInfo> roomList)
+    public override void OnMasterClientSwitched(Player newMasterClient)
     {
-        foreach (RoomInfo info in roomList)
-        {
-            // Hapus room dari UI jika ditutup, penuh, atau dihapus dari server
-            if (info.RemovedFromList || !info.IsOpen || !info.IsVisible)
-            {
-                if (roomListItems.ContainsKey(info.Name))
-                {
-                    Destroy(roomListItems[info.Name]);
-                    roomListItems.Remove(info.Name);
-                }
-                continue;
-            }
-
-            // Update atau buat prefab list room baru
-            if (roomListItems.ContainsKey(info.Name))
-            {
-                roomListItems[info.Name].GetComponent<RoomListItem>().Setup(info);
-            }
-            else
-            {
-                GameObject newRoomItem = Instantiate(listRoomPrefab, roomListContent);
-                newRoomItem.GetComponent<RoomListItem>().Setup(info);
-                roomListItems.Add(info.Name, newRoomItem);
-            }
-        }
+        // Jika Master Client keluar, berikan tombol Start ke Master Client yang baru
+        bool isMaster = PhotonNetwork.IsMasterClient;
+        pvpStartBtn.gameObject.SetActive(isMaster);
+        maxPlayerDropdown.interactable = isMaster;
     }
+
+    public override void OnLeftRoom()
+    {
+        BackToMainMenu();
+    }
+
     #endregion
 
-    #region Player List UI Helpers
-    private void RefreshPlayerList()
+    #region === HELPER ===
+
+    private void SpawnPlayerItem(Transform container, string playerNameText)
     {
-        ClearPlayerList();
+        if (playerRoomPrefab == null || container == null) return;
 
-        foreach (Player player in PhotonNetwork.PlayerList)
+        GameObject item = Instantiate(playerRoomPrefab, container);
+        TMP_Text textComp = item.GetComponentInChildren<TMP_Text>();
+        if (textComp != null)
         {
-            GameObject item = Instantiate(listPlayerPrefab, playerListContent);
-            PlayerListItem playerItemScript = item.GetComponent<PlayerListItem>();
-            
-            // Cek apakah item ini milik pemain lokal (Anda) atau lawan
-            bool isLocalPlayer = (player == PhotonNetwork.LocalPlayer);
-            playerItemScript.Setup(player.NickName, isLocalPlayer);
-
-            playerListItems.Add(player.ActorNumber, item);
+            textComp.text = playerNameText;
         }
     }
 
-    private void ClearPlayerList()
+    private void QuitApplication()
     {
-        foreach (var item in playerListItems.Values)
-        {
-            Destroy(item);
-        }
-        playerListItems.Clear();
+        Application.Quit();
+        #if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+        #endif
     }
+
     #endregion
 }

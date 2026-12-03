@@ -1,65 +1,107 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Photon.Pun;
 
-public class FinishSystem : MonoBehaviour
+[RequireComponent(typeof(PhotonView))]
+public class FinishSystem : MonoBehaviourPun
 {
-    [Header("UI References")]
-    [SerializeField] private GameObject finishUIPanel; // Panel UI utama yang akan muncul secara lokal
-    [SerializeField] private Transform statsContainer;   // GameObject dengan Vertical Layout Group
-    [SerializeField] private GameObject statPrefab;      // Prefab UI Stats
+    [Header("=== UI REFERENCES ===")]
+    [SerializeField] private GameObject winLosePanel;      // Panel UI utama yang muncul saat player lokal finish
+    [SerializeField] private Transform rankContent;        // Transform parent dengan Vertical Layout Group
+    [SerializeField] private GameObject playerStatsPrefab; // Prefab yang memiliki komponen PlayerStatsItem
 
     private int currentRank = 1;
-    private HashSet<GameObject> finishedObjects = new HashSet<GameObject>();
+    private HashSet<string> finishedIdentifiers = new HashSet<string>();
 
     private void Start()
     {
-        if (finishUIPanel != null)
+        if (winLosePanel != null)
         {
-            finishUIPanel.SetActive(false);
+            winLosePanel.SetActive(false);
         }
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!finishedObjects.Contains(other.gameObject))
+        MarbleController marble = other.GetComponent<MarbleController>();
+        if (marble == null) return;
+
+        // Mode Online (Photon PvP)
+        if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
         {
-            MarbleController marble = other.GetComponent<MarbleController>();
-            if (marble == null) return; // Abaikan objek selain Player/NPC
-
-            finishedObjects.Add(other.gameObject);
-
-            // Spawn prefab UI ke dalam container menggunakan nama GameObject yang sudah di-set
-            SpawnStatUI(other.gameObject.name, currentRank);
-            currentRank++;
-
-            if (other.CompareTag("Player") && marble.IsLocalControlled)
+            PhotonView targetView = other.GetComponent<PhotonView>();
+            // Hanya pemilik bola lokal yang melaporkan bahwa dirinya telah menyentuh finish
+            if (targetView != null && targetView.IsMine)
             {
-                if (finishUIPanel != null)
-                {
-                    finishUIPanel.SetActive(true);
-                }
+                string playerId = targetView.Owner.UserId ?? targetView.Owner.ActorNumber.ToString();
+                if (finishedIdentifiers.Contains(playerId)) return;
 
-                // Buka kunci kursor mouse agar pemain bisa klik tombol di Finish UI
-                if (Camera.main != null && Camera.main.TryGetComponent(out CameraController camCtrl))
-                {
-                    camCtrl.UnlockCursor();
-                }
+                string playerName = string.IsNullOrWhiteSpace(targetView.Owner.NickName) ? "Player" : targetView.Owner.NickName;
+                float finishTime = LevelGameManager.Instance != null ? LevelGameManager.Instance.CurrentRaceTime : Time.timeSinceLevelLoad;
+
+                // Kirim data finish ke semua pemain di room agar urutan & waktu seragam
+                photonView.RPC(nameof(RPC_RecordPlayerFinish), RpcTarget.AllBuffered, playerId, playerName, finishTime);
+
+                ShowLocalWinLosePanel();
+            }
+        }
+        else
+        {
+            // Mode Offline (AI)
+            string objId = other.gameObject.GetInstanceID().ToString();
+            if (finishedIdentifiers.Contains(objId)) return;
+
+            float finishTime = LevelGameManager.Instance != null ? LevelGameManager.Instance.CurrentRaceTime : Time.timeSinceLevelLoad;
+            RecordFinishLocal(objId, other.gameObject.name, finishTime);
+
+            if (marble.IsLocalControlled)
+            {
+                ShowLocalWinLosePanel();
             }
         }
     }
 
-    private void SpawnStatUI(string objectName, int rank)
+    [PunRPC]
+    private void RPC_RecordPlayerFinish(string playerId, string playerName, float finishTime)
     {
-        GameObject newStat = Instantiate(statPrefab, statsContainer);
-        StatItem statItem = newStat.GetComponent<StatItem>();
+        RecordFinishLocal(playerId, playerName, finishTime);
+    }
 
-        if (statItem != null)
+    private void RecordFinishLocal(string uniqueId, string playerName, float finishTime)
+    {
+        if (finishedIdentifiers.Contains(uniqueId)) return;
+
+        finishedIdentifiers.Add(uniqueId);
+        SpawnStatUI(currentRank, playerName, finishTime);
+        currentRank++;
+    }
+
+    private void SpawnStatUI(int rank, string playerName, float finishTime)
+    {
+        if (playerStatsPrefab == null || rankContent == null) return;
+
+        GameObject newStat = Instantiate(playerStatsPrefab, rankContent);
+        if (newStat.TryGetComponent(out PlayerStatsItem statItem))
         {
-            statItem.SetData(rank, objectName);
+            statItem.SetupStats(rank, playerName, finishTime);
         }
         else
         {
-            Debug.LogWarning("Komponen StatItem tidak ditemukan pada Prefab!");
+            Debug.LogWarning("Komponen PlayerStatsItem tidak ditemukan pada PlayerStatsPrefab!");
+        }
+    }
+
+    private void ShowLocalWinLosePanel()
+    {
+        if (winLosePanel != null)
+        {
+            winLosePanel.SetActive(true);
+        }
+
+        // Buka kunci kursor mouse agar pemain bisa menekan tombol di WinLosePanel
+        if (Camera.main != null && Camera.main.TryGetComponent(out CameraController camCtrl))
+        {
+            camCtrl.UnlockCursor();
         }
     }
 }

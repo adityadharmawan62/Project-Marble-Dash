@@ -27,6 +27,14 @@ public class MarbleController : MonoBehaviour
     [Header("Sistem Respawn")]
     public float fallThreshold = -10f;
 
+    [Header("Rotasi Visual Bola")]
+    [Tooltip("Masukkan child objek Mesh/Model 3D kelereng ke sini")]
+    public Transform visualMesh;
+    [Tooltip("Radius bola dalam satuan Unity (default Sphere = 0.5)")]
+    public float ballRadius = 0.5f;
+
+    private Vector3 lastPosition;
+
     [HideInInspector] public Vector2 lookInput;
 
     private Rigidbody rb;
@@ -79,6 +87,8 @@ public class MarbleController : MonoBehaviour
 
     private void Start()
     {
+        lastPosition = transform.position;
+
         // Setup khusus Mode Online (Photon PUN 2)
         if (isPlayer && PhotonNetwork.IsConnected && PhotonNetwork.InRoom && photonView != null)
         {
@@ -118,6 +128,8 @@ public class MarbleController : MonoBehaviour
 
     private void Update()
     {
+        RotateVisualBall();
+
         // Abaikan update logika jika ini adalah bola pemain lawan di jaringan
         if (isPlayer && !IsLocalControlled) return;
 
@@ -197,6 +209,30 @@ public class MarbleController : MonoBehaviour
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
 
         jumpRequested = false;
+    }
+
+    private void RotateVisualBall()
+    {
+        if (visualMesh == null || ballRadius <= 0f) return;
+
+        // Hitung perpindahan posisi sejak frame terakhir (bekerja untuk Player, AI, maupun Remote Player Photon)
+        Vector3 displacement = transform.position - lastPosition;
+        displacement.y = 0f; // Fokus pada pergerakan horizontal
+
+        float distance = displacement.magnitude;
+        if (distance > 0.0001f)
+        {
+            // Sumbu rotasi tegak lurus terhadap arah gerak dan vektor atas
+            Vector3 rotationAxis = Vector3.Cross(Vector3.up, displacement.normalized);
+
+            // Rumus sudut putar bola menggelinding: (jarak / keliling) * 360 derajat
+            float angle = (distance / (2f * Mathf.PI * ballRadius)) * 360f;
+
+            // Putar pada ruang dunia (Space.World) agar arah gelinding selalu akurat
+            visualMesh.Rotate(rotationAxis, angle, Space.World);
+        }
+
+        lastPosition = transform.position;
     }
 
     // --- LOMPATAN NPC ---
