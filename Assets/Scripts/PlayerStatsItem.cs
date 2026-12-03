@@ -12,12 +12,12 @@ public class PlayerStatsItem : MonoBehaviour
     public TMP_Text playerNameText;
 
     [Header("=== KHUSUS JUARA 1 ===")]
-    [Tooltip("Transform tempat spawn WinnerImg")]
+    [Tooltip("Transform tempat spawn WinnerImg (Gunakan Horizontal Layout Group)")]
     public Transform winnerContent;
     [Tooltip("Prefab gambar simbol pemenang (mahkota/piala)")]
     public GameObject winnerImgPrefab;
 
-    public void SetupStats(int rank, string playerName, float finishTime)
+    public void SetupStats(int rank, string playerName, float finishTime, int totalWins)
     {
         if (rankText != null)
         {
@@ -42,10 +42,13 @@ public class PlayerStatsItem : MonoBehaviour
                 Destroy(child.gameObject);
             }
 
-            // Spawn WinnerImg khusus untuk juara 1 saja
-            if (rank == 1 && winnerImgPrefab != null)
+            // Spawn WinnerImg sebanyak jumlah total juara 1 dari level sebelumnya hingga saat ini
+            if (totalWins > 0 && winnerImgPrefab != null)
             {
-                Instantiate(winnerImgPrefab, winnerContent);
+                for (int i = 0; i < totalWins; i++)
+                {
+                    Instantiate(winnerImgPrefab, winnerContent);
+                }
             }
         }
     }

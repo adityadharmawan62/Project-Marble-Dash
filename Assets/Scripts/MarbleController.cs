@@ -127,7 +127,7 @@ public class MarbleController : MonoBehaviour
         agent.updatePosition = false;
         agent.updateRotation = false;
         agent.autoTraverseOffMeshLink = false;
-        agent.baseOffset = 0f; // Ubah dari ballRadius (0.5f) menjadi 0f!
+        agent.baseOffset = 0f;
         agent.speed = maxSpeed;
 
         // Cari permukaan NavMesh tepat di bawah bagian dasar bola
@@ -250,24 +250,30 @@ public class MarbleController : MonoBehaviour
     {
         if (visualMesh == null || ballRadius <= 0f) return;
 
-        // Hitung perpindahan posisi sejak frame terakhir (bekerja untuk Player, AI, maupun Remote Player Photon)
         Vector3 displacement = transform.position - lastPosition;
-        displacement.y = 0f; // Fokus pada pergerakan horizontal
+        displacement.y = 0f;
 
         float distance = displacement.magnitude;
         if (distance > 0.0001f)
         {
-            // Sumbu rotasi tegak lurus terhadap arah gerak dan vektor atas
             Vector3 rotationAxis = Vector3.Cross(Vector3.up, displacement.normalized);
-
-            // Rumus sudut putar bola menggelinding: (jarak / keliling) * 360 derajat
             float angle = (distance / (2f * Mathf.PI * ballRadius)) * 360f;
-
-            // Putar pada ruang dunia (Space.World) agar arah gelinding selalu akurat
             visualMesh.Rotate(rotationAxis, angle, Space.World);
         }
 
         lastPosition = transform.position;
+    }
+
+    // --- DETEKSI RINTANGAN SPIKE ---
+    private void OnCollisionEnter(Collision collision)
+    {
+        // Abaikan jika ini bola pemain lawan di mode online
+        if (isPlayer && !IsLocalControlled) return;
+
+        if (collision.gameObject.CompareTag("Spike"))
+        {
+            Respawn();
+        }
     }
 
     // --- LOMPATAN NPC ---

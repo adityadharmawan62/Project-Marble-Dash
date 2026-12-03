@@ -1720,6 +1720,10 @@ MonoBehaviour:
   - Marble 1
   - Marble 2
   - Marble 3
+  marbleSprites:
+  - {fileID: 21300000, guid: 528cea8324fa4154aa7a6b2109570dab, type: 3}
+  - {fileID: 21300000, guid: ad28b63f4de2c0b44a0428e0325fb3e4, type: 3}
+  - {fileID: 21300000, guid: f116c8a0122aa294e8de11a61fb102a6, type: 3}
   aiMarblePrefab: {fileID: 3410830924689292676, guid: 14f5839c6674a504ebd0998816f1c311, type: 3}
   spawnPoints:
   - {fileID: 1854201916}
@@ -1731,6 +1735,10 @@ MonoBehaviour:
   finishLineTransform: {fileID: 1040325465}
   raceTimerText: {fileID: 345323587}
   mainMenuSceneName: Main Menu
+  levelScenes:
+  - Level 1 - PVP
+  - Level 2 - PVP
+  - Level 3 - PVP
 --- !u!4 &559480480
 Transform:
   m_ObjectHideFlags: 0
@@ -3232,6 +3240,19 @@ MonoBehaviour:
   rankContent: {fileID: 1544034519}
   playerStatsPrefab: {fileID: 3306568412353878665, guid: 95ed2be7abd99554a99ea9275a59993a, type: 3}
   mainMenuButton: {fileID: 2133236543}
+  nextLevelButton: {fileID: 2077429449}
+  winLosePanelGame: {fileID: 0}
+  MainMenuBtn: {fileID: 0}
+  winnerImgPrefab: {fileID: 0}
+  WinnerContentRank1: {fileID: 0}
+  WinnerContentRank2: {fileID: 0}
+  WinnerContentRank3: {fileID: 0}
+  PlayerName1Text: {fileID: 0}
+  PlayerName2Text: {fileID: 0}
+  PlayerName3Text: {fileID: 0}
+  MarblePlayer1Img: {fileID: 0}
+  MarblePlayer2Img: {fileID: 0}
+  MarblePlayer3Img: {fileID: 0}
 --- !u!114 &1040325467
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6761,7 +6782,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2077429448
 RectTransform:
   m_ObjectHideFlags: 0

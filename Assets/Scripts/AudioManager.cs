@@ -70,4 +70,5 @@ public class AudioManager : MonoBehaviour
 public enum SoundType
 {
     bgm = 0,
+    sfxClick = 1
 }
