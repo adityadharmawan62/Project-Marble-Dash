@@ -2731,10 +2731,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FinishSystem
   rankImageDatabase:
-    rank1Sprite: {fileID: 0}
-    rank2Sprite: {fileID: 0}
-    rank3Sprite: {fileID: 0}
-    otherRankSprite: {fileID: 0}
+    rank1Sprite: {fileID: 21300000, guid: 86a659ebb7e80ed4f89c1849046de388, type: 3}
+    rank2Sprite: {fileID: 21300000, guid: 5295e9c0c6263e64c8004892bc8ce6df, type: 3}
+    rank3Sprite: {fileID: 21300000, guid: 45531548909971a43ab6a41459ef080a, type: 3}
+    otherRankSprite: {fileID: 21300000, guid: 79a0550d3aed86b49930e4e3503bb2eb, type: 3}
   winLosePanel: {fileID: 30073633}
   rankContent: {fileID: 30073632}
   playerStatsPrefab: {fileID: 3306568412353878665, guid: 95ed2be7abd99554a99ea9275a59993a, type: 3}
