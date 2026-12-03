@@ -1720,7 +1720,10 @@ MonoBehaviour:
   - Marble 1
   - Marble 2
   - Marble 3
-  marbleSprites: []
+  marbleSprites:
+  - {fileID: 21300000, guid: 528cea8324fa4154aa7a6b2109570dab, type: 3}
+  - {fileID: 21300000, guid: ad28b63f4de2c0b44a0428e0325fb3e4, type: 3}
+  - {fileID: 21300000, guid: f116c8a0122aa294e8de11a61fb102a6, type: 3}
   aiMarblePrefab: {fileID: 3410830924689292676, guid: 14f5839c6674a504ebd0998816f1c311, type: 3}
   spawnPoints:
   - {fileID: 1854201916}
