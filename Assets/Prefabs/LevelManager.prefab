@@ -62,7 +62,7 @@ MonoBehaviour:
   - {fileID: 0}
   finishLineTransform: {fileID: 0}
   raceTimerText: {fileID: 0}
-  mainMenuSceneName: MainMenu
+  mainMenuSceneName: Main Menu
   levelScenes:
   - Level 1 - AI
   - Level 2 - AI
