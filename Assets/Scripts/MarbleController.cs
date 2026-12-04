@@ -180,6 +180,8 @@ public class MarbleController : MonoBehaviour
             // Sinkronkan nextPosition dengan bagian bawah bola (menyentuh lantai NavMesh biru)
             agent.nextPosition = bottomOfBall;
 
+            Debug.Log($"{name} status={agent.pathStatus} onLink={agent.isOnOffMeshLink} sisa={agent.remainingDistance:F1}");
+
             if (agent.isOnOffMeshLink)
             {
                 StartLinkJump();

@@ -48,7 +48,10 @@ MonoBehaviour:
   - Marble 1
   - Marble 2
   - Marble 3
-  marbleSprites: []
+  marbleSprites:
+  - {fileID: 21300000, guid: 528cea8324fa4154aa7a6b2109570dab, type: 3}
+  - {fileID: 21300000, guid: ad28b63f4de2c0b44a0428e0325fb3e4, type: 3}
+  - {fileID: 21300000, guid: f116c8a0122aa294e8de11a61fb102a6, type: 3}
   aiMarblePrefab: {fileID: 5156105317759391412, guid: ac1f9248e8eceaf4a99a03e553ad8af1, type: 3}
   spawnPoints:
   - {fileID: 0}
@@ -61,6 +64,6 @@ MonoBehaviour:
   raceTimerText: {fileID: 0}
   mainMenuSceneName: MainMenu
   levelScenes:
-  - Level1
-  - Level2
-  - Level3
+  - Level 1 - AI
+  - Level 2 - AI
+  - Level 3 - AI
