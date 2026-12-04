@@ -41,7 +41,7 @@ public class NPCMarbleController : MarbleBase
         agent.updateRotation = false;
         agent.autoTraverseOffMeshLink = false;
         agent.baseOffset = 0f;
-        agent.speed = maxSpeed;
+        agent.speed = maxSpeed * speedMultiplier;
 
         Vector3 groundCheckPos = transform.position - Vector3.up * ballRadius;
         if (NavMesh.SamplePosition(groundCheckPos, out NavMeshHit hit, 10f, NavMesh.AllAreas))
@@ -125,6 +125,7 @@ public class NPCMarbleController : MarbleBase
 
     private void FixedUpdate()
     {
+        if (IsFrozen) return;
         if (isJumpingLink) return;
 
         Vector3 finalMoveDirection = new Vector3(moveDir.x, 0f, moveDir.y).normalized;

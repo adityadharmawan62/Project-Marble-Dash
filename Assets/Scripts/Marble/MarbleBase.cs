@@ -23,6 +23,10 @@ public abstract class MarbleBase : MonoBehaviour
 
     private Vector3 lastPosition;
 
+    // Tambahkan field ini di dalam MarbleBase:
+    protected float speedMultiplier = 1f;
+    public bool IsFrozen { get; private set; }
+
     protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -39,12 +43,40 @@ public abstract class MarbleBase : MonoBehaviour
         RotateVisualBall();
     }
 
+    public void SetSpeedMultiplier(float multiplier)
+    {
+        speedMultiplier = multiplier;
+    }
+
+    public virtual void SetFrozen(bool frozen)
+    {
+        IsFrozen = frozen;
+        if (frozen && rb != null && !rb.isKinematic)
+        {
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+        }
+    }
+
+    public void ApplyExternalKnockback(Vector3 force)
+    {
+        if (rb != null && !rb.isKinematic)
+        {
+            rb.AddForce(force, ForceMode.Impulse);
+        }
+    }
+
     protected void ApplyHorizontalMovement(Vector3 worldDirection)
     {
+        if (IsFrozen) return;
+
+        float currentMaxSpeed = maxSpeed * speedMultiplier;
+        float currentMoveForce = moveForce * speedMultiplier;
+
         Vector3 horizontalVel = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
-        if (horizontalVel.magnitude < maxSpeed)
+        if (horizontalVel.magnitude < currentMaxSpeed)
         {
-            rb.AddForce(worldDirection * moveForce, ForceMode.Acceleration);
+            rb.AddForce(worldDirection * currentMoveForce, ForceMode.Acceleration);
         }
     }
 

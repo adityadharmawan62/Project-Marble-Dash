@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7194386412581936639}
   - component: {fileID: 8904643984263784197}
   - component: {fileID: 150512136503862373}
+  - component: {fileID: -2669791989614506680}
   m_Layer: 0
   m_Name: MarbleAI
   m_TagString: Untagged
@@ -130,6 +131,28 @@ NavMeshAgent:
   m_BaseOffset: 0.4
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &-2669791989614506680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 998314048088772919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bd1c0aa9a65264479a1f7b7281efa83, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MarbleSkillController
+  dashDuration: 3
+  dashMultiplier: 2
+  freezeDuration: 3
+  protectionBallPrefab: {fileID: 1463499977614793763, guid: 8e5878a630d15c6408f1819fbde0f280, type: 3}
+  protectionDuration: 6
+  orbitRadius: 1.5
+  orbitSpeed: 240
+  protectionBounceForce: 18
+  bulletPrefab: {fileID: 1463499977614793763, guid: 6584d60a6c80cb04d8370f74e2850e42, type: 3}
+  bulletSpawnOffset: 0.9
 --- !u!1 &8679428942596108839
 GameObject:
   m_ObjectHideFlags: 0

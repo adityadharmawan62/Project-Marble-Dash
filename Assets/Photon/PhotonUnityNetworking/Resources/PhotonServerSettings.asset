@@ -41,6 +41,7 @@ MonoBehaviour:
   - Fire
   - RespawnSpaceship
   - RPC_RecordPlayerFinish
+  - RPC_ExecuteSkill
   DisableAutoOpenWizard: 1
   ShowSettings: 0
   DevRegionSetOnce: 0

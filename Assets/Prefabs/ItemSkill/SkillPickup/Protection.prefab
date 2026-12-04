@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4721313592648634661}
   - component: {fileID: 6191835487936017685}
   - component: {fileID: 7221475327254651542}
-  - component: {fileID: 8220699895694430999}
+  - component: {fileID: -2056504234064691779}
   m_Layer: 0
   m_Name: Protection
   m_TagString: Untagged
@@ -113,7 +113,7 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &8220699895694430999
+--- !u!114 &-2056504234064691779
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -122,7 +122,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1463499977614793763}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0d3a36f0780faa4d998d36ea093af53, type: 3}
+  m_Script: {fileID: 11500000, guid: 37776e8914ac12a499f71fb083437ab0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkillItem
-  itemName: 4
+  m_EditorClassIdentifier: Assembly-CSharp::SkillPickup
+  skillType: 2
+  respawnDelay: 5
+  rotateSpeed: 90

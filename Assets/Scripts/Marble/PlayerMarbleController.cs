@@ -78,6 +78,7 @@ public class PlayerMarbleController : MarbleBase
 
     private void FixedUpdate()
     {
+        if (IsFrozen) return;
         if (!IsLocalControlled) return;
 
         Vector3 finalMoveDirection;
