@@ -10,12 +10,12 @@ public class Checkpoint : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        MarbleController marble = other.GetComponent<MarbleController>();
+        MarbleBase marble = other.GetComponent<MarbleBase>();
         
         if (marble != null)
         {
             // Di mode multiplayer, abaikan bola milik lawan (karena posisi respawn lawan diurus oleh komputer lawan sendiri)
-            if (marble.isPlayer && !marble.IsLocalControlled) return;
+            if (marble is PlayerMarbleController player && !player.IsLocalControlled) return;
 
             Vector3 spawnPosition = (respawnPoint != null) ? respawnPoint.position : transform.position;
             marble.UpdateCheckpoint(spawnPosition, checkpointIndex);

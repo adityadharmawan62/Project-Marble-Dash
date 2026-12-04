@@ -236,10 +236,10 @@ public class LevelGameManager : MonoBehaviourPunCallbacks
                     GameObject aiObj = Instantiate(aiMarblePrefab, aiSpawn.position, aiSpawn.rotation);
                     aiObj.name = aiName;
 
-                    if (aiObj.TryGetComponent(out MarbleController ctrl))
+                    if (aiObj.TryGetComponent(out NPCMarbleController npcCtrl))
                     {
-                        ctrl.isPlayer = false;
-                        ctrl.finishLine = finishLineTransform;
+                        npcCtrl.finishLine = finishLineTransform;
+                        npcCtrl.InitializeNPC();
                     }
                 }
             }

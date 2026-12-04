@@ -17,7 +17,7 @@ public class CameraController : MonoBehaviour
     private float currentX = 0f;
     private float currentY = 20f;
 
-    private MarbleController playerController;
+    private PlayerMarbleController playerController;
 
     private void Start()
     {
@@ -61,7 +61,7 @@ public class CameraController : MonoBehaviour
     public void SetTarget(Transform newTarget)
     {
         target = newTarget;
-        playerController = target.GetComponent<MarbleController>();
+        playerController = target.GetComponent<PlayerMarbleController>();
         
         // Samakan sudut awal kamera dengan arah hadap titik spawn
         currentX = target.eulerAngles.y;
@@ -69,12 +69,12 @@ public class CameraController : MonoBehaviour
 
     private void FindLocalPlayer()
     {
-        MarbleController[] allMarbles = FindObjectsByType<MarbleController>(FindObjectsSortMode.None);
-        foreach (MarbleController marble in allMarbles)
+        PlayerMarbleController[] allPlayers = FindObjectsByType<PlayerMarbleController>(FindObjectsSortMode.None);
+        foreach (PlayerMarbleController player in allPlayers)
         {
-            if (marble.IsLocalControlled)
+            if (player.IsLocalControlled)
             {
-                SetTarget(marble.transform);
+                SetTarget(player.transform);
                 break;
             }
         }

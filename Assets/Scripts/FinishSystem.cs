@@ -111,7 +111,7 @@ public class FinishSystem : MonoBehaviourPun
 
     private void OnTriggerEnter(Collider other)
     {
-        MarbleController marble = other.GetComponent<MarbleController>();
+        MarbleBase marble = other.GetComponent<MarbleBase>();
         if (marble == null) return;
 
         // Mode Online (Photon PvP)
@@ -139,14 +139,15 @@ public class FinishSystem : MonoBehaviourPun
         }
         else
         {
-            // Mode Offline (AI)
-            string participantId = marble.isPlayer ? "LOCAL_PLAYER" : other.gameObject.name.Replace("AI", "AI_");
+            // Mode Offline (Player vs AI)
+            bool isPlayer = marble is PlayerMarbleController;
+            string participantId = isPlayer ? "LOCAL_PLAYER" : other.gameObject.name.Replace("AI", "AI_");
             if (finishedIdentifiers.Contains(participantId)) return;
 
             float finishTime = LevelGameManager.Instance != null ? LevelGameManager.Instance.CurrentRaceTime : Time.timeSinceLevelLoad;
             RecordFinishLocal(participantId, other.gameObject.name, finishTime);
 
-            if (marble.IsLocalControlled)
+            if (marble is PlayerMarbleController player && player.IsLocalControlled)
             {
                 HandleLocalPanelDisplay();
             }

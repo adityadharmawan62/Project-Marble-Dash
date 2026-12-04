@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1919066580907589705}
   - component: {fileID: 7593932272525723983}
   - component: {fileID: -6918494976192104391}
-  - component: {fileID: -7985951813677286251}
+  - component: {fileID: 1235306146076460926}
   - component: {fileID: 2636194496453580691}
   - component: {fileID: 4549525320418971089}
   - component: {fileID: 3835805691375020213}
@@ -144,7 +144,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 2
---- !u!114 &-7985951813677286251
+--- !u!114 &1235306146076460926
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -153,24 +153,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 5156105317759391412}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a7429ace141ca54d9b3dfd872fb8c37, type: 3}
+  m_Script: {fileID: 11500000, guid: e77894827c1cd964db9acf313bc537c4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MarbleController
-  isPlayer: 0
-  cameraTransform: {fileID: 0}
-  moveForce: 7
-  maxSpeed: 3
-  jumpForce: 5
+  m_EditorClassIdentifier: Assembly-CSharp::NPCMarbleController
+  moveForce: 3
+  maxSpeed: 7
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
-  finishLine: {fileID: 0}
-  npcJumpExtraHeight: 1
-  npcJumpTimeout: 3
   fallThreshold: -5
   visualMesh: {fileID: 6603174594106378703}
   ballRadius: 0.5
-  lookInput: {x: 0, y: 0}
+  finishLine: {fileID: 0}
+  repathInterval: 0.5
+  npcJumpExtraHeight: 1
+  npcJumpTimeout: 3
 --- !u!114 &2636194496453580691
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191,7 +188,7 @@ MonoBehaviour:
   observableSearch: 2
   ObservedComponents:
   - {fileID: 4549525320418971089}
-  sceneViewId: 1
+  sceneViewId: 0
   InstantiationId: 0
   isRuntimeInstantiated: 0
 --- !u!114 &4549525320418971089
