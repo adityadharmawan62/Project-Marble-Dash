@@ -52,7 +52,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 528cea8324fa4154aa7a6b2109570dab, type: 3}
   - {fileID: 21300000, guid: ad28b63f4de2c0b44a0428e0325fb3e4, type: 3}
   - {fileID: 21300000, guid: f116c8a0122aa294e8de11a61fb102a6, type: 3}
-  aiMarblePrefab: {fileID: 5156105317759391412, guid: ac1f9248e8eceaf4a99a03e553ad8af1, type: 3}
+  aiMarblePrefab: {fileID: 998314048088772919, guid: c205c1dc2891c414294cc7f00d0bd80a, type: 3}
   spawnPoints:
   - {fileID: 0}
   - {fileID: 0}
@@ -67,3 +67,14 @@ MonoBehaviour:
   - Level 1 - AI
   - Level 2 - AI
   - Level 3 - AI
+  pauseBtn: {fileID: 0}
+  pausePanel: {fileID: 0}
+  pauseSettingBtn: {fileID: 0}
+  pauseExitBtn: {fileID: 0}
+  pauseCloseBtn: {fileID: 0}
+  settingPanel: {fileID: 0}
+  soundSlider: {fileID: 0}
+  settingCloseBtn: {fileID: 0}
+  exitPanel: {fileID: 0}
+  exitYesBtn: {fileID: 0}
+  exitNoBtn: {fileID: 0}

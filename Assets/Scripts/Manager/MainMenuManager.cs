@@ -140,7 +140,7 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
         soundVolumeSlider.maxValue = 1f;
 
         // Ambil nilai default dari AudioManager atau PlayerPrefs
-        float defaultVol = AudioManager.instance != null ? AudioManager.instance.GetBGMVolume() : 1f;
+        float defaultVol = AudioManager.instance != null ? AudioManager.instance.GetAudioVolume() : 1f;
         float savedVolume = PlayerPrefs.GetFloat(PREF_SOUND_VOLUME, defaultVol);
 
         soundVolumeSlider.value = savedVolume;

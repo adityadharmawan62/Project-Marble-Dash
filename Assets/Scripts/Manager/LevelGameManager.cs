@@ -5,6 +5,7 @@ using Photon.Pun;
 using Photon.Realtime;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class LevelGameManager : MonoBehaviourPunCallbacks
 {
@@ -30,11 +31,29 @@ public class LevelGameManager : MonoBehaviourPunCallbacks
     [Tooltip("Urutan nama scene level (Contoh: Level1, Level2, Level3)")]
     public string[] levelScenes = { "Level1", "Level2", "Level3" };
 
+    [Header("=== UI PAUSE SYSTEM ===")]
+    public GameObject pausePanel;
+    public Button pauseSettingBtn;
+    public Button pauseExitBtn;
+    public Button pauseCloseBtn;
+
+    [Header("=== UI SETTING PANEL ===")]
+    public GameObject settingPanel;
+    public Slider soundSlider;
+    public Button settingCloseBtn;
+
+    [Header("=== UI EXIT PANEL ===")]
+    public GameObject exitPanel;
+    public Button exitYesBtn;
+    public Button exitNoBtn;
+
     private float elapsedTime = 0f;
     private bool isRaceRunning = false;
     private bool isReturningToMenu = false;
+    private bool isPaused = false;
 
     public float CurrentRaceTime => elapsedTime;
+    public bool IsPaused => isPaused;
 
     private void Awake()
     {
@@ -72,13 +91,35 @@ public class LevelGameManager : MonoBehaviourPunCallbacks
             PhotonNetwork.AutomaticallySyncScene = true;
         }
 
+        SetupPauseSystemUI();
         SpawnMarbles();
         isRaceRunning = true;
     }
 
     private void Update()
     {
-        if (!isRaceRunning) return;
+        // Dukungan tombol Escape untuk membuka/menutup Pause
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            if (!isPaused)
+            {
+                PauseGame();
+            }
+            else if (settingPanel != null && settingPanel.activeSelf)
+            {
+                CloseSettingPanel();
+            }
+            else if (exitPanel != null && exitPanel.activeSelf)
+            {
+                CloseExitPanel();
+            }
+            else
+            {
+                ResumeGame();
+            }
+        }
+
+        if (!isRaceRunning || isPaused) return;
 
         elapsedTime += Time.deltaTime;
 
@@ -88,6 +129,145 @@ public class LevelGameManager : MonoBehaviourPunCallbacks
         }
     }
 
+    // =========================================================
+    // SISTEM PAUSE, SETTING & EXIT
+    // =========================================================
+    private void SetupPauseSystemUI()
+    {
+        if (pausePanel != null) pausePanel.SetActive(false);
+        if (settingPanel != null) settingPanel.SetActive(false);
+        if (exitPanel != null) exitPanel.SetActive(false);
+
+        // Tombol di dalam PausePanel
+        if (pauseSettingBtn != null)
+        {
+            pauseSettingBtn.onClick.RemoveAllListeners();
+            pauseSettingBtn.onClick.AddListener(OpenSettingPanel);
+        }
+
+        if (pauseExitBtn != null)
+        {
+            pauseExitBtn.onClick.RemoveAllListeners();
+            pauseExitBtn.onClick.AddListener(OpenExitPanel);
+        }
+
+        if (pauseCloseBtn != null)
+        {
+            pauseCloseBtn.onClick.RemoveAllListeners();
+            pauseCloseBtn.onClick.AddListener(ResumeGame);
+        }
+
+        // Kontrol di dalam SettingPanel
+        if (soundSlider != null)
+        {
+            if (AudioManager.instance != null)
+            {
+                soundSlider.value = AudioManager.instance.GetAudioVolume();
+            }
+
+            soundSlider.onValueChanged.RemoveAllListeners();
+            soundSlider.onValueChanged.AddListener(OnSoundSliderChanged);
+        }
+
+        if (settingCloseBtn != null)
+        {
+            settingCloseBtn.onClick.RemoveAllListeners();
+            settingCloseBtn.onClick.AddListener(CloseSettingPanel);
+        }
+
+        // Tombol di dalam ExitPanel
+        if (exitYesBtn != null)
+        {
+            exitYesBtn.onClick.RemoveAllListeners();
+            exitYesBtn.onClick.AddListener(() =>
+            {
+                exitYesBtn.interactable = false;
+                ReturnToMainMenu();
+            });
+        }
+
+        if (exitNoBtn != null)
+        {
+            exitNoBtn.onClick.RemoveAllListeners();
+            exitNoBtn.onClick.AddListener(CloseExitPanel);
+        }
+    }
+
+    public void PauseGame()
+    {
+        isPaused = true;
+
+        // Di mode offline hentikan waktu; di mode online biarkan timeScale = 1 agar Photon tidak disconnect
+        if (!PhotonNetwork.IsConnected || !PhotonNetwork.InRoom)
+        {
+            Time.timeScale = 0f;
+        }
+
+        if (pausePanel != null) pausePanel.SetActive(true);
+        if (settingPanel != null) settingPanel.SetActive(false);
+        if (exitPanel != null) exitPanel.SetActive(false);
+
+        if (Camera.main != null && Camera.main.TryGetComponent(out CameraController camCtrl))
+        {
+            camCtrl.UnlockCursor();
+        }
+    }
+
+    public void ResumeGame()
+    {
+        isPaused = false;
+        Time.timeScale = 1f;
+
+        if (pausePanel != null) pausePanel.SetActive(false);
+        if (settingPanel != null) settingPanel.SetActive(false);
+        if (exitPanel != null) exitPanel.SetActive(false);
+
+        if (Camera.main != null && Camera.main.TryGetComponent(out CameraController camCtrl))
+        {
+            camCtrl.LockCursor();
+        }
+    }
+
+    public void OpenSettingPanel()
+    {
+        if (pausePanel != null) pausePanel.SetActive(false);
+        if (settingPanel != null) settingPanel.SetActive(true);
+
+        if (soundSlider != null && AudioManager.instance != null)
+        {
+            soundSlider.SetValueWithoutNotify(AudioManager.instance.GetAudioVolume());
+        }
+    }
+
+    public void CloseSettingPanel()
+    {
+        if (settingPanel != null) settingPanel.SetActive(false);
+        if (pausePanel != null) pausePanel.SetActive(true);
+    }
+
+    private void OnSoundSliderChanged(float value)
+    {
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.SetSoundVolume(value);
+        }
+    }
+
+    public void OpenExitPanel()
+    {
+        if (pausePanel != null) pausePanel.SetActive(false);
+        if (exitPanel != null) exitPanel.SetActive(true);
+    }
+
+    public void CloseExitPanel()
+    {
+        if (exitPanel != null) exitPanel.SetActive(false);
+        if (pausePanel != null) pausePanel.SetActive(true);
+    }
+
+    // =========================================================
+    // HELPER FORMAT & SPRITE
+    // =========================================================
     public static string FormatRaceTime(float timeInSeconds)
     {
         return timeInSeconds.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);

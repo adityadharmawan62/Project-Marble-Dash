@@ -29,18 +29,17 @@ public class AudioManager : MonoBehaviour
             currentSoundVolume = soundAudios[0].volume;
     }
 
-    // Fungsi mengubah volume BGM
     public void SetSoundVolume(float volume)
     {
         currentSoundVolume = volume;
-        foreach (AudioSource bgm in soundAudios)
+        foreach (AudioSource audio in soundAudios)
         {
-            if (bgm != null)
-                bgm.volume = volume;
+            if (audio != null)
+                audio.volume = volume;
         }
     }
 
-    public float GetBGMVolume() => currentSoundVolume;
+    public float GetAudioVolume() => currentSoundVolume;
 
     // Fungsi pemutar SFX
     public void PlaySound(SoundType type, bool loop = false)
