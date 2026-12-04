@@ -1514,6 +1514,50 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 375499740}
     m_Modifications:
+    - target: {fileID: 1461992992772853666, guid: b2b3e9f29405ccd478857db558745e22, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.88508
+      objectReference: {fileID: 0}
+    - target: {fileID: 1461992992772853666, guid: b2b3e9f29405ccd478857db558745e22, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.88508
+      objectReference: {fileID: 0}
+    - target: {fileID: 1461992992772853666, guid: b2b3e9f29405ccd478857db558745e22, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.88508
+      objectReference: {fileID: 0}
+    - target: {fileID: 1461992992772853666, guid: b2b3e9f29405ccd478857db558745e22, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 1461992992772853666, guid: b2b3e9f29405ccd478857db558745e22, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -358.99997
+      objectReference: {fileID: 0}
+    - target: {fileID: 1567146052220271125, guid: b2b3e9f29405ccd478857db558745e22, type: 3}
+      propertyPath: m_Padding.m_Top
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 1700505436933523035, guid: b2b3e9f29405ccd478857db558745e22, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.88508
+      objectReference: {fileID: 0}
+    - target: {fileID: 1700505436933523035, guid: b2b3e9f29405ccd478857db558745e22, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.88508
+      objectReference: {fileID: 0}
+    - target: {fileID: 1700505436933523035, guid: b2b3e9f29405ccd478857db558745e22, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.88508
+      objectReference: {fileID: 0}
+    - target: {fileID: 1700505436933523035, guid: b2b3e9f29405ccd478857db558745e22, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -200
+      objectReference: {fileID: 0}
+    - target: {fileID: 1700505436933523035, guid: b2b3e9f29405ccd478857db558745e22, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -359
+      objectReference: {fileID: 0}
     - target: {fileID: 2196468589695503590, guid: b2b3e9f29405ccd478857db558745e22, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -3937,6 +3981,10 @@ PrefabInstance:
       propertyPath: raceTimerText
       value: 
       objectReference: {fileID: 1432102757}
+    - target: {fileID: 985762326818367788, guid: 8fdc070323b4b1546b92e2ec08e26e17, type: 3}
+      propertyPath: aiMarblePrefab
+      value: 
+      objectReference: {fileID: 998314048088772919, guid: c205c1dc2891c414294cc7f00d0bd80a, type: 3}
     - target: {fileID: 985762326818367788, guid: 8fdc070323b4b1546b92e2ec08e26e17, type: 3}
       propertyPath: finishLineTransform
       value: 

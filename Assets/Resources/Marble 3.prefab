@@ -195,7 +195,7 @@ MonoBehaviour:
   visualMesh: {fileID: 6603174594106378703}
   ballRadius: 0.5
   cameraTransform: {fileID: 0}
-  jumpForce: 6
+  jumpForce: 5
   lookInput: {x: 0, y: 0}
 --- !u!114 &2636194496453580691
 MonoBehaviour:
