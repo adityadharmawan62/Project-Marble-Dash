@@ -1,159 +1,268 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using Photon.Pun;
 
-[RequireComponent(typeof(MarbleBase))]
-public class MarbleSkillController : MonoBehaviourPun
+public enum SkillType
 {
-    [Header("=== PENGATURAN DASH ===")]
-    [SerializeField] private float dashDuration = 3f;
-    [SerializeField] private float dashMultiplier = 2f;
+    Bomb,
+    Freeze,
+    Missile,
+    ProtectionBall,
+    Bullet
+}
 
-    [Header("=== PENGATURAN FREEZE ===")]
-    [SerializeField] private float freezeDuration = 3f;
+public class MarbleSkillController : MonoBehaviour
+{
+    [Header("Pengaturan Alur & Cooldown")]
+    [SerializeField] private float rouletteDuration = 2.0f;
+    [SerializeField] private float postSkillCooldown = 3.0f;
 
-    [Header("=== PENGATURAN PROTECTION BALL ===")]
+    [Header("Prefab Skill (Taruh di folder Resources jika pakai Photon)")]
+    [SerializeField] private GameObject bombPrefab;
+    [SerializeField] private GameObject missilePrefab;
     [SerializeField] private GameObject protectionBallPrefab;
-    [SerializeField] private float protectionDuration = 6f;
-    [SerializeField] private float orbitRadius = 1.5f;
-    [SerializeField] private float orbitSpeed = 240f;
-    [SerializeField] private float protectionBounceForce = 18f;
-
-    [Header("=== PENGATURAN BULLET ===")]
     [SerializeField] private GameObject bulletPrefab;
-    [SerializeField] private float bulletSpawnOffset = 0.9f;
+
+    [Header("Parameter Skill")]
+    [SerializeField] private float freezeDuration = 3f;
+    [SerializeField] private float protectionDuration = 6f;
+    [SerializeField] private float bombSpawnOffsetBack = 1.2f;
+    [SerializeField] private Transform finishLineReference; // Opsional, otomatis dicari jika kosong
 
     private MarbleBase marble;
-    private Coroutine dashRoutine;
-    private Coroutine freezeRoutine;
-    private Coroutine protectionRoutine;
-    private GameObject activeProtectionOrb;
+    private Rigidbody rb;
+    private PhotonView photonView;
+    private bool isBusyOrCooldown = false;
+
+    public bool CanPickupItem => !isBusyOrCooldown;
 
     private void Awake()
     {
         marble = GetComponent<MarbleBase>();
+        rb = GetComponent<Rigidbody>();
+        photonView = GetComponent<PhotonView>();
     }
 
-    public void ActivateSkill(SkillType type)
+    private void Start()
     {
-        if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom && photonView != null)
+        if (finishLineReference == null)
         {
-            photonView.RPC(nameof(RPC_ExecuteSkill), RpcTarget.All, (int)type);
+            var npc = GetComponent<NPCMarbleController>();
+            if (npc != null && npc.finishLine != null)
+            {
+                finishLineReference = npc.finishLine;
+            }
+            else
+            {
+                GameObject finishObj = GameObject.FindGameObjectWithTag("Finish");
+                if (finishObj != null) finishLineReference = finishObj.transform;
+            }
+        }
+    }
+
+    public bool TryTriggerSkillBox()
+    {
+        if (!CanPickupItem) return false;
+        if (!marble.IsLocallySimulated()) return false;
+
+        StartCoroutine(SkillRoutine());
+        return true;
+    }
+
+    private IEnumerator SkillRoutine()
+    {
+        isBusyOrCooldown = true;
+
+        // 1. Pilih skill secara acak
+        SkillType[] allSkills = (SkillType[])System.Enum.GetValues(typeof(SkillType));
+        SkillType chosenSkill = allSkills[Random.Range(0, allSkills.Length)];
+
+        // 2. Jalankan UI Roulette Mario Kart jika ini adalah Player Lokal
+        bool isLocalHumanPlayer = GetComponent<PlayerMarbleController>() != null && marble.IsLocallySimulated();
+        if (isLocalHumanPlayer && SkillRouletteUI.Instance != null)
+        {
+            yield return StartCoroutine(SkillRouletteUI.Instance.PlayRoulette(chosenSkill, rouletteDuration));
         }
         else
         {
-            ExecuteSkillLocal(type);
+            // NPC tetap menunggu durasi yang sama agar adil
+            yield return new WaitForSeconds(rouletteDuration);
+        }
+
+        // 3. Langsung jalankan efek skill yang terpilih
+        float skillActiveTime = ExecuteSkill(chosenSkill);
+
+        // 4. Tunggu durasi efek skill selesai (jika skill bertipe durasi) + tambahan cooldown
+        if (skillActiveTime > 0f)
+        {
+            yield return new WaitForSeconds(skillActiveTime);
+        }
+
+        yield return new WaitForSeconds(postSkillCooldown);
+
+        // 5. Buka kunci agar bisa mengambil skill item lagi
+        isBusyOrCooldown = false;
+    }
+
+    private float ExecuteSkill(SkillType skill)
+    {
+        switch (skill)
+        {
+            case SkillType.Bomb:
+                SpawnBomb();
+                return 0f;
+
+            case SkillType.Freeze:
+                TriggerFreezeAllOthers();
+                return freezeDuration;
+
+            case SkillType.Missile:
+                SpawnMissile();
+                return 0f;
+
+            case SkillType.ProtectionBall:
+                SpawnProtectionBall();
+                return protectionDuration;
+
+            case SkillType.Bullet:
+                Spawn8Bullets();
+                return 0f;
+        }
+        return 0f;
+    }
+
+    // --- IMPLEMENTASI 5 SKILL ---
+
+    private void SpawnBomb()
+    {
+        Vector3 moveBackDir = rb.linearVelocity.sqrMagnitude > 0.2f
+            ? -new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z).normalized
+            : -transform.forward;
+
+        Vector3 spawnPos = transform.position + moveBackDir * bombSpawnOffsetBack;
+
+        GameObject bombObj = InstantiateNetworkOrLocal(bombPrefab, spawnPos, Quaternion.identity);
+        if (bombObj.TryGetComponent(out SkillBomb bomb))
+        {
+            bomb.Initialize(marble);
+        }
+    }
+
+    private void TriggerFreezeAllOthers()
+    {
+        if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom && photonView != null)
+        {
+            photonView.RPC(nameof(RPC_ApplyFreeze), RpcTarget.Others, freezeDuration);
+        }
+        else
+        {
+            ApplyFreezeLocal(freezeDuration);
         }
     }
 
     [PunRPC]
-    private void RPC_ExecuteSkill(int skillIndex)
+    private void RPC_ApplyFreeze(float duration)
     {
-        ExecuteSkillLocal((SkillType)skillIndex);
+        ApplyFreezeLocal(duration);
     }
 
-    private void ExecuteSkillLocal(SkillType type)
+    private void ApplyFreezeLocal(float duration)
     {
-        switch (type)
+        foreach (MarbleBase target in MarbleBase.ActiveMarbles)
         {
-            case SkillType.Dash:
-                if (dashRoutine != null) StopCoroutine(dashRoutine);
-                dashRoutine = StartCoroutine(DashRoutine());
-                break;
-
-            case SkillType.Freeze:
-                TriggerFreezeOthers();
-                break;
-
-            case SkillType.ProtectionBall:
-                if (protectionRoutine != null) StopCoroutine(protectionRoutine);
-                protectionRoutine = StartCoroutine(ProtectionBallRoutine());
-                break;
-
-            case SkillType.Bullet:
-                FireEightDirectionBullets();
-                break;
-        }
-    }
-
-    // 1. DASH: Kecepatan bertambah 2x lipat
-    private IEnumerator DashRoutine()
-    {
-        marble.SetSpeedMultiplier(dashMultiplier);
-        yield return new WaitForSeconds(dashDuration);
-        marble.SetSpeedMultiplier(1f);
-        dashRoutine = null;
-    }
-
-    // 2. FREEZE: Bekukan semua player/NPC lain selama 3 detik
-    private void TriggerFreezeOthers()
-    {
-        MarbleSkillController[] allMarbles = FindObjectsByType<MarbleSkillController>(FindObjectsSortMode.None);
-        foreach (MarbleSkillController otherHandler in allMarbles)
-        {
-            if (otherHandler != this)
+            if (target != null && target != marble)
             {
-                otherHandler.ApplyFreeze(freezeDuration);
+                StartCoroutine(FreezeTargetCoroutine(target, duration));
             }
         }
     }
 
-    public void ApplyFreeze(float duration)
+    private IEnumerator FreezeTargetCoroutine(MarbleBase target, float duration)
     {
-        if (freezeRoutine != null) StopCoroutine(freezeRoutine);
-        freezeRoutine = StartCoroutine(FreezeRoutine(duration));
-    }
-
-    private IEnumerator FreezeRoutine(float duration)
-    {
-        marble.SetFrozen(true);
+        target.SetFrozen(true);
         yield return new WaitForSeconds(duration);
-        marble.SetFrozen(false);
-        freezeRoutine = null;
+        if (target != null)
+        {
+            target.SetFrozen(false);
+        }
     }
 
-    // 3. PROTECTION BALL: 1 bola mengitari player & memantulkan lawan
-    private IEnumerator ProtectionBallRoutine()
+    private void SpawnMissile()
     {
-        if (activeProtectionOrb != null) Destroy(activeProtectionOrb);
+        MarbleBase leadingEnemy = FindLeadingEnemy();
+        Vector3 forwardDir = rb.linearVelocity.sqrMagnitude > 0.2f
+            ? new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z).normalized
+            : transform.forward;
 
-        if (protectionBallPrefab != null)
+        Vector3 spawnPos = transform.position + forwardDir * 1.2f;
+        GameObject missileObj = InstantiateNetworkOrLocal(missilePrefab, spawnPos, Quaternion.LookRotation(forwardDir));
+
+        if (missileObj.TryGetComponent(out SkillMissile missile))
         {
-            activeProtectionOrb = Instantiate(protectionBallPrefab, transform.position, Quaternion.identity);
-            if (activeProtectionOrb.TryGetComponent(out ProtectionBall orb))
+            missile.Initialize(marble, leadingEnemy);
+        }
+    }
+
+    private MarbleBase FindLeadingEnemy()
+    {
+        MarbleBase bestTarget = null;
+        int highestCheckpoint = -999;
+        float closestDistToFinish = float.MaxValue;
+
+        foreach (MarbleBase candidate in MarbleBase.ActiveMarbles)
+        {
+            if (candidate == null || candidate == marble) continue;
+
+            int cp = candidate.CurrentCheckpointIndex;
+            float distToFinish = finishLineReference != null
+                ? Vector3.Distance(candidate.transform.position, finishLineReference.position)
+                : Vector3.Distance(transform.position, candidate.transform.position);
+
+            // Prioritaskan checkpoint tertinggi; jika sama, pilih yang paling dekat ke garis finish
+            if (cp > highestCheckpoint || (cp == highestCheckpoint && distToFinish < closestDistToFinish))
             {
-                orb.Initialize(marble, orbitRadius, orbitSpeed, protectionBounceForce);
+                highestCheckpoint = cp;
+                closestDistToFinish = distToFinish;
+                bestTarget = candidate;
             }
         }
-
-        yield return new WaitForSeconds(protectionDuration);
-
-        if (activeProtectionOrb != null)
-        {
-            Destroy(activeProtectionOrb);
-            activeProtectionOrb = null;
-        }
-        protectionRoutine = null;
+        return bestTarget;
     }
 
-    // 4. BULLET: Tembak 8 peluru ke 8 arah horizontal (kelipatan 45 derajat)
-    private void FireEightDirectionBullets()
+    private void SpawnProtectionBall()
     {
-        if (bulletPrefab == null) return;
+        GameObject protObj = InstantiateNetworkOrLocal(protectionBallPrefab, transform.position, Quaternion.identity);
+        if (protObj.TryGetComponent(out SkillProtectionBall prot))
+        {
+            prot.Initialize(marble, protectionDuration);
+        }
+    }
 
+    private void Spawn8Bullets()
+    {
         for (int i = 0; i < 8; i++)
         {
-            float angleDeg = i * 45f;
-            float angleRad = angleDeg * Mathf.Deg2Rad;
-            Vector3 dir = new Vector3(Mathf.Cos(angleRad), 0f, Mathf.Sin(angleRad)).normalized;
+            float angle = i * 45f; // 360 / 8 = 45 derajat per arah horizontal
+            Quaternion rot = Quaternion.Euler(0f, angle, 0f);
+            Vector3 dir = rot * Vector3.forward;
+            Vector3 spawnPos = transform.position + dir * 0.9f;
 
-            Vector3 spawnPos = transform.position + dir * bulletSpawnOffset;
-            GameObject bulletObj = Instantiate(bulletPrefab, spawnPos, Quaternion.LookRotation(dir));
-
+            GameObject bulletObj = InstantiateNetworkOrLocal(bulletPrefab, spawnPos, rot);
             if (bulletObj.TryGetComponent(out SkillBullet bullet))
             {
                 bullet.Initialize(marble, dir);
             }
         }
+    }
+
+    private GameObject InstantiateNetworkOrLocal(GameObject prefab, Vector3 pos, Quaternion rot)
+    {
+        if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
+        {
+            // Pastikan prefab diletakkan di folder Assets/Resources/
+            return PhotonNetwork.Instantiate(prefab.name, pos, rot);
+        }
+        return Instantiate(prefab, pos, rot);
     }
 }

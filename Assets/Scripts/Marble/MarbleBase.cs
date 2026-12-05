@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public abstract class MarbleBase : MonoBehaviour
 {
@@ -27,10 +28,25 @@ public abstract class MarbleBase : MonoBehaviour
     protected float speedMultiplier = 1f;
     public bool IsFrozen { get; private set; }
 
+    public static readonly List<MarbleBase> ActiveMarbles = new List<MarbleBase>();
+
+    public int CurrentCheckpointIndex => currentCheckpointIndex;
+    public Vector3 CurrentRespawnPosition => currentRespawnPosition;
+
     protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody>();
         currentRespawnPosition = transform.position;
+    }
+
+    protected virtual void OnEnable()
+    {
+        if (!ActiveMarbles.Contains(this)) ActiveMarbles.Add(this);
+    }
+
+    protected virtual void OnDisable()
+    {
+        ActiveMarbles.Remove(this);
     }
 
     protected virtual void Start()
@@ -110,10 +126,16 @@ public abstract class MarbleBase : MonoBehaviour
         }
     }
 
-    protected virtual void Respawn()
+    public virtual void Respawn()
     {
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
         transform.position = currentRespawnPosition;
+    }
+
+    // Helper untuk mengetahui apakah objek ini dikontrol secara lokal (Player lokal atau NPC)
+    public virtual bool IsLocallySimulated()
+    {
+        return true;
     }
 }

@@ -197,7 +197,7 @@ public class NPCMarbleController : MarbleBase
         }
     }
 
-    protected override void Respawn()
+    public override void Respawn()
     {
         if (isJumpingLink)
         {

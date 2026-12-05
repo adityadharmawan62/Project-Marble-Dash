@@ -63,11 +63,7 @@ MonoBehaviour:
   finishLineTransform: {fileID: 0}
   raceTimerText: {fileID: 0}
   mainMenuSceneName: Main Menu
-  levelScenes:
-  - Level 1 - AI
-  - Level 2 - AI
-  - Level 3 - AI
-  pauseBtn: {fileID: 0}
+  levelScenes: []
   pausePanel: {fileID: 0}
   pauseSettingBtn: {fileID: 0}
   pauseExitBtn: {fileID: 0}

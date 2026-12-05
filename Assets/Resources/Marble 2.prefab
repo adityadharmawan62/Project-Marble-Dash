@@ -249,13 +249,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bd1c0aa9a65264479a1f7b7281efa83, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MarbleSkillController
-  dashDuration: 3
-  dashMultiplier: 2
-  freezeDuration: 3
+  rouletteDuration: 2
+  postSkillCooldown: 1
+  bombPrefab: {fileID: 1463499977614793763, guid: b7f13fecfcd58114abdfa0af134fd9f6, type: 3}
+  missilePrefab: {fileID: 1463499977614793763, guid: 2fc52e47c68a64045adeb26bd35b166e, type: 3}
   protectionBallPrefab: {fileID: 1463499977614793763, guid: 8e5878a630d15c6408f1819fbde0f280, type: 3}
-  protectionDuration: 6
-  orbitRadius: 1.5
-  orbitSpeed: 240
-  protectionBounceForce: 18
   bulletPrefab: {fileID: 1463499977614793763, guid: 6584d60a6c80cb04d8370f74e2850e42, type: 3}
-  bulletSpawnOffset: 0.9
+  freezeDuration: 3
+  protectionDuration: 6
+  bombSpawnOffsetBack: 1.2
+  finishLineReference: {fileID: 0}

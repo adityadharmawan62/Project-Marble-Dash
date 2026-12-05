@@ -1,30 +1,19 @@
 using System.Collections;
 using UnityEngine;
 
-public enum SkillType
-{
-    Dash,
-    Freeze,
-    ProtectionBall,
-    Bullet
-}
-
 public class SkillPickup : MonoBehaviour
 {
-    [Header("Konfigurasi Skill")]
-    public SkillType skillType;
-    [Tooltip("Waktu muncul kembali setelah diambil (detik)")]
-    public float respawnDelay = 5f;
-    public float rotateSpeed = 90f;
+    [SerializeField] private float respawnTime = 5f;
+    [SerializeField] private float rotateSpeed = 90f;
 
     private Collider col;
-    private Renderer[] renderers;
+    private MeshRenderer[] renderers;
     private bool isAvailable = true;
 
     private void Awake()
     {
         col = GetComponent<Collider>();
-        renderers = GetComponentsInChildren<Renderer>();
+        renderers = GetComponentsInChildren<MeshRenderer>();
     }
 
     private void Update()
@@ -39,27 +28,23 @@ public class SkillPickup : MonoBehaviour
     {
         if (!isAvailable) return;
 
-        if (other.TryGetComponent(out MarbleSkillController skillHandler))
+        MarbleSkillController skillCtrl = other.GetComponentInParent<MarbleSkillController>();
+        if (skillCtrl != null && skillCtrl.TryTriggerSkillBox())
         {
-            // Di mode online, hanya klien pemilik kelereng yang memicu pengambilan
-            if (other.TryGetComponent(out PlayerMarbleController player) && !player.IsLocalControlled)
-                return;
-
-            skillHandler.ActivateSkill(skillType);
-            StartCoroutine(RespawnRoutine());
+            StartCoroutine(RespawnBoxRoutine());
         }
     }
 
-    private IEnumerator RespawnRoutine()
+    private IEnumerator RespawnBoxRoutine()
     {
         isAvailable = false;
-        if (col != null) col.enabled = false;
+        col.enabled = false;
         foreach (var r in renderers) r.enabled = false;
 
-        yield return new WaitForSeconds(respawnDelay);
+        yield return new WaitForSeconds(respawnTime);
 
         isAvailable = true;
-        if (col != null) col.enabled = true;
+        col.enabled = true;
         foreach (var r in renderers) r.enabled = true;
     }
 }

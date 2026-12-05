@@ -1,71 +1,65 @@
 using UnityEngine;
+using Photon.Pun;
 
-[RequireComponent(typeof(Rigidbody), typeof(Collider))]
 public class SkillBullet : MonoBehaviour
 {
-    [SerializeField] private float speed = 18f;
+    [SerializeField] private float bulletSpeed = 18f;
     [SerializeField] private float lifeTime = 5f;
-    [SerializeField] private float playerBounceForce = 15f;
 
     private MarbleBase owner;
     private Rigidbody rb;
-    private Vector3 currentVelocity;
+    private Vector3 currentDirection;
 
-    public void Initialize(MarbleBase shooter, Vector3 direction)
+    private void Awake()
     {
-        owner = shooter;
         rb = GetComponent<Rigidbody>();
-        rb.useGravity = false;
-        rb.linearDamping = 0f;
-        rb.angularDamping = 0f;
+    }
 
-        // Abaikan tabrakan awal dengan penembak
-        if (owner != null && owner.TryGetComponent(out Collider ownerCol))
+    public void Initialize(MarbleBase ownerMarble, Vector3 direction)
+    {
+        owner = ownerMarble;
+        currentDirection = new Vector3(direction.x, 0f, direction.z).normalized;
+        rb.linearVelocity = currentDirection * bulletSpeed;
+
+        // Pastikan peluru tidak bertabrakan dengan pemilik saat baru ditembakkan
+        if (owner != null && owner.TryGetComponent(out Collider ownerCol) && TryGetComponent(out Collider myCol))
         {
-            Physics.IgnoreCollision(GetComponent<Collider>(), ownerCol, true);
+            Physics.IgnoreCollision(myCol, ownerCol, true);
         }
-
-        direction.y = 0f;
-        currentVelocity = direction.normalized * speed;
-        rb.linearVelocity = currentVelocity;
 
         Destroy(gameObject, lifeTime);
     }
 
     private void FixedUpdate()
     {
-        // Jaga agar kecepatan peluru tetap konstan di bidang horizontal selama 5 detik
+        // Jaga kecepatan konstan dan tetap horizontal setelah memantul
         Vector3 flatVel = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
         if (flatVel.sqrMagnitude > 0.01f)
         {
-            currentVelocity = flatVel.normalized * speed;
+            currentDirection = flatVel.normalized;
         }
-        rb.linearVelocity = currentVelocity;
+        rb.linearVelocity = currentDirection * bulletSpeed;
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        // Hitung arah pantulan menggunakan Vector3.Reflect terhadap permukaan tembok/player
+        // Pantulkan arah secara matematis agar pantulan terhadap tembok & player selalu tajam
         if (collision.contactCount > 0)
         {
             Vector3 normal = collision.GetContact(0).normal;
             normal.y = 0f;
             if (normal.sqrMagnitude > 0.001f)
             {
-                normal.Normalize();
-                currentVelocity = Vector3.Reflect(currentVelocity.normalized, normal) * speed;
-                rb.linearVelocity = currentVelocity;
+                currentDirection = Vector3.Reflect(currentDirection, normal.normalized).normalized;
+                rb.linearVelocity = currentDirection * bulletSpeed;
             }
         }
 
-        // Jika menabrak Player / NPC lain, berikan efek pantulan tambahan pada target
-        if (collision.gameObject.TryGetComponent(out MarbleBase hitMarble) && hitMarble != owner)
+        // Jika mengenai player/NPC lain -> langsung mati dan kembali ke checkpoint
+        MarbleBase hitMarble = collision.gameObject.GetComponentInParent<MarbleBase>();
+        if (hitMarble != null && hitMarble != owner)
         {
-            Vector3 pushDir = (hitMarble.transform.position - transform.position);
-            pushDir.y = 0f;
-            pushDir.Normalize();
-
-            hitMarble.ApplyExternalKnockback((pushDir + Vector3.up * 0.2f).normalized * playerBounceForce);
+            hitMarble.Respawn();
         }
     }
 }
