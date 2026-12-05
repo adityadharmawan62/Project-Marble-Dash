@@ -9,16 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Berusaha Fix/Main Menu.unity
     guid: 545252d9fe35062489a7cd1b9df41396
   - enabled: 1
-    path: Assets/Scenes/Berusaha Fix/PVP/Level 1 - PVP.unity
-    guid: 682e80f9c2549b04c93d508414c60f4a
-  - enabled: 1
-    path: Assets/Scenes/Berusaha Fix/PVP/Level 2 - PVP.unity
-    guid: 0aceeac5f0e421044a640240932ad5db
-  - enabled: 1
-    path: Assets/Scenes/Berusaha Fix/PVP/Level 3 - PVP.unity
-    guid: 74e799662d2b3614ba2971a54ca63c2d
-  - enabled: 1
-    path: Assets/Scenes/Berusaha Fix/AI/Level 1 - AI.unity
+    path: Assets/Scenes/Berusaha Fix/Map 1.unity
     guid: 6afbb82a64696484cab45f2b255a2aaf
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

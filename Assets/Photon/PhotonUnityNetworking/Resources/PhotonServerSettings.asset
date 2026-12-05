@@ -43,6 +43,7 @@ MonoBehaviour:
   - RPC_RecordPlayerFinish
   - RPC_ExecuteSkill
   - RPC_ApplyFreeze
+  - RPC_RequestReturnRoomToMainMenu
   DisableAutoOpenWizard: 1
   ShowSettings: 0
   DevRegionSetOnce: 0

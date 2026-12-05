@@ -882,6 +882,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LevelManager
       objectReference: {fileID: 0}
+    - target: {fileID: 7268385740675256603, guid: 8fdc070323b4b1546b92e2ec08e26e17, type: 3}
+      propertyPath: sceneViewId
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4457,19 +4461,6 @@ MonoBehaviour:
   rankContent: {fileID: 0}
   playerStatsPrefab: {fileID: 3306568412353878665, guid: 95ed2be7abd99554a99ea9275a59993a, type: 3}
   mainMenuButton: {fileID: 0}
-  nextLevelButton: {fileID: 0}
-  winLosePanelGame: {fileID: 0}
-  MainMenuBtn: {fileID: 0}
-  winnerImgPrefab: {fileID: 0}
-  WinnerContentRank1: {fileID: 0}
-  WinnerContentRank2: {fileID: 0}
-  WinnerContentRank3: {fileID: 0}
-  PlayerName1Text: {fileID: 0}
-  PlayerName2Text: {fileID: 0}
-  PlayerName3Text: {fileID: 0}
-  MarblePlayer1Img: {fileID: 0}
-  MarblePlayer2Img: {fileID: 0}
-  MarblePlayer3Img: {fileID: 0}
 --- !u!65 &1914291800
 BoxCollider:
   m_ObjectHideFlags: 0

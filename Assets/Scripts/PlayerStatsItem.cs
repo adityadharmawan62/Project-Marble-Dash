@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.UI; // <-- TAMBAHKAN INI UNTUK KOMPONEN IMAGE
+using UnityEngine.UI; 
 using TMPro;
 
 public class PlayerStatsItem : MonoBehaviour
