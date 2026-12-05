@@ -9,8 +9,8 @@ public class SkillMissile : MonoBehaviour
     [SerializeField] private float upwardLift = 7f;
     [SerializeField] private float maxLifeTime = 8f;
 
-    private MarbleBase owner;
-    private MarbleBase target;
+    private PlayerMarbleController owner;
+    private PlayerMarbleController target;
     private Rigidbody rb;
 
     private void Awake()
@@ -18,7 +18,7 @@ public class SkillMissile : MonoBehaviour
         rb = GetComponent<Rigidbody>();
     }
 
-    public void Initialize(MarbleBase ownerMarble, MarbleBase leadingEnemy)
+    public void Initialize(PlayerMarbleController ownerMarble, PlayerMarbleController leadingEnemy)
     {
         owner = ownerMarble;
         target = leadingEnemy;
@@ -41,7 +41,7 @@ public class SkillMissile : MonoBehaviour
     {
         if (other.isTrigger) return; // Abaikan trigger box item / checkpoint
 
-        MarbleBase hitMarble = other.GetComponentInParent<MarbleBase>();
+        PlayerMarbleController hitMarble = other.GetComponentInParent<PlayerMarbleController>();
         if (hitMarble != null)
         {
             if (hitMarble == owner) return; // Abaikan pemilik misil

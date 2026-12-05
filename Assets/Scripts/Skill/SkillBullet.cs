@@ -6,7 +6,7 @@ public class SkillBullet : MonoBehaviour
     [SerializeField] private float bulletSpeed = 18f;
     [SerializeField] private float lifeTime = 5f;
 
-    private MarbleBase owner;
+    private PlayerMarbleController owner;
     private Rigidbody rb;
     private Vector3 currentDirection;
 
@@ -15,7 +15,7 @@ public class SkillBullet : MonoBehaviour
         rb = GetComponent<Rigidbody>();
     }
 
-    public void Initialize(MarbleBase ownerMarble, Vector3 direction)
+    public void Initialize(PlayerMarbleController ownerMarble, Vector3 direction)
     {
         owner = ownerMarble;
         currentDirection = new Vector3(direction.x, 0f, direction.z).normalized;
@@ -56,7 +56,7 @@ public class SkillBullet : MonoBehaviour
         }
 
         // Jika mengenai player/NPC lain -> langsung mati dan kembali ke checkpoint
-        MarbleBase hitMarble = collision.gameObject.GetComponentInParent<MarbleBase>();
+        PlayerMarbleController hitMarble = collision.gameObject.GetComponentInParent<PlayerMarbleController>();
         if (hitMarble != null && hitMarble != owner)
         {
             hitMarble.Respawn();

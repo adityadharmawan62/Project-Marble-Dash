@@ -1,17 +1,44 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Photon.Pun;
 
-public class PlayerMarbleController : MarbleBase
+public class PlayerMarbleController : MonoBehaviour
 {
+    [Header("Pergerakan Dasar")]
+    public float moveForce = 15f;
+    public float maxSpeed = 10f;
+    [SerializeField] private LayerMask groundLayer;
+
     [Header("Pengaturan Player")]
     public Transform cameraTransform;
     [SerializeField] private float jumpForce = 5f;
 
+    [Header("Sistem Respawn")]
+    public float fallThreshold = -10f;
+
+    [Header("Rotasi Visual Bola")]
+    [Tooltip("Masukkan child objek Mesh/Model 3D kelereng ke sini")]
+    public Transform visualMesh;
+    [Tooltip("Radius bola dalam satuan Unity (default Sphere = 0.5)")]
+    public float ballRadius = 0.5f;
+
     [HideInInspector] public Vector2 lookInput;
 
+    public static readonly List<PlayerMarbleController> ActiveMarbles = new List<PlayerMarbleController>();
+
+    private Rigidbody rb;
     private PhotonView photonView;
+    private Vector2 moveDir;
+    private Vector3 currentRespawnPosition;
+    private Vector3 lastPosition;
+    private int currentCheckpointIndex = -1;
+    private float speedMultiplier = 1f;
     private bool jumpRequested;
+
+    public bool IsFrozen { get; private set; }
+    public int CurrentCheckpointIndex => currentCheckpointIndex;
+    public Vector3 CurrentRespawnPosition => currentRespawnPosition;
 
     public bool IsLocalControlled
     {
@@ -21,19 +48,30 @@ public class PlayerMarbleController : MarbleBase
             {
                 return photonView.IsMine;
             }
-            return true; // Mode Offline
+            return true; // Mode Offline / Testing
         }
     }
 
-    protected override void Awake()
+    private void Awake()
     {
-        base.Awake();
+        rb = GetComponent<Rigidbody>();
         photonView = GetComponent<PhotonView>();
+        currentRespawnPosition = transform.position;
     }
 
-    protected override void Start()
+    private void OnEnable()
     {
-        base.Start();
+        if (!ActiveMarbles.Contains(this)) ActiveMarbles.Add(this);
+    }
+
+    private void OnDisable()
+    {
+        ActiveMarbles.Remove(this);
+    }
+
+    private void Start()
+    {
+        lastPosition = transform.position;
 
         // Setup khusus Mode Online (Photon PUN 2)
         if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom && photonView != null)
@@ -64,9 +102,9 @@ public class PlayerMarbleController : MarbleBase
         }
     }
 
-    protected override void Update()
+    private void Update()
     {
-        base.Update(); // Tetap putar visual bola milik lawan di jaringan
+        RotateVisualBall(); // Tetap putar visual bola milik lawan di jaringan
 
         if (!IsLocalControlled) return;
 
@@ -117,7 +155,88 @@ public class PlayerMarbleController : MarbleBase
         }
     }
 
+    // --- PERGERAKAN & FISIKA ---
+
+    private void ApplyHorizontalMovement(Vector3 worldDirection)
+    {
+        if (IsFrozen) return;
+
+        float currentMaxSpeed = maxSpeed * speedMultiplier;
+        float currentMoveForce = moveForce * speedMultiplier;
+
+        Vector3 horizontalVel = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+        if (horizontalVel.magnitude < currentMaxSpeed)
+        {
+            rb.AddForce(worldDirection * currentMoveForce, ForceMode.Acceleration);
+        }
+    }
+
+    private void RotateVisualBall()
+    {
+        if (visualMesh == null || ballRadius <= 0f) return;
+
+        Vector3 displacement = transform.position - lastPosition;
+        displacement.y = 0f;
+
+        float distance = displacement.magnitude;
+        if (distance > 0.0001f)
+        {
+            Vector3 rotationAxis = Vector3.Cross(Vector3.up, displacement.normalized);
+            float angle = (distance / (2f * Mathf.PI * ballRadius)) * 360f;
+            visualMesh.Rotate(rotationAxis, angle, Space.World);
+        }
+
+        lastPosition = transform.position;
+    }
+
+    private bool IsGrounded() =>
+        Physics.Raycast(transform.position, Vector3.down, 0.6f, groundLayer);
+
+    // --- EFEK SKILL & CHECKPOINT ---
+
+    public void SetSpeedMultiplier(float multiplier)
+    {
+        speedMultiplier = multiplier;
+    }
+
+    public void SetFrozen(bool frozen)
+    {
+        IsFrozen = frozen;
+        if (frozen && rb != null && !rb.isKinematic)
+        {
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+        }
+    }
+
+    public void ApplyExternalKnockback(Vector3 force)
+    {
+        if (rb != null && !rb.isKinematic)
+        {
+            rb.AddForce(force, ForceMode.Impulse);
+        }
+    }
+
+    public void UpdateCheckpoint(Vector3 newSpawnPoint, int checkpointIndex)
+    {
+        if (checkpointIndex > currentCheckpointIndex)
+        {
+            currentRespawnPosition = newSpawnPoint;
+            currentCheckpointIndex = checkpointIndex;
+        }
+    }
+
+    public void Respawn()
+    {
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+        transform.position = currentRespawnPosition;
+    }
+
+    public bool IsLocallySimulated() => IsLocalControlled;
+
     // --- INPUT SYSTEM METHODS ---
+
     public void OnMove(InputValue value)
     {
         if (IsLocalControlled) moveDir = value.Get<Vector2>();

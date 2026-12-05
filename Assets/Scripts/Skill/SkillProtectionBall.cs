@@ -8,10 +8,10 @@ public class SkillProtectionBall : MonoBehaviour
     [SerializeField] private float knockbackForce = 16f;
     [SerializeField] private float upwardLift = 4f;
 
-    private MarbleBase owner;
+    private PlayerMarbleController owner;
     private float currentAngle;
 
-    public void Initialize(MarbleBase ownerMarble, float duration)
+    public void Initialize(PlayerMarbleController ownerMarble, float duration)
     {
         owner = ownerMarble;
         Destroy(gameObject, duration);
@@ -33,8 +33,8 @@ public class SkillProtectionBall : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        // Karena IsTrigger = true, objek ini otomatis tembus tembok dan hanya bereaksi pada MarbleBase
-        MarbleBase hitMarble = other.GetComponentInParent<MarbleBase>();
+        // Karena IsTrigger = true, objek ini otomatis tembus tembok dan hanya bereaksi pada PlayerMarbleController
+        PlayerMarbleController hitMarble = other.GetComponentInParent<PlayerMarbleController>();
         if (hitMarble != null && hitMarble != owner)
         {
             Vector3 pushDir = (hitMarble.transform.position - owner.transform.position);

@@ -8,10 +8,10 @@ public class SkillBomb : MonoBehaviour
     [SerializeField] private float lifeTime = 20f;
     [SerializeField] private float armDelay = 0.4f; // Jeda singkat agar pemilik tidak langsung meledakkan diri
 
-    private MarbleBase owner;
+    private PlayerMarbleController owner;
     private float spawnTime;
 
-    public void Initialize(MarbleBase ownerMarble)
+    public void Initialize(PlayerMarbleController ownerMarble)
     {
         owner = ownerMarble;
         spawnTime = Time.time;
@@ -26,7 +26,7 @@ public class SkillBomb : MonoBehaviour
     {
         if (Time.time - spawnTime < armDelay) return;
 
-        MarbleBase hitMarble = other.GetComponentInParent<MarbleBase>();
+        PlayerMarbleController hitMarble = other.GetComponentInParent<PlayerMarbleController>();
         if (hitMarble != null && hitMarble != owner)
         {
             Vector3 pushDir = (hitMarble.transform.position - transform.position);

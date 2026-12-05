@@ -10,7 +10,7 @@ public class Checkpoint : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        MarbleBase marble = other.GetComponent<MarbleBase>();
+        PlayerMarbleController marble = other.GetComponent<PlayerMarbleController>();
         
         if (marble != null)
         {

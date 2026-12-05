@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 using TMPro;
 using Photon.Pun;
 using Photon.Realtime;
@@ -17,7 +16,6 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
 
     [Header("=== MAIN MENU UI ===")]
     public TMP_InputField playerNameInput;
-    public Button aiBtn;
     public Button buatRoomBtn;
     public Button joinRoomBtn;
     public Button optionBtn;
@@ -25,7 +23,6 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
     public Button exitBtn;
 
     [Header("=== PANEL UTAMA & POPUP ===")]
-    public GameObject roomAIPanel;
     public GameObject roomPvpPanel;
     public GameObject searchRoomPanel;
     public GameObject optionPanel;
@@ -34,30 +31,14 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
 
     [Header("=== OPTION PANEL UI (AUDIO) ===")]
     public Slider soundVolumeSlider;
-    public TMP_Text volumePercentageText;
+    //public TMP_Text volumePercentageText;
 
     [Header("=== TOMBOL CLOSE PANEL ===")]
     public Button closeOptionBtn;
     public Button closeCreditBtn;
     public Button closeExitBtn;
     public Button confirmExitAppBtn;
-    public Button leaveRoomAIBtn;
     public Button leaveRoomPvpBtn;
-
-    [Header("=== ROOM AI UI ===")]
-    public Transform aiPlayerListContainer;
-    public Image aiMarbleImg;
-    public TMP_Text aiMarbleTypeText;
-    public Button aiPrevBtn;
-    public Button aiNextBtn;
-    public TMP_Dropdown maxAIDropdown;
-    public Button aiStartBtn;
-
-    [Header("=== ROOM AI MAP UI ===")]
-    public Image aiMapImg;
-    public TMP_Text aiMapNameText;
-    public Button aiMapPrevBtn;
-    public Button aiMapNextBtn;
 
     [Header("=== ROOM PVP UI ===")]
     public Transform pvpPlayerListContainer;
@@ -65,19 +46,16 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
     public TMP_Text pvpMarbleTypeText;
     public Button pvpPrevBtn;
     public Button pvpNextBtn;
-    public TMP_Dropdown maxPlayerDropdown;
     public Button pvpStartBtn;
-
-    [Header("=== ROOM PVP MAP UI ===")]
     public Image pvpMapImg;
     public TMP_Text pvpMapNameText;
     public Button pvpMapPrevBtn;
-    public Button pvpMapNextBtn; 
+    public Button pvpMapNextBtn;
+    public TMP_Dropdown maxPlayerDropdown;
 
     // Variabel Internal
     private int currentMarbleIndex = 0;
     private int currentMapIndex = 0;
-    private int currentMaxAI = 1;
     private int currentMaxPlayers = 2;
     private bool isConnectedToMaster = false;
 
@@ -85,10 +63,7 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
     public const string PREF_PLAYER_NAME = "PlayerName";
     public const string PREF_MARBLE_INDEX = "SelectedMarble";
     public const string PREF_MAP_INDEX = "SelectedMap";
-    public const string PREF_IS_AI_MODE = "IsAIMode";
-    public const string PREF_AI_COUNT = "AICount";
     public const string PREF_SOUND_VOLUME = "SoundVolume";
-    private const string PREF_RETURN_AI_ROOM = "ReturningFromAIMatch";
 
     private void Start()
     {
@@ -110,7 +85,7 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
             isConnectedToMaster = PhotonNetwork.IsConnectedAndReady;
         }
 
-        // 1. Jika kembali dari balapan PvP dan masih berada di dalam Room Photon
+        // Jika kembali dari balapan PvP dan masih berada di dalam Room Photon, buka kembali Room PvP
         if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
         {
             ShowOnlyPanel(roomPvpPanel);
@@ -119,17 +94,6 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
             UpdateMapDisplay();
             RefreshPvpPlayerList();
             UpdatePvpHostControls();
-            return;
-        }
-
-        // 2. Jika kembali dari balapan AI, buka kembali Room AI secara otomatis
-        if (PlayerPrefs.GetInt(PREF_IS_AI_MODE, 0) == 1 && PlayerPrefs.GetInt(PREF_RETURN_AI_ROOM, 0) == 1)
-        {
-            PlayerPrefs.SetInt(PREF_RETURN_AI_ROOM, 0);
-            ShowOnlyPanel(roomAIPanel);
-            UpdateMarbleDisplay();
-            UpdateMapDisplay();
-            RefreshAIPlayerList();
         }
     }
 
@@ -141,12 +105,6 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
 
         currentMarbleIndex = Mathf.Clamp(PlayerPrefs.GetInt(PREF_MARBLE_INDEX, 0), 0, Mathf.Max(0, marbleSprites.Length - 1));
         currentMapIndex = Mathf.Clamp(PlayerPrefs.GetInt(PREF_MAP_INDEX, 0), 0, Mathf.Max(0, availableMapScenes.Length - 1));
-
-        // Setup Dropdown Max AI (1 - 5)
-        maxAIDropdown.ClearOptions();
-        maxAIDropdown.AddOptions(new List<string> { "1 AI", "2 AI", "3 AI", "4 AI", "5 AI" });
-        maxAIDropdown.value = 0;
-        currentMaxAI = 1;
 
         // Setup Dropdown Max Player PvP (2 - 6)
         maxPlayerDropdown.ClearOptions();
@@ -180,7 +138,6 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
         if (soundVolumeSlider != null)
             soundVolumeSlider.onValueChanged.AddListener(OnSoundVolumeChanged);
 
-        aiBtn.onClick.AddListener(OpenRoomAI);
         buatRoomBtn.onClick.AddListener(CreatePvpRoom);
         joinRoomBtn.onClick.AddListener(JoinPvpRoom);
         optionBtn.onClick.AddListener(() => ShowOnlyPanel(optionPanel));
@@ -191,15 +148,6 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
         closeCreditBtn.onClick.AddListener(() => creditPanel.SetActive(false));
         closeExitBtn.onClick.AddListener(() => exitPanel.SetActive(false));
         if (confirmExitAppBtn != null) confirmExitAppBtn.onClick.AddListener(QuitApplication);
-
-        // Kontrol Room AI (Marble & Map)
-        aiPrevBtn.onClick.AddListener(() => ChangeMarble(-1));
-        aiNextBtn.onClick.AddListener(() => ChangeMarble(1));
-        if (aiMapPrevBtn != null) aiMapPrevBtn.onClick.AddListener(() => ChangeMap(-1));
-        if (aiMapNextBtn != null) aiMapNextBtn.onClick.AddListener(() => ChangeMap(1));
-        maxAIDropdown.onValueChanged.AddListener(OnMaxAIChanged);
-        aiStartBtn.onClick.AddListener(StartAIGame);
-        if (leaveRoomAIBtn != null) leaveRoomAIBtn.onClick.AddListener(CloseAllPanels);
 
         // Kontrol Room PvP (Marble & Map)
         pvpPrevBtn.onClick.AddListener(() => ChangeMarble(-1));
@@ -225,7 +173,6 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
 
     private void CloseAllPanels()
     {
-        if (roomAIPanel != null) roomAIPanel.SetActive(false);
         if (roomPvpPanel != null) roomPvpPanel.SetActive(false);
         if (searchRoomPanel != null) searchRoomPanel.SetActive(false);
         if (optionPanel != null) optionPanel.SetActive(false);
@@ -246,8 +193,8 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
         if (AudioManager.instance != null)
             AudioManager.instance.SetSoundVolume(volume);
 
-        if (volumePercentageText != null)
-            volumePercentageText.text = Mathf.RoundToInt(volume * 100f) + "%";
+        //if (volumePercentageText != null)
+        //    volumePercentageText.text = Mathf.RoundToInt(volume * 100f) + "%";
     }
 
     #endregion
@@ -259,9 +206,6 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
         string finalName = string.IsNullOrWhiteSpace(newName) ? "Player" : newName;
         PhotonNetwork.NickName = finalName;
         PlayerPrefs.SetString(PREF_PLAYER_NAME, finalName);
-
-        if (roomAIPanel != null && roomAIPanel.activeSelf)
-            RefreshAIPlayerList();
     }
 
     private void ChangeMarble(int direction)
@@ -285,9 +229,6 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
         string marbleLabel = "Marble " + (currentMarbleIndex + 1);
         Sprite selectedSprite = marbleSprites[currentMarbleIndex];
 
-        if (aiMarbleImg != null) aiMarbleImg.sprite = selectedSprite;
-        if (aiMarbleTypeText != null) aiMarbleTypeText.text = marbleLabel;
-
         if (pvpMarbleImg != null) pvpMarbleImg.sprite = selectedSprite;
         if (pvpMarbleTypeText != null) pvpMarbleTypeText.text = marbleLabel;
     }
@@ -296,7 +237,7 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
     {
         if (availableMapScenes == null || availableMapScenes.Length == 0) return;
 
-        // Di mode PvP, hanya Master Client (Host) yang boleh mengganti map
+        // Hanya Master Client (Host) yang boleh mengganti map di dalam Room
         if (PhotonNetwork.InRoom && !PhotonNetwork.IsMasterClient) return;
 
         currentMapIndex = (currentMapIndex + direction + availableMapScenes.Length) % availableMapScenes.Length;
@@ -319,11 +260,6 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
         string mapLabel = availableMapScenes[safeIndex];
         Sprite selectedMapSprite = (mapSprites != null && safeIndex < mapSprites.Length) ? mapSprites[safeIndex] : null;
 
-        // Update UI Map di Room AI
-        if (aiMapImg != null && selectedMapSprite != null) aiMapImg.sprite = selectedMapSprite;
-        if (aiMapNameText != null) aiMapNameText.text = mapLabel;
-
-        // Update UI Map di Room PvP
         if (pvpMapImg != null && selectedMapSprite != null) pvpMapImg.sprite = selectedMapSprite;
         if (pvpMapNameText != null) pvpMapNameText.text = mapLabel;
     }
@@ -334,51 +270,6 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
         {
             currentMapIndex = Mathf.Clamp((int)mapVal, 0, Mathf.Max(0, availableMapScenes.Length - 1));
         }
-    }
-
-    #endregion
-
-    #region === ALUR MODE AI (OFFLINE / LOKAL) ===
-
-    private void OpenRoomAI()
-    {
-        if (PhotonNetwork.InRoom)
-            PhotonNetwork.LeaveRoom();
-
-        ShowOnlyPanel(roomAIPanel);
-        UpdateMarbleDisplay();
-        UpdateMapDisplay();
-        RefreshAIPlayerList();
-    }
-
-    private void OnMaxAIChanged(int index)
-    {
-        currentMaxAI = index + 1;
-        RefreshAIPlayerList();
-    }
-
-    private void RefreshAIPlayerList()
-    {
-        foreach (Transform child in aiPlayerListContainer)
-            Destroy(child.gameObject);
-
-        string pName = string.IsNullOrWhiteSpace(playerNameInput.text) ? "Player" : playerNameInput.text;
-        SpawnPlayerItem(aiPlayerListContainer, pName);
-
-        for (int i = 1; i <= currentMaxAI; i++)
-            SpawnPlayerItem(aiPlayerListContainer, "AI" + i);
-    }
-
-    private void StartAIGame()
-    {
-        PlayerPrefs.SetInt(PREF_IS_AI_MODE, 1);
-        PlayerPrefs.SetInt(PREF_RETURN_AI_ROOM, 1);
-        PlayerPrefs.SetInt(PREF_AI_COUNT, currentMaxAI);
-        PlayerPrefs.SetInt(PREF_MARBLE_INDEX, currentMarbleIndex);
-        PlayerPrefs.SetInt(PREF_MAP_INDEX, currentMapIndex);
-        PlayerPrefs.Save();
-
-        SceneManager.LoadScene(GetSelectedMapScene());
     }
 
     #endregion
@@ -466,7 +357,6 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
     {
         if (!PhotonNetwork.IsMasterClient) return;
 
-        PlayerPrefs.SetInt(PREF_IS_AI_MODE, 0);
         PlayerPrefs.SetInt(PREF_MAP_INDEX, currentMapIndex);
         PlayerPrefs.Save();
 

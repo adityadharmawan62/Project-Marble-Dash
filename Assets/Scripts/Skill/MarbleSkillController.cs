@@ -30,7 +30,7 @@ public class MarbleSkillController : MonoBehaviour
     [SerializeField] private float bombSpawnOffsetBack = 1.2f;
     [SerializeField] private Transform finishLineReference; // Opsional, otomatis dicari jika kosong
 
-    private MarbleBase marble;
+    private PlayerMarbleController marble;
     private Rigidbody rb;
     private PhotonView photonView;
     private bool isBusyOrCooldown = false;
@@ -39,26 +39,9 @@ public class MarbleSkillController : MonoBehaviour
 
     private void Awake()
     {
-        marble = GetComponent<MarbleBase>();
+        marble = GetComponent<PlayerMarbleController>();
         rb = GetComponent<Rigidbody>();
         photonView = GetComponent<PhotonView>();
-    }
-
-    private void Start()
-    {
-        if (finishLineReference == null)
-        {
-            var npc = GetComponent<NPCMarbleController>();
-            if (npc != null && npc.finishLine != null)
-            {
-                finishLineReference = npc.finishLine;
-            }
-            else
-            {
-                GameObject finishObj = GameObject.FindGameObjectWithTag("Finish");
-                if (finishObj != null) finishLineReference = finishObj.transform;
-            }
-        }
     }
 
     public bool TryTriggerSkillBox()
@@ -78,15 +61,13 @@ public class MarbleSkillController : MonoBehaviour
         SkillType[] allSkills = (SkillType[])System.Enum.GetValues(typeof(SkillType));
         SkillType chosenSkill = allSkills[Random.Range(0, allSkills.Length)];
 
-        // 2. Jalankan UI Roulette Mario Kart jika ini adalah Player Lokal
-        bool isLocalHumanPlayer = GetComponent<PlayerMarbleController>() != null && marble.IsLocallySimulated();
-        if (isLocalHumanPlayer && SkillRouletteUI.Instance != null)
+        // 2. Jalankan UI Roulette
+        if (SkillRouletteUI.Instance != null)
         {
             yield return StartCoroutine(SkillRouletteUI.Instance.PlayRoulette(chosenSkill, rouletteDuration));
         }
         else
         {
-            // NPC tetap menunggu durasi yang sama agar adil
             yield return new WaitForSeconds(rouletteDuration);
         }
 
@@ -169,7 +150,7 @@ public class MarbleSkillController : MonoBehaviour
 
     private void ApplyFreezeLocal(float duration)
     {
-        foreach (MarbleBase target in MarbleBase.ActiveMarbles)
+        foreach (PlayerMarbleController target in PlayerMarbleController.ActiveMarbles)
         {
             if (target != null && target != marble)
             {
@@ -178,7 +159,7 @@ public class MarbleSkillController : MonoBehaviour
         }
     }
 
-    private IEnumerator FreezeTargetCoroutine(MarbleBase target, float duration)
+    private IEnumerator FreezeTargetCoroutine(PlayerMarbleController target, float duration)
     {
         target.SetFrozen(true);
         yield return new WaitForSeconds(duration);
@@ -190,7 +171,7 @@ public class MarbleSkillController : MonoBehaviour
 
     private void SpawnMissile()
     {
-        MarbleBase leadingEnemy = FindLeadingEnemy();
+        PlayerMarbleController leadingEnemy = FindLeadingEnemy();
         Vector3 forwardDir = rb.linearVelocity.sqrMagnitude > 0.2f
             ? new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z).normalized
             : transform.forward;
@@ -204,13 +185,13 @@ public class MarbleSkillController : MonoBehaviour
         }
     }
 
-    private MarbleBase FindLeadingEnemy()
+    private PlayerMarbleController FindLeadingEnemy()
     {
-        MarbleBase bestTarget = null;
+        PlayerMarbleController bestTarget = null;
         int highestCheckpoint = -999;
         float closestDistToFinish = float.MaxValue;
 
-        foreach (MarbleBase candidate in MarbleBase.ActiveMarbles)
+        foreach (PlayerMarbleController candidate in PlayerMarbleController.ActiveMarbles)
         {
             if (candidate == null || candidate == marble) continue;
 
