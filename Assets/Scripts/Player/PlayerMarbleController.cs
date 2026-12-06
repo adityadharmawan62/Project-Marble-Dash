@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -35,6 +36,7 @@ public class PlayerMarbleController : MonoBehaviour
     private int currentCheckpointIndex = -1;
     private float speedMultiplier = 1f;
     private bool jumpRequested;
+    private Coroutine boostCoroutine;
 
     public bool IsFrozen { get; private set; }
     public int CurrentCheckpointIndex => currentCheckpointIndex;
@@ -193,6 +195,49 @@ public class PlayerMarbleController : MonoBehaviour
         Physics.Raycast(transform.position, Vector3.down, 0.6f, groundLayer);
 
     // --- EFEK SKILL & CHECKPOINT ---
+
+    public void ActivateSpeedBoost(float multiplier, float duration, Vector3 boostDirection)
+    {
+        if (!IsLocalControlled || IsFrozen) return;
+
+        // Jika sedang boost lalu menginjak boost lagi, reset durasinya
+        if (boostCoroutine != null)
+        {
+            StopCoroutine(boostCoroutine);
+        }
+
+        boostCoroutine = StartCoroutine(SpeedBoostRoutine(multiplier, duration, boostDirection));
+    }
+
+    private IEnumerator SpeedBoostRoutine(float multiplier, float duration, Vector3 boostDirection)
+    {
+        speedMultiplier = multiplier;
+
+        // 1. Lonjakan kecepatan instan (2x lipat seketika)
+        Vector3 horizontalVel = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+        float currentSpeed = horizontalVel.magnitude;
+
+        // Jika bola diam/pelan, pakai kecepatan minimal agar tetap terasa melesat
+        float targetInstantSpeed = Mathf.Max(currentSpeed * multiplier, maxSpeed * multiplier * 0.85f);
+
+        // Tentukan arah dorongan: arah panah pad, atau arah gerak bola saat ini
+        Vector3 dir = boostDirection.sqrMagnitude > 0.01f
+            ? boostDirection.normalized
+            : (horizontalVel.sqrMagnitude > 0.01f ? horizontalVel.normalized : transform.forward);
+
+        dir.y = 0f;
+        dir.Normalize();
+
+        // Terapkan kecepatan baru secara langsung (mempertahankan gravitasi sumbu Y)
+        rb.linearVelocity = new Vector3(dir.x * targetInstantSpeed, rb.linearVelocity.y, dir.z * targetInstantSpeed);
+
+        // 2. Tahan efek multiplier selama durasi boost
+        yield return new WaitForSeconds(duration);
+
+        // 3. Kembalikan ke kecepatan normal
+        speedMultiplier = 1f;
+        boostCoroutine = null;
+    }
 
     public void SetSpeedMultiplier(float multiplier)
     {

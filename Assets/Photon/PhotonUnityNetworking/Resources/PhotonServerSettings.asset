@@ -44,6 +44,7 @@ MonoBehaviour:
   - RPC_ExecuteSkill
   - RPC_ApplyFreeze
   - RPC_RequestReturnRoomToMainMenu
+  - RPC_TriggerPickup
   DisableAutoOpenWizard: 1
   ShowSettings: 0
   DevRegionSetOnce: 0

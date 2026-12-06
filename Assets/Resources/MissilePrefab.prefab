@@ -159,6 +159,8 @@ MonoBehaviour:
   knockbackForce: 20
   upwardLift: 7
   maxLifeTime: 8
+  explosionPrefab: {fileID: 1121192042590650, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
+  explosionDuration: 2
 --- !u!114 &7289704000141061216
 MonoBehaviour:
   m_ObjectHideFlags: 0
