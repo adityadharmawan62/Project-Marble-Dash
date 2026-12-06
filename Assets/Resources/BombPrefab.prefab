@@ -131,7 +131,7 @@ MonoBehaviour:
   lifeTime: 20
   armDelay: 0.4
   explosionPrefab: {fileID: 1121192042590650, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
-  explosionDuration: 2
+  explosionDuration: 1.5
 --- !u!114 &-2019671867347198469
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -12,27 +12,27 @@ public enum SkillType
     Bullet
 }
 
-public class MarbleSkillController : MonoBehaviour
+public class MarbleSkillController : MonoBehaviourPun
 {
     [Header("Pengaturan Alur & Cooldown")]
     [SerializeField] private float rouletteDuration = 2.0f;
     [SerializeField] private float postSkillCooldown = 3.0f;
 
-    [Header("Prefab Skill (Taruh di folder Resources jika pakai Photon)")]
+    [Header("Prefab Skill (Wajib ada di folder Assets/Resources/)")]
     [SerializeField] private GameObject bombPrefab;
     [SerializeField] private GameObject missilePrefab;
     [SerializeField] private GameObject protectionBallPrefab;
     [SerializeField] private GameObject bulletPrefab;
+    [SerializeField] private GameObject freezeVisualPrefab; // <-- TAMBAHAN: Prefab bongkahan es / efek freeze
 
     [Header("Parameter Skill")]
     [SerializeField] private float freezeDuration = 3f;
     [SerializeField] private float protectionDuration = 6f;
     [SerializeField] private float bombSpawnOffsetBack = 1.2f;
-    [SerializeField] private Transform finishLineReference; // Opsional, otomatis dicari jika kosong
+    [SerializeField] private Transform finishLineReference;
 
     private PlayerMarbleController marble;
     private Rigidbody rb;
-    private PhotonView photonView;
     private bool isBusyOrCooldown = false;
 
     public bool CanPickupItem => !isBusyOrCooldown;
@@ -41,7 +41,23 @@ public class MarbleSkillController : MonoBehaviour
     {
         marble = GetComponent<PlayerMarbleController>();
         rb = GetComponent<Rigidbody>();
-        photonView = GetComponent<PhotonView>();
+    }
+
+    private void Start()
+    {
+        // Jika belum terisi manual, cari otomatis objek garis finish di Scene saat di-spawn
+        if (finishLineReference == null)
+        {
+            GameObject finishObj = GameObject.FindGameObjectWithTag("Finish");
+            if (finishObj != null)
+            {
+                finishLineReference = finishObj.transform;
+            }
+            else
+            {
+                Debug.LogWarning("[MarbleSkillController] Objek dengan tag 'Finish' tidak ditemukan di Scene!");
+            }
+        }
     }
 
     public bool TryTriggerSkillBox()
@@ -57,11 +73,9 @@ public class MarbleSkillController : MonoBehaviour
     {
         isBusyOrCooldown = true;
 
-        // 1. Pilih skill secara acak
         SkillType[] allSkills = (SkillType[])System.Enum.GetValues(typeof(SkillType));
         SkillType chosenSkill = allSkills[Random.Range(0, allSkills.Length)];
 
-        // 2. Jalankan UI Roulette
         if (SkillRouletteUI.Instance != null)
         {
             yield return StartCoroutine(SkillRouletteUI.Instance.PlayRoulette(chosenSkill, rouletteDuration));
@@ -71,10 +85,8 @@ public class MarbleSkillController : MonoBehaviour
             yield return new WaitForSeconds(rouletteDuration);
         }
 
-        // 3. Langsung jalankan efek skill yang terpilih
         float skillActiveTime = ExecuteSkill(chosenSkill);
 
-        // 4. Tunggu durasi efek skill selesai (jika skill bertipe durasi) + tambahan cooldown
         if (skillActiveTime > 0f)
         {
             yield return new WaitForSeconds(skillActiveTime);
@@ -82,7 +94,6 @@ public class MarbleSkillController : MonoBehaviour
 
         yield return new WaitForSeconds(postSkillCooldown);
 
-        // 5. Buka kunci agar bisa mengambil skill item lagi
         isBusyOrCooldown = false;
     }
 
@@ -124,7 +135,7 @@ public class MarbleSkillController : MonoBehaviour
         Vector3 spawnPos = transform.position + moveBackDir * bombSpawnOffsetBack;
 
         GameObject bombObj = InstantiateNetworkOrLocal(bombPrefab, spawnPos, Quaternion.identity);
-        if (bombObj.TryGetComponent(out SkillBomb bomb))
+        if (bombObj != null && bombObj.TryGetComponent(out SkillBomb bomb))
         {
             bomb.Initialize(marble);
         }
@@ -132,41 +143,59 @@ public class MarbleSkillController : MonoBehaviour
 
     private void TriggerFreezeAllOthers()
     {
-        if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom && photonView != null)
-        {
-            photonView.RPC(nameof(RPC_ApplyFreeze), RpcTarget.Others, freezeDuration);
-        }
-        else
-        {
-            ApplyFreezeLocal(freezeDuration);
-        }
-    }
-
-    [PunRPC]
-    private void RPC_ApplyFreeze(float duration)
-    {
-        ApplyFreezeLocal(duration);
-    }
-
-    private void ApplyFreezeLocal(float duration)
-    {
         foreach (PlayerMarbleController target in PlayerMarbleController.ActiveMarbles)
         {
-            if (target != null && target != marble)
+            if (target == null || target == marble) continue;
+
+            if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom && target.photonView != null)
             {
-                StartCoroutine(FreezeTargetCoroutine(target, duration));
+                // 1. Kirim RPC fisik/status beku hanya ke pemilik kelereng lawan
+                target.photonView.RPC(nameof(PlayerMarbleController.RPC_ApplyFreezeDuration), target.photonView.Owner, freezeDuration);
+
+                // 2. Kirim RPC ke SEMUA pemain (RpcTarget.All) agar visual es muncul di layar semua orang
+                photonView.RPC(nameof(RPC_SpawnFreezeVisual), RpcTarget.All, target.photonView.ViewID, freezeDuration);
+            }
+            else
+            {
+                StartCoroutine(FreezeOfflineTargetCoroutine(target, freezeDuration));
             }
         }
     }
 
-    private IEnumerator FreezeTargetCoroutine(PlayerMarbleController target, float duration)
+    // RPC untuk memunculkan efek visual freeze secara lokal di semua klien
+    [PunRPC]
+    private void RPC_SpawnFreezeVisual(int targetViewID, float duration)
+    {
+        PhotonView targetView = PhotonView.Find(targetViewID);
+        if (targetView != null)
+        {
+            AttachFreezeVisual(targetView.transform, duration);
+        }
+    }
+
+    private IEnumerator FreezeOfflineTargetCoroutine(PlayerMarbleController target, float duration)
     {
         target.SetFrozen(true);
+        AttachFreezeVisual(target.transform, duration); // Pasang visual saat offline
+
         yield return new WaitForSeconds(duration);
-        if (target != null)
-        {
-            target.SetFrozen(false);
-        }
+        if (target != null) target.SetFrozen(false);
+    }
+
+    // Fungsi pembantu untuk menempelkan visual es ke objek target & menghancurkannya setelah durasi habis
+    private void AttachFreezeVisual(Transform targetTransform, float duration)
+    {
+        if (freezeVisualPrefab == null || targetTransform == null) return;
+
+        // Munculkan prefab es tepat di posisi target
+        GameObject iceObj = Instantiate(freezeVisualPrefab, targetTransform.position, Quaternion.identity);
+
+        // Jadikan child dari target (atau gunakan script follow jika kelereng berputar terlalu cepat)
+        iceObj.transform.SetParent(targetTransform);
+        iceObj.transform.localPosition = Vector3.zero;
+
+        // Hancurkan visual es secara otomatis setelah durasi freeze selesai
+        Destroy(iceObj, duration);
     }
 
     private void SpawnMissile()
@@ -179,7 +208,7 @@ public class MarbleSkillController : MonoBehaviour
         Vector3 spawnPos = transform.position + forwardDir * 1.2f;
         GameObject missileObj = InstantiateNetworkOrLocal(missilePrefab, spawnPos, Quaternion.LookRotation(forwardDir));
 
-        if (missileObj.TryGetComponent(out SkillMissile missile))
+        if (missileObj != null && missileObj.TryGetComponent(out SkillMissile missile))
         {
             missile.Initialize(marble, leadingEnemy);
         }
@@ -200,7 +229,6 @@ public class MarbleSkillController : MonoBehaviour
                 ? Vector3.Distance(candidate.transform.position, finishLineReference.position)
                 : Vector3.Distance(transform.position, candidate.transform.position);
 
-            // Prioritaskan checkpoint tertinggi; jika sama, pilih yang paling dekat ke garis finish
             if (cp > highestCheckpoint || (cp == highestCheckpoint && distToFinish < closestDistToFinish))
             {
                 highestCheckpoint = cp;
@@ -214,7 +242,7 @@ public class MarbleSkillController : MonoBehaviour
     private void SpawnProtectionBall()
     {
         GameObject protObj = InstantiateNetworkOrLocal(protectionBallPrefab, transform.position, Quaternion.identity);
-        if (protObj.TryGetComponent(out SkillProtectionBall prot))
+        if (protObj != null && protObj.TryGetComponent(out SkillProtectionBall prot))
         {
             prot.Initialize(marble, protectionDuration);
         }
@@ -224,13 +252,13 @@ public class MarbleSkillController : MonoBehaviour
     {
         for (int i = 0; i < 8; i++)
         {
-            float angle = i * 45f; // 360 / 8 = 45 derajat per arah horizontal
+            float angle = i * 45f;
             Quaternion rot = Quaternion.Euler(0f, angle, 0f);
             Vector3 dir = rot * Vector3.forward;
             Vector3 spawnPos = transform.position + dir * 0.9f;
 
             GameObject bulletObj = InstantiateNetworkOrLocal(bulletPrefab, spawnPos, rot);
-            if (bulletObj.TryGetComponent(out SkillBullet bullet))
+            if (bulletObj != null && bulletObj.TryGetComponent(out SkillBullet bullet))
             {
                 bullet.Initialize(marble, dir);
             }
@@ -239,9 +267,10 @@ public class MarbleSkillController : MonoBehaviour
 
     private GameObject InstantiateNetworkOrLocal(GameObject prefab, Vector3 pos, Quaternion rot)
     {
+        if (prefab == null) return null;
+
         if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
         {
-            // Pastikan prefab diletakkan di folder Assets/Resources/
             return PhotonNetwork.Instantiate(prefab.name, pos, rot);
         }
         return Instantiate(prefab, pos, rot);

@@ -192,11 +192,11 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
+  cameraTransform: {fileID: 0}
+  jumpForce: 5
   fallThreshold: -5
   visualMesh: {fileID: 6603174594106378703}
   ballRadius: 0.5
-  cameraTransform: {fileID: 0}
-  jumpForce: 5
   lookInput: {x: 0, y: 0}
 --- !u!114 &2636194496453580691
 MonoBehaviour:
@@ -255,6 +255,7 @@ MonoBehaviour:
   missilePrefab: {fileID: 1463499977614793763, guid: 2fc52e47c68a64045adeb26bd35b166e, type: 3}
   protectionBallPrefab: {fileID: 1463499977614793763, guid: 8e5878a630d15c6408f1819fbde0f280, type: 3}
   bulletPrefab: {fileID: 1463499977614793763, guid: 6584d60a6c80cb04d8370f74e2850e42, type: 3}
+  freezeVisualPrefab: {fileID: 1463499977614793763, guid: 6b8e5469b3d595345a6cb409c3dad1f7, type: 3}
   freezeDuration: 3
   protectionDuration: 6
   bombSpawnOffsetBack: 1.2

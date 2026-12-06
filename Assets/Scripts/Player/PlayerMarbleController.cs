@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using Photon.Pun;
 
-public class PlayerMarbleController : MonoBehaviour
+public class PlayerMarbleController : MonoBehaviourPun
 {
     [Header("Pergerakan Dasar")]
     public float moveForce = 15f;
@@ -29,7 +29,6 @@ public class PlayerMarbleController : MonoBehaviour
     public static readonly List<PlayerMarbleController> ActiveMarbles = new List<PlayerMarbleController>();
 
     private Rigidbody rb;
-    private PhotonView photonView;
     private Vector2 moveDir;
     private Vector3 currentRespawnPosition;
     private Vector3 lastPosition;
@@ -37,8 +36,10 @@ public class PlayerMarbleController : MonoBehaviour
     private float speedMultiplier = 1f;
     private bool jumpRequested;
     private Coroutine boostCoroutine;
+    private Coroutine freezeCoroutine;
 
     public bool IsFrozen { get; private set; }
+    public bool IsProtected { get; set; } // Dipakai oleh SkillProtectionBall
     public int CurrentCheckpointIndex => currentCheckpointIndex;
     public Vector3 CurrentRespawnPosition => currentRespawnPosition;
 
@@ -50,14 +51,13 @@ public class PlayerMarbleController : MonoBehaviour
             {
                 return photonView.IsMine;
             }
-            return true; // Mode Offline / Testing
+            return true;
         }
     }
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
-        photonView = GetComponent<PhotonView>();
         currentRespawnPosition = transform.position;
     }
 
@@ -75,7 +75,6 @@ public class PlayerMarbleController : MonoBehaviour
     {
         lastPosition = transform.position;
 
-        // Setup khusus Mode Online (Photon PUN 2)
         if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom && photonView != null)
         {
             string ownerName = photonView.Owner.NickName;
@@ -106,7 +105,7 @@ public class PlayerMarbleController : MonoBehaviour
 
     private void Update()
     {
-        RotateVisualBall(); // Tetap putar visual bola milik lawan di jaringan
+        RotateVisualBall();
 
         if (!IsLocalControlled) return;
 
@@ -194,13 +193,12 @@ public class PlayerMarbleController : MonoBehaviour
     private bool IsGrounded() =>
         Physics.Raycast(transform.position, Vector3.down, 0.6f, groundLayer);
 
-    // --- EFEK SKILL & CHECKPOINT ---
+    // --- EFEK SKILL, RPC JARINGAN & CHECKPOINT ---
 
     public void ActivateSpeedBoost(float multiplier, float duration, Vector3 boostDirection)
     {
         if (!IsLocalControlled || IsFrozen) return;
 
-        // Jika sedang boost lalu menginjak boost lagi, reset durasinya
         if (boostCoroutine != null)
         {
             StopCoroutine(boostCoroutine);
@@ -213,14 +211,10 @@ public class PlayerMarbleController : MonoBehaviour
     {
         speedMultiplier = multiplier;
 
-        // 1. Lonjakan kecepatan instan (2x lipat seketika)
         Vector3 horizontalVel = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
         float currentSpeed = horizontalVel.magnitude;
-
-        // Jika bola diam/pelan, pakai kecepatan minimal agar tetap terasa melesat
         float targetInstantSpeed = Mathf.Max(currentSpeed * multiplier, maxSpeed * multiplier * 0.85f);
 
-        // Tentukan arah dorongan: arah panah pad, atau arah gerak bola saat ini
         Vector3 dir = boostDirection.sqrMagnitude > 0.01f
             ? boostDirection.normalized
             : (horizontalVel.sqrMagnitude > 0.01f ? horizontalVel.normalized : transform.forward);
@@ -228,13 +222,10 @@ public class PlayerMarbleController : MonoBehaviour
         dir.y = 0f;
         dir.Normalize();
 
-        // Terapkan kecepatan baru secara langsung (mempertahankan gravitasi sumbu Y)
         rb.linearVelocity = new Vector3(dir.x * targetInstantSpeed, rb.linearVelocity.y, dir.z * targetInstantSpeed);
 
-        // 2. Tahan efek multiplier selama durasi boost
         yield return new WaitForSeconds(duration);
 
-        // 3. Kembalikan ke kecepatan normal
         speedMultiplier = 1f;
         boostCoroutine = null;
     }
@@ -242,6 +233,23 @@ public class PlayerMarbleController : MonoBehaviour
     public void SetSpeedMultiplier(float multiplier)
     {
         speedMultiplier = multiplier;
+    }
+
+    [PunRPC]
+    public void RPC_ApplyFreezeDuration(float duration)
+    {
+        if (!IsLocalControlled || IsProtected) return;
+
+        if (freezeCoroutine != null) StopCoroutine(freezeCoroutine);
+        freezeCoroutine = StartCoroutine(FreezeSelfRoutine(duration));
+    }
+
+    private IEnumerator FreezeSelfRoutine(float duration)
+    {
+        SetFrozen(true);
+        yield return new WaitForSeconds(duration);
+        SetFrozen(false);
+        freezeCoroutine = null;
     }
 
     public void SetFrozen(bool frozen)
@@ -252,6 +260,13 @@ public class PlayerMarbleController : MonoBehaviour
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
         }
+    }
+
+    [PunRPC]
+    public void RPC_ApplyExternalKnockback(Vector3 force)
+    {
+        if (!IsLocalControlled || IsProtected) return;
+        ApplyExternalKnockback(force);
     }
 
     public void ApplyExternalKnockback(Vector3 force)
@@ -268,7 +283,29 @@ public class PlayerMarbleController : MonoBehaviour
         {
             currentRespawnPosition = newSpawnPoint;
             currentCheckpointIndex = checkpointIndex;
+
+            // Sinkronkan progres checkpoint ke pemain lain agar Missile akurat mengejar pemimpin balapan
+            if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom && photonView != null && photonView.IsMine)
+            {
+                photonView.RPC(nameof(RPC_SyncCheckpoint), RpcTarget.OthersBuffered, checkpointIndex);
+            }
         }
+    }
+
+    [PunRPC]
+    private void RPC_SyncCheckpoint(int checkpointIndex)
+    {
+        if (checkpointIndex > currentCheckpointIndex)
+        {
+            currentCheckpointIndex = checkpointIndex;
+        }
+    }
+
+    [PunRPC]
+    public void RPC_Respawn()
+    {
+        if (!IsLocalControlled || IsProtected) return;
+        Respawn();
     }
 
     public void Respawn()

@@ -1,7 +1,8 @@
 using UnityEngine;
 using Photon.Pun;
 
-public class SkillBomb : MonoBehaviour
+[RequireComponent(typeof(PhotonView))]
+public class SkillBomb : MonoBehaviourPun
 {
     [Header("Pengaturan Ledakan")]
     [SerializeField] private float knockbackForce = 18f;
@@ -13,29 +14,48 @@ public class SkillBomb : MonoBehaviour
     [SerializeField] private GameObject explosionPrefab;
     [SerializeField] private float explosionDuration = 2f;
 
-    private PlayerMarbleController owner;
+    private int ownerViewID = -1;
     private float spawnTime;
     private bool hasExploded = false;
 
     public void Initialize(PlayerMarbleController ownerMarble)
     {
-        owner = ownerMarble;
+        spawnTime = Time.time;
+        if (ownerMarble != null && ownerMarble.TryGetComponent(out PhotonView ownerPV))
+        {
+            // Kirim ID pemilik ke semua client agar bom tahu siapa pemiliknya
+            photonView.RPC(nameof(RPC_InitBomb), RpcTarget.AllBuffered, ownerPV.ViewID);
+        }
+    }
+
+    [PunRPC]
+    private void RPC_InitBomb(int ownerID)
+    {
+        ownerViewID = ownerID;
         spawnTime = Time.time;
     }
 
     private void Start()
     {
-        Destroy(gameObject, lifeTime);
+        // Hanya pemilik bom yang berhak menghancurkannya di jaringan setelah lifeTime habis
+        if (photonView.IsMine)
+        {
+            Invoke(nameof(DestroySelf), lifeTime);
+        }
     }
 
     private void OnTriggerEnter(Collider other)
     {
+        // Hanya pemilik bom yang mengecek tabrakan agar tidak terjadi ledakan ganda
+        if (!photonView.IsMine) return;
         if (hasExploded) return;
         if (Time.time - spawnTime < armDelay) return;
 
         PlayerMarbleController hitMarble = other.GetComponentInParent<PlayerMarbleController>();
-        if (hitMarble != null && hitMarble != owner)
+        if (hitMarble != null && hitMarble.TryGetComponent(out PhotonView hitPV))
         {
+            if (hitPV.ViewID == ownerViewID) return; // Abaikan pemilik bom
+
             hasExploded = true;
 
             Vector3 pushDir = (hitMarble.transform.position - transform.position);
@@ -44,26 +64,31 @@ public class SkillBomb : MonoBehaviour
             pushDir.Normalize();
 
             Vector3 finalForce = pushDir * knockbackForce + Vector3.up * upwardLift;
-            hitMarble.ApplyExternalKnockback(finalForce);
 
-            SpawnExplosionEffect();
+            // Kirim efek ledakan ke semua pemain & knockback ke pemilik kelereng korban
+            photonView.RPC(nameof(RPC_Explode), RpcTarget.All, transform.position);
+            hitPV.RPC("RPC_ApplyExternalKnockback", hitPV.Owner, finalForce);
+
             DestroySelf();
         }
     }
 
-    private void SpawnExplosionEffect()
+    [PunRPC]
+    private void RPC_Explode(Vector3 explodePos)
     {
-        if (explosionPrefab == null) return;
-
-        GameObject vfx = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
-        Destroy(vfx, explosionDuration);
+        hasExploded = true;
+        if (explosionPrefab != null)
+        {
+            GameObject vfx = Instantiate(explosionPrefab, explodePos, Quaternion.identity);
+            Destroy(vfx, explosionDuration);
+        }
     }
 
     private void DestroySelf()
     {
-        if (PhotonNetwork.IsConnected && TryGetComponent(out PhotonView pv) && pv.IsMine)
+        if (PhotonNetwork.IsConnected && photonView.IsMine)
+        {
             PhotonNetwork.Destroy(gameObject);
-        else
-            Destroy(gameObject);
+        }
     }
 }

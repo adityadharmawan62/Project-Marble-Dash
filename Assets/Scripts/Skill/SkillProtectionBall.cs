@@ -1,7 +1,8 @@
 using UnityEngine;
 using Photon.Pun;
 
-public class SkillProtectionBall : MonoBehaviour
+[RequireComponent(typeof(PhotonView))]
+public class SkillProtectionBall : MonoBehaviourPun
 {
     [SerializeField] private float orbitRadius = 1.6f;
     [SerializeField] private float orbitSpeed = 240f; // Derajat per detik
@@ -9,22 +10,66 @@ public class SkillProtectionBall : MonoBehaviour
     [SerializeField] private float upwardLift = 4f;
 
     private PlayerMarbleController owner;
+    private int ownerViewID = -1;
     private float currentAngle;
+    private bool isInitialized = false;
 
     public void Initialize(PlayerMarbleController ownerMarble, float duration)
     {
+        if (ownerMarble != null && ownerMarble.TryGetComponent(out PhotonView oPV))
+        {
+            if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
+            {
+                // Kirim ID pemilik & durasi ke semua client (termasuk late-joiner)
+                photonView.RPC(nameof(RPC_InitProtection), RpcTarget.AllBuffered, oPV.ViewID, duration);
+            }
+            else
+            {
+                SetupProtection(ownerMarble, oPV.ViewID, duration);
+            }
+        }
+    }
+
+    [PunRPC]
+    private void RPC_InitProtection(int ownerID, float duration)
+    {
+        PhotonView targetPV = PhotonView.Find(ownerID);
+        PlayerMarbleController foundOwner = targetPV != null ? targetPV.GetComponent<PlayerMarbleController>() : null;
+        SetupProtection(foundOwner, ownerID, duration);
+    }
+
+    private void SetupProtection(PlayerMarbleController ownerMarble, int ownerID, float duration)
+    {
         owner = ownerMarble;
-        Destroy(gameObject, duration);
+        ownerViewID = ownerID;
+        isInitialized = true;
+
+        if (owner != null)
+        {
+            owner.IsProtected = true;
+        }
+
+        // Hanya pemilik skill yang berhak menghancurkan objek jaringan setelah durasi habis
+        if (!PhotonNetwork.IsConnected || photonView.IsMine)
+        {
+            Invoke(nameof(DestroySelf), duration);
+        }
     }
 
     private void Update()
     {
+        if (!isInitialized) return;
+
         if (owner == null)
         {
-            Destroy(gameObject);
+            if (!PhotonNetwork.IsConnected || photonView.IsMine)
+            {
+                DestroySelf();
+            }
             return;
         }
 
+        // Hitung posisi orbit di semua client agar gerakan mulus tanpa patah-patah
         currentAngle += orbitSpeed * Time.deltaTime;
         float rad = currentAngle * Mathf.Deg2Rad;
         Vector3 offset = new Vector3(Mathf.Cos(rad), 0f, Mathf.Sin(rad)) * orbitRadius;
@@ -33,15 +78,55 @@ public class SkillProtectionBall : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        // Karena IsTrigger = true, objek ini otomatis tembus tembok dan hanya bereaksi pada PlayerMarbleController
+        // Hanya pemilik perisai yang menghitung tabrakan agar tidak terjadi knockback ganda
+        if (PhotonNetwork.IsConnected && !photonView.IsMine) return;
+        if (owner == null) return;
+
         PlayerMarbleController hitMarble = other.GetComponentInParent<PlayerMarbleController>();
         if (hitMarble != null && hitMarble != owner)
         {
             Vector3 pushDir = (hitMarble.transform.position - owner.transform.position);
             pushDir.y = 0f;
+            if (pushDir.sqrMagnitude < 0.01f) pushDir = Vector3.forward;
             pushDir.Normalize();
 
-            hitMarble.ApplyExternalKnockback(pushDir * knockbackForce + Vector3.up * upwardLift);
+            Vector3 finalForce = pushDir * knockbackForce + Vector3.up * upwardLift;
+
+            if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom && hitMarble.TryGetComponent(out PhotonView hitPV))
+            {
+                if (hitPV.ViewID != ownerViewID)
+                {
+                    hitPV.RPC(nameof(PlayerMarbleController.RPC_ApplyExternalKnockback), hitPV.Owner, finalForce);
+                }
+            }
+            else
+            {
+                hitMarble.ApplyExternalKnockback(finalForce);
+            }
+        }
+    }
+
+    private void OnDestroy()
+    {
+        // Pastikan status kebal dicabut di semua client saat bola pelindung hancur
+        if (owner != null)
+        {
+            owner.IsProtected = false;
+        }
+    }
+
+    private void DestroySelf()
+    {
+        if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
+        {
+            if (photonView.IsMine)
+            {
+                PhotonNetwork.Destroy(gameObject);
+            }
+        }
+        else
+        {
+            Destroy(gameObject);
         }
     }
 }

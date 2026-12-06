@@ -1,38 +1,92 @@
 using UnityEngine;
 using Photon.Pun;
 
-public class SkillBullet : MonoBehaviour
+[RequireComponent(typeof(PhotonView))]
+public class SkillBullet : MonoBehaviourPun
 {
     [SerializeField] private float bulletSpeed = 18f;
     [SerializeField] private float lifeTime = 5f;
 
-    private PlayerMarbleController owner;
+    private int ownerViewID = -1;
     private Rigidbody rb;
     private Vector3 currentDirection;
+    private bool isInitialized = false;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        if (rb != null)
+        {
+            rb.useGravity = false;
+        }
     }
 
     public void Initialize(PlayerMarbleController ownerMarble, Vector3 direction)
     {
-        owner = ownerMarble;
-        currentDirection = new Vector3(direction.x, 0f, direction.z).normalized;
-        rb.linearVelocity = currentDirection * bulletSpeed;
-
-        // Pastikan peluru tidak bertabrakan dengan pemilik saat baru ditembakkan
-        if (owner != null && owner.TryGetComponent(out Collider ownerCol) && TryGetComponent(out Collider myCol))
+        if (ownerMarble != null && ownerMarble.TryGetComponent(out PhotonView oPV))
         {
-            Physics.IgnoreCollision(myCol, ownerCol, true);
+            ownerViewID = oPV.ViewID;
         }
 
-        Destroy(gameObject, lifeTime);
+        currentDirection = new Vector3(direction.x, 0f, direction.z).normalized;
+
+        if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
+        {
+            photonView.RPC(nameof(RPC_InitBullet), RpcTarget.AllBuffered, ownerViewID, transform.position, currentDirection);
+        }
+        else
+        {
+            SetupBullet(ownerViewID, transform.position, currentDirection);
+        }
+
+        if (!PhotonNetwork.IsConnected || photonView.IsMine)
+        {
+            Invoke(nameof(DestroySelf), lifeTime);
+        }
+    }
+
+    [PunRPC]
+    private void RPC_InitBullet(int ownerID, Vector3 startPos, Vector3 startDir)
+    {
+        SetupBullet(ownerID, startPos, startDir);
+    }
+
+    private void SetupBullet(int ownerID, Vector3 startPos, Vector3 startDir)
+    {
+        ownerViewID = ownerID;
+        transform.position = startPos;
+        currentDirection = startDir;
+        isInitialized = true;
+
+        // Di client lawan, buat Rigidbody kinematic agar tidak menahan gerakan transform
+        if (PhotonNetwork.IsConnected && !photonView.IsMine && rb != null)
+        {
+            rb.isKinematic = true;
+        }
+
+        // Abaikan tabrakan fisik dengan pemilik peluru di semua client
+        if (ownerViewID != -1)
+        {
+            PhotonView ownerPV = PhotonView.Find(ownerViewID);
+            if (ownerPV != null && ownerPV.TryGetComponent(out Collider ownerCol) && TryGetComponent(out Collider myCol))
+            {
+                Physics.IgnoreCollision(myCol, ownerCol, true);
+            }
+        }
     }
 
     private void FixedUpdate()
     {
-        // Jaga kecepatan konstan dan tetap horizontal setelah memantul
+        if (!isInitialized) return;
+
+        // Client lain ikut menggerakkan peluru secara mulus berdasarkan arah terakhir dari pemilik
+        if (PhotonNetwork.IsConnected && !photonView.IsMine)
+        {
+            transform.position += currentDirection * bulletSpeed * Time.fixedDeltaTime;
+            return;
+        }
+
+        // Pemilik peluru menggerakkan Rigidbody secara fisik
         Vector3 flatVel = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
         if (flatVel.sqrMagnitude > 0.01f)
         {
@@ -43,7 +97,9 @@ public class SkillBullet : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        // Pantulkan arah secara matematis agar pantulan terhadap tembok & player selalu tajam
+        if (PhotonNetwork.IsConnected && !photonView.IsMine) return;
+
+        // Pantulkan arah secara matematis & kirim titik pantul + arah baru ke semua client
         if (collision.contactCount > 0)
         {
             Vector3 normal = collision.GetContact(0).normal;
@@ -52,14 +108,48 @@ public class SkillBullet : MonoBehaviour
             {
                 currentDirection = Vector3.Reflect(currentDirection, normal.normalized).normalized;
                 rb.linearVelocity = currentDirection * bulletSpeed;
+
+                if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
+                {
+                    photonView.RPC(nameof(RPC_SyncBounce), RpcTarget.Others, transform.position, currentDirection);
+                }
             }
         }
 
-        // Jika mengenai player/NPC lain -> langsung mati dan kembali ke checkpoint
+        // Jika mengenai player lain -> paksa pemilik kelereng korban untuk Respawn
         PlayerMarbleController hitMarble = collision.gameObject.GetComponentInParent<PlayerMarbleController>();
-        if (hitMarble != null && hitMarble != owner)
+        if (hitMarble != null && hitMarble.TryGetComponent(out PhotonView hitPV))
         {
-            hitMarble.Respawn();
+            if (hitPV.ViewID != ownerViewID)
+            {
+                if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
+                {
+                    hitPV.RPC(nameof(PlayerMarbleController.RPC_Respawn), hitPV.Owner);
+                }
+                else
+                {
+                    hitMarble.Respawn();
+                }
+            }
+        }
+    }
+
+    [PunRPC]
+    private void RPC_SyncBounce(Vector3 bouncePos, Vector3 newDir)
+    {
+        transform.position = bouncePos;
+        currentDirection = newDir;
+    }
+
+    private void DestroySelf()
+    {
+        if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
+        {
+            if (photonView.IsMine) PhotonNetwork.Destroy(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
         }
     }
 }

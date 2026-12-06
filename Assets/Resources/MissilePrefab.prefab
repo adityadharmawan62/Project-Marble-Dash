@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 2437826366268160132}
   - component: {fileID: -8472117588112613576}
   - component: {fileID: 7289704000141061216}
+  - component: {fileID: -1501575827452994031}
   m_Layer: 0
   m_Name: MissilePrefab
   m_TagString: Untagged
@@ -109,7 +110,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -139,7 +140,7 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 0
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 32
   m_CollisionDetection: 2
 --- !u!114 &-8472117588112613576
@@ -156,11 +157,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillMissile
   speed: 22
   turnSpeed: 6
-  knockbackForce: 20
+  knockbackForce: 50
   upwardLift: 7
   maxLifeTime: 8
   explosionPrefab: {fileID: 1121192042590650, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
-  explosionDuration: 2
+  explosionDuration: 1.5
 --- !u!114 &7289704000141061216
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -179,7 +180,24 @@ MonoBehaviour:
   Synchronization: 3
   OwnershipTransfer: 0
   observableSearch: 2
-  ObservedComponents: []
+  ObservedComponents:
+  - {fileID: -1501575827452994031}
   sceneViewId: 0
   InstantiationId: 0
   isRuntimeInstantiated: 0
+--- !u!114 &-1501575827452994031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1463499977614793763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 627855c7f81362d41938ffe0b1475957, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonTransformView
+  m_SynchronizePosition: 1
+  m_SynchronizeRotation: 1
+  m_SynchronizeScale: 0
+  m_UseLocal: 1

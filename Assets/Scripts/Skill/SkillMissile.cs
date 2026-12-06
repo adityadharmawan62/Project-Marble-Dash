@@ -1,11 +1,13 @@
 using UnityEngine;
 using Photon.Pun;
 
-public class SkillMissile : MonoBehaviour
+[RequireComponent(typeof(PhotonView), typeof(PhotonTransformView), typeof(Rigidbody))]
+public class SkillMissile : MonoBehaviourPun
 {
     [Header("Pengaturan Misil")]
     [SerializeField] private float speed = 22f;
-    [SerializeField] private float turnSpeed = 6f;
+    [SerializeField] private float turnSpeed = 8f;
+    [SerializeField] private float hoverHeightOffset = 0.4f; // Agar misil tidak menyerempet tanah
     [SerializeField] private float knockbackForce = 20f;
     [SerializeField] private float upwardLift = 7f;
     [SerializeField] private float maxLifeTime = 8f;
@@ -14,30 +16,65 @@ public class SkillMissile : MonoBehaviour
     [SerializeField] private GameObject explosionPrefab;
     [SerializeField] private float explosionDuration = 2f;
 
-    private PlayerMarbleController owner;
-    private PlayerMarbleController target;
+    private int ownerViewID = -1;
+    private Transform targetTransform;
     private Rigidbody rb;
     private bool hasExploded = false;
+
+    // Mengecek apakah misil dikontrol oleh perangkat ini (support Online & Offline)
+    private bool IsLocallyControlled => !PhotonNetwork.IsConnected || !PhotonNetwork.InRoom || photonView.IsMine;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        rb.useGravity = false; // Pastikan gravitasi mati otomatis
     }
 
     public void Initialize(PlayerMarbleController ownerMarble, PlayerMarbleController leadingEnemy)
     {
-        owner = ownerMarble;
-        target = leadingEnemy;
-        Destroy(gameObject, maxLifeTime);
+        int ownerID = (ownerMarble != null && ownerMarble.TryGetComponent(out PhotonView oPV)) ? oPV.ViewID : -1;
+        int targetID = (leadingEnemy != null && leadingEnemy.TryGetComponent(out PhotonView tPV)) ? tPV.ViewID : -1;
+
+        if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
+        {
+            photonView.RPC(nameof(RPC_InitMissile), RpcTarget.AllBuffered, ownerID, targetID);
+        }
+        else
+        {
+            // Fallback untuk mode offline
+            ownerViewID = ownerID;
+            if (leadingEnemy != null) targetTransform = leadingEnemy.transform;
+        }
+
+        if (IsLocallyControlled)
+        {
+            Invoke(nameof(DestroySelf), maxLifeTime);
+        }
+    }
+
+    [PunRPC]
+    private void RPC_InitMissile(int ownerID, int targetID)
+    {
+        ownerViewID = ownerID;
+        if (targetID != -1)
+        {
+            PhotonView targetPV = PhotonView.Find(targetID);
+            if (targetPV != null) targetTransform = targetPV.transform;
+        }
     }
 
     private void FixedUpdate()
     {
-        if (target != null)
+        if (!IsLocallyControlled || hasExploded) return;
+
+        if (targetTransform != null)
         {
-            Vector3 dirToTarget = (target.transform.position - transform.position).normalized;
+            // Arahkan sedikit ke atas titik pusat target agar tidak menyentuh lantai lintasan
+            Vector3 targetPos = targetTransform.position + Vector3.up * hoverHeightOffset;
+            Vector3 dirToTarget = (targetPos - transform.position).normalized;
+
             Vector3 newDir = Vector3.RotateTowards(transform.forward, dirToTarget, turnSpeed * Time.fixedDeltaTime, 0f);
-            transform.rotation = Quaternion.LookRotation(newDir);
+            rb.MoveRotation(Quaternion.LookRotation(newDir));
         }
 
         rb.linearVelocity = transform.forward * speed;
@@ -45,44 +82,70 @@ public class SkillMissile : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (hasExploded) return;
-        if (other.isTrigger) return; // Abaikan trigger box item / checkpoint
+        if (!IsLocallyControlled || hasExploded) return;
+        if (other.isTrigger) return;
 
         PlayerMarbleController hitMarble = other.GetComponentInParent<PlayerMarbleController>();
         if (hitMarble != null)
         {
-            if (hitMarble == owner) return; // Abaikan pemilik misil
+            // Cek agar tidak meledak mengenai diri sendiri
+            if (hitMarble.TryGetComponent(out PhotonView hitPV) && hitPV.ViewID == ownerViewID) return;
 
             hasExploded = true;
             Vector3 pushDir = (hitMarble.transform.position - transform.position).normalized;
             pushDir.y = 0f;
-            hitMarble.ApplyExternalKnockback(pushDir * knockbackForce + Vector3.up * upwardLift);
+            Vector3 finalForce = pushDir * knockbackForce + Vector3.up * upwardLift;
 
-            SpawnExplosionEffect();
+            TriggerExplosionNetworkOrLocal(transform.position);
+
+            if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom && hitMarble.photonView != null)
+            {
+                hitMarble.photonView.RPC("RPC_ApplyExternalKnockback", hitMarble.photonView.Owner, finalForce);
+            }
+
             DestroySelf();
         }
+        // Meledak jika menabrak tembok/rintangan, tapi abaikan lantai ("Ground")
         else if (!other.CompareTag("Ground"))
         {
-            // Menabrak tembok / obstacle -> meledak
             hasExploded = true;
-            SpawnExplosionEffect();
+            TriggerExplosionNetworkOrLocal(transform.position);
             DestroySelf();
         }
     }
 
-    private void SpawnExplosionEffect()
+    private void TriggerExplosionNetworkOrLocal(Vector3 pos)
     {
-        if (explosionPrefab == null) return;
+        if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
+        {
+            photonView.RPC(nameof(RPC_Explode), RpcTarget.All, pos);
+        }
+        else
+        {
+            RPC_Explode(pos);
+        }
+    }
 
-        GameObject vfx = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
-        Destroy(vfx, explosionDuration);
+    [PunRPC]
+    private void RPC_Explode(Vector3 explodePos)
+    {
+        hasExploded = true;
+        if (explosionPrefab != null)
+        {
+            GameObject vfx = Instantiate(explosionPrefab, explodePos, Quaternion.identity);
+            Destroy(vfx, explosionDuration);
+        }
     }
 
     private void DestroySelf()
     {
-        if (PhotonNetwork.IsConnected && TryGetComponent(out PhotonView pv) && pv.IsMine)
-            PhotonNetwork.Destroy(gameObject);
+        if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
+        {
+            if (photonView.IsMine) PhotonNetwork.Destroy(gameObject);
+        }
         else
+        {
             Destroy(gameObject);
+        }
     }
 }

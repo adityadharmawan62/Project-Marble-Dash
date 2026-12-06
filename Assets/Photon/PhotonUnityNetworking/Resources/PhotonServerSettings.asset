@@ -45,6 +45,18 @@ MonoBehaviour:
   - RPC_ApplyFreeze
   - RPC_RequestReturnRoomToMainMenu
   - RPC_TriggerPickup
+  - RPC_ApplyExternalKnockback
+  - RPC_ApplyFreezeDuration
+  - RPC_Explode
+  - RPC_InitBomb
+  - RPC_InitBullet
+  - RPC_InitMissile
+  - RPC_Respawn
+  - RPC_SyncCheckpoint
+  - RPC_InitShield
+  - RPC_InitProtection
+  - RPC_SyncBounce
+  - RPC_SpawnFreezeVisual
   DisableAutoOpenWizard: 1
   ShowSettings: 0
   DevRegionSetOnce: 0

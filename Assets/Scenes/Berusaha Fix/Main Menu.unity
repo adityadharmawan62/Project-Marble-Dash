@@ -239,6 +239,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 47539402}
   m_CullTransparentMesh: 1
+--- !u!1001 &55218359
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1121192042590650, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
+      propertyPath: m_Name
+      value: BigExplosion
+      objectReference: {fileID: 0}
+    - target: {fileID: 4388947112716342, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -7.1636705
+      objectReference: {fileID: 0}
+    - target: {fileID: 4388947112716342, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.00000018906485
+      objectReference: {fileID: 0}
+    - target: {fileID: 4388947112716342, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -49.3963
+      objectReference: {fileID: 0}
+    - target: {fileID: 4388947112716342, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 4388947112716342, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 4388947112716342, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4388947112716342, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4388947112716342, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 4388947112716342, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4388947112716342, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
 --- !u!1 &74895253
 GameObject:
   m_ObjectHideFlags: 0
@@ -7723,48 +7780,33 @@ MonoBehaviour:
   - {fileID: 21300000, guid: f116c8a0122aa294e8de11a61fb102a6, type: 3}
   playerRoomPrefab: {fileID: 3831058203322122094, guid: c0842df5f3fa0ec4a822ac9fbb73cbd3, type: 3}
   playerNameInput: {fileID: 1209867654}
-  aiBtn: {fileID: 0}
   buatRoomBtn: {fileID: 1133065722}
   joinRoomBtn: {fileID: 2084759237}
   optionBtn: {fileID: 2118678626}
   creditBtn: {fileID: 1369984797}
   exitBtn: {fileID: 218951048}
-  roomAIPanel: {fileID: 0}
   roomPvpPanel: {fileID: 2094274592}
   searchRoomPanel: {fileID: 1372932863}
   optionPanel: {fileID: 214679704}
   creditPanel: {fileID: 654266713}
   exitPanel: {fileID: 47539402}
   soundVolumeSlider: {fileID: 178782345}
-  volumePercentageText: {fileID: 0}
   closeOptionBtn: {fileID: 283927979}
   closeCreditBtn: {fileID: 1262501724}
   closeExitBtn: {fileID: 1946541981}
   confirmExitAppBtn: {fileID: 499340964}
-  leaveRoomAIBtn: {fileID: 0}
   leaveRoomPvpBtn: {fileID: 2050892911}
-  aiPlayerListContainer: {fileID: 0}
-  aiMarbleImg: {fileID: 0}
-  aiMarbleTypeText: {fileID: 0}
-  aiPrevBtn: {fileID: 0}
-  aiNextBtn: {fileID: 0}
-  maxAIDropdown: {fileID: 0}
-  aiStartBtn: {fileID: 0}
-  aiMapImg: {fileID: 0}
-  aiMapNameText: {fileID: 0}
-  aiMapPrevBtn: {fileID: 0}
-  aiMapNextBtn: {fileID: 0}
   pvpPlayerListContainer: {fileID: 2076668909}
   pvpMarbleImg: {fileID: 768068201}
   pvpMarbleTypeText: {fileID: 1040973820}
   pvpPrevBtn: {fileID: 824463350}
   pvpNextBtn: {fileID: 1405391273}
-  maxPlayerDropdown: {fileID: 1348583583}
   pvpStartBtn: {fileID: 1265761002}
   pvpMapImg: {fileID: 1106947910}
   pvpMapNameText: {fileID: 973790209}
   pvpMapPrevBtn: {fileID: 226477676}
   pvpMapNextBtn: {fileID: 1142548362}
+  maxPlayerDropdown: {fileID: 1348583583}
 --- !u!4 &1802422179
 Transform:
   m_ObjectHideFlags: 0
@@ -9803,3 +9845,4 @@ SceneRoots:
   - {fileID: 1478717801}
   - {fileID: 1802422179}
   - {fileID: 1049396357}
+  - {fileID: 55218359}

@@ -758,39 +758,6 @@ MonoBehaviour:
   sensitivity: 0.5
   minYAngle: 20
   maxYAngle: 40
---- !u!1 &871467669
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 871467670}
-  m_Layer: 0
-  m_Name: Finish
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &871467670
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 871467669}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.1785, y: 9.47, z: -46.3}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1316115261}
-  - {fileID: 1040325465}
-  m_Father: {fileID: 873334515}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &873334514
 GameObject:
   m_ObjectHideFlags: 0
@@ -822,7 +789,7 @@ Transform:
   m_Children:
   - {fileID: 543450653545525867}
   - {fileID: 1029761003}
-  - {fileID: 871467670}
+  - {fileID: 1040325465}
   - {fileID: 556433250}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
@@ -1118,8 +1085,8 @@ GameObject:
   - component: {fileID: 1040325466}
   - component: {fileID: 1040325467}
   m_Layer: 0
-  m_Name: FinishLine
-  m_TagString: Untagged
+  m_Name: Finish
+  m_TagString: Finish
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1210,11 +1177,11 @@ Transform:
   m_GameObject: {fileID: 1040325461}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 0.5381, z: 0}
+  m_LocalPosition: {x: -0.1785, y: 10.0081005, z: -46.3}
   m_LocalScale: {x: 4.842761, y: 3.0247874, z: 0.4641}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 871467670}
+  m_Father: {fileID: 873334515}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1040325466
 MonoBehaviour:
@@ -1678,37 +1645,6 @@ MonoBehaviour:
   - MISSILE
   - PROTECTION BALL
   - BULLET
---- !u!1 &1316115260
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1316115261}
-  m_Layer: 0
-  m_Name: FinishPointNpc
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1316115261
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1316115260}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.0315, y: -0.38689995, z: -2.89}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 871467670}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1420746468
 GameObject:
   m_ObjectHideFlags: 0
@@ -3140,7 +3076,7 @@ PrefabInstance:
     - target: {fileID: 985762326818367788, guid: 8fdc070323b4b1546b92e2ec08e26e17, type: 3}
       propertyPath: finishLineTransform
       value: 
-      objectReference: {fileID: 1316115261}
+      objectReference: {fileID: 0}
     - target: {fileID: 985762326818367788, guid: 8fdc070323b4b1546b92e2ec08e26e17, type: 3}
       propertyPath: 'spawnPoints.Array.data[0]'
       value: 

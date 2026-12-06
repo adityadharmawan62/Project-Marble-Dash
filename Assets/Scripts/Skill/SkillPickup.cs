@@ -3,21 +3,19 @@ using UnityEngine;
 using Photon.Pun;
 
 [RequireComponent(typeof(PhotonView))]
-public class SkillPickup : MonoBehaviour
+public class SkillPickup : MonoBehaviourPun
 {
     [SerializeField] private float respawnTime = 5f;
     [SerializeField] private float rotateSpeed = 90f;
 
     private Collider col;
     private MeshRenderer[] renderers;
-    private PhotonView photonView;
     private bool isAvailable = true;
 
     private void Awake()
     {
         col = GetComponent<Collider>();
         renderers = GetComponentsInChildren<MeshRenderer>();
-        photonView = GetComponent<PhotonView>();
     }
 
     private void Update()
@@ -32,12 +30,15 @@ public class SkillPickup : MonoBehaviour
     {
         if (!isAvailable) return;
 
+        // Pastikan hanya pemain lokal (yang memiliki kelereng ini) yang memicu pengambilan box
+        PhotonView playerPV = other.GetComponentInParent<PhotonView>();
+        if (PhotonNetwork.IsConnected && (playerPV == null || !playerPV.IsMine)) return;
+
         MarbleSkillController skillCtrl = other.GetComponentInParent<MarbleSkillController>();
         if (skillCtrl != null && skillCtrl.TryTriggerSkillBox())
         {
-            if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom && photonView != null)
+            if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
             {
-                // Beri tahu semua pemain bahwa box ini sudah diambil
                 photonView.RPC(nameof(RPC_TriggerPickup), RpcTarget.All);
             }
             else
