@@ -126,8 +126,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bb58d37f47e17e4bbbe082c0996ab4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProtectionBall
-  rotateSpeed: 120
-  positionOffset: {x: 0, y: 0, z: 0}
+  orbitRadius: 1.6
+  orbitSpeed: 270
+  knockbackForce: 16
+  upwardLift: 4
 --- !u!114 &529295653435275234
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146,8 +148,7 @@ MonoBehaviour:
   Synchronization: 3
   OwnershipTransfer: 0
   observableSearch: 2
-  ObservedComponents:
-  - {fileID: 0}
+  ObservedComponents: []
   sceneViewId: 0
   InstantiationId: 0
   isRuntimeInstantiated: 0

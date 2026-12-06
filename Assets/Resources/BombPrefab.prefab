@@ -128,7 +128,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillBomb
   knockbackForce: 50
   upwardLift: 6
-  lifeTime: 20
+  lifeTime: 10
   armDelay: 0.4
   explosionPrefab: {fileID: 1121192042590650, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
   explosionDuration: 1.5
