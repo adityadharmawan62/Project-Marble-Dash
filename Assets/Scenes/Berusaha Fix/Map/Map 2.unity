@@ -7360,7 +7360,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69a8ae8ebb8754f42b79f504af3d542d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
-  checkpointIndex: 1
+  checkpointIndex: 2
   respawnPoint: {fileID: 293713471}
 --- !u!65 &1224004770
 BoxCollider:
@@ -11919,7 +11919,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69a8ae8ebb8754f42b79f504af3d542d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
-  checkpointIndex: 1
+  checkpointIndex: 3
   respawnPoint: {fileID: 952234469}
 --- !u!65 &2063373408
 BoxCollider:
