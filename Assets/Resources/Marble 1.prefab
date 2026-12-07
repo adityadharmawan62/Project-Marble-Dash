@@ -251,11 +251,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MarbleSkillController
   rouletteDuration: 2
   postSkillCooldown: 1
-  bombPrefab: {fileID: 1463499977614793763, guid: b7f13fecfcd58114abdfa0af134fd9f6, type: 3}
-  missilePrefab: {fileID: 1463499977614793763, guid: 2fc52e47c68a64045adeb26bd35b166e, type: 3}
-  protectionBallPrefab: {fileID: 1463499977614793763, guid: 8e5878a630d15c6408f1819fbde0f280, type: 3}
-  bulletPrefab: {fileID: 1463499977614793763, guid: 6584d60a6c80cb04d8370f74e2850e42, type: 3}
-  freezeVisualPrefab: {fileID: 1463499977614793763, guid: 6b8e5469b3d595345a6cb409c3dad1f7, type: 3}
+  bombPrefab: {fileID: 7049051548576592505, guid: 668e76748589afc41a3bd402d30e2647, type: 3}
+  missilePrefab: {fileID: 8800941753423372530, guid: 81d75fd5105e0f14d9ab80d7f7295dbf, type: 3}
+  protectionBallPrefab: {fileID: 7555889843614354824, guid: b6d7f66c442133341953cb278bd3586c, type: 3}
+  bulletPrefab: {fileID: 6859078405726383484, guid: dbdc85cac6b396342bf72c7c96649b63, type: 3}
+  freezeVisualPrefab: {fileID: 4880663809103519194, guid: 0de09c5381d35134a961a5a7cc904c8a, type: 3}
   freezeDuration: 3
   protectionDuration: 6
   bombSpawnOffsetBack: 1.2
