@@ -1079,7 +1079,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e5974cbc1f51a343b0aa1f3726fa6bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwingingAxe
-  swingSpeed: 1
+  swingSpeed: 2
   maxAngle: 20
   swingAxis: {x: 0, y: 1, z: 0}
 --- !u!1 &329500784
@@ -2273,67 +2273,6 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
---- !u!1001 &452202480
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1344131594704694632, guid: 14f5839c6674a504ebd0998816f1c311, type: 3}
-      propertyPath: sceneViewId
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 3410830924689292676, guid: 14f5839c6674a504ebd0998816f1c311, type: 3}
-      propertyPath: m_Name
-      value: Marble 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3729375036148833907, guid: 14f5839c6674a504ebd0998816f1c311, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -97.229904
-      objectReference: {fileID: 0}
-    - target: {fileID: 3729375036148833907, guid: 14f5839c6674a504ebd0998816f1c311, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 6.5934463
-      objectReference: {fileID: 0}
-    - target: {fileID: 3729375036148833907, guid: 14f5839c6674a504ebd0998816f1c311, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -13.514032
-      objectReference: {fileID: 0}
-    - target: {fileID: 3729375036148833907, guid: 14f5839c6674a504ebd0998816f1c311, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7072302
-      objectReference: {fileID: 0}
-    - target: {fileID: 3729375036148833907, guid: 14f5839c6674a504ebd0998816f1c311, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7069834
-      objectReference: {fileID: 0}
-    - target: {fileID: 3729375036148833907, guid: 14f5839c6674a504ebd0998816f1c311, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3729375036148833907, guid: 14f5839c6674a504ebd0998816f1c311, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3729375036148833907, guid: 14f5839c6674a504ebd0998816f1c311, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: -89.98
-      objectReference: {fileID: 0}
-    - target: {fileID: 3729375036148833907, guid: 14f5839c6674a504ebd0998816f1c311, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3729375036148833907, guid: 14f5839c6674a504ebd0998816f1c311, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 14f5839c6674a504ebd0998816f1c311, type: 3}
 --- !u!1 &480118345
 GameObject:
   m_ObjectHideFlags: 0
@@ -4090,7 +4029,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -7159946465811131861, guid: ef858565a53841b41b9dd93ceb8434fc, type: 3}
 --- !u!114 &751309544
@@ -4106,7 +4045,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KnockbackObstacle
   knockbackForce: 15
-  upwardForce: 5
+  upwardForce: 10
   knockbackDuration: 0.25
   playerTag: Player
 --- !u!1 &759767589
@@ -4407,7 +4346,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e5974cbc1f51a343b0aa1f3726fa6bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwingingAxe
-  swingSpeed: 1
+  swingSpeed: 2
   maxAngle: 20
   swingAxis: {x: 0, y: 1, z: 0}
 --- !u!1 &770995835 stripped
@@ -4690,7 +4629,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e5974cbc1f51a343b0aa1f3726fa6bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwingingAxe
-  swingSpeed: 1
+  swingSpeed: 2
   maxAngle: 20
   swingAxis: {x: 0, y: 1, z: 0}
 --- !u!1 &823451879
@@ -5112,7 +5051,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e5974cbc1f51a343b0aa1f3726fa6bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwingingAxe
-  swingSpeed: 1
+  swingSpeed: 2
   maxAngle: 20
   swingAxis: {x: 0, y: 1, z: 0}
 --- !u!1 &870327735
@@ -7256,7 +7195,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e5974cbc1f51a343b0aa1f3726fa6bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwingingAxe
-  swingSpeed: 1
+  swingSpeed: 2
   maxAngle: 20
   swingAxis: {x: 0, y: 1, z: 0}
 --- !u!1 &1198962341
@@ -7633,7 +7572,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e5974cbc1f51a343b0aa1f3726fa6bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwingingAxe
-  swingSpeed: 1
+  swingSpeed: 2
   maxAngle: 75
   swingAxis: {x: 0, y: 1, z: 0}
 --- !u!1 &1260079061
@@ -8536,7 +8475,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e5974cbc1f51a343b0aa1f3726fa6bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwingingAxe
-  swingSpeed: 1
+  swingSpeed: 2
   maxAngle: 75
   swingAxis: {x: 0, y: 1, z: 0}
 --- !u!1 &1418372415
@@ -10177,7 +10116,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e5974cbc1f51a343b0aa1f3726fa6bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwingingAxe
-  swingSpeed: 1
+  swingSpeed: 2
   maxAngle: 20
   swingAxis: {x: 0, y: 1, z: 0}
 --- !u!1 &1803811154
@@ -12581,4 +12520,3 @@ SceneRoots:
   - {fileID: 1307152805}
   - {fileID: 1556379514}
   - {fileID: 1613546263}
-  - {fileID: 452202480}

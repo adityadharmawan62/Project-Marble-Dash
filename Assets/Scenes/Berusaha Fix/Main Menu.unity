@@ -7819,9 +7819,8 @@ MonoBehaviour:
   - Map 2
   - Map 3
   mapSprites:
-  - {fileID: 21300000, guid: 528cea8324fa4154aa7a6b2109570dab, type: 3}
-  - {fileID: 21300000, guid: ad28b63f4de2c0b44a0428e0325fb3e4, type: 3}
-  - {fileID: 21300000, guid: f116c8a0122aa294e8de11a61fb102a6, type: 3}
+  - {fileID: 21300000, guid: 455f92c30a2937f43a1ca1eded23f125, type: 3}
+  - {fileID: 21300000, guid: 1274fe8bc205d0148a0e8346287b38d0, type: 3}
   marbleSprites:
   - {fileID: 21300000, guid: 528cea8324fa4154aa7a6b2109570dab, type: 3}
   - {fileID: 21300000, guid: ad28b63f4de2c0b44a0428e0325fb3e4, type: 3}
