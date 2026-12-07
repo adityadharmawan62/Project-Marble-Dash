@@ -686,7 +686,7 @@ MonoBehaviour:
   target: {fileID: 0}
   distance: 5
   sensitivity: 0.5
-  minYAngle: 20
+  minYAngle: 0
   maxYAngle: 40
 --- !u!1 &175179287
 GameObject:
