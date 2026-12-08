@@ -8938,7 +8938,7 @@ PrefabInstance:
     - target: {fileID: 985762326818367788, guid: 8fdc070323b4b1546b92e2ec08e26e17, type: 3}
       propertyPath: 'spawnPoints.Array.data[3]'
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2094582681}
     - target: {fileID: 985762326818367788, guid: 8fdc070323b4b1546b92e2ec08e26e17, type: 3}
       propertyPath: 'spawnPoints.Array.data[4]'
       value: 
