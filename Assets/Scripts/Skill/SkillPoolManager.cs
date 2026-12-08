@@ -79,18 +79,50 @@ public class SkillPoolManager : MonoBehaviour, IPunPrefabPool
         return obj;
     }
 
-    // --- IMPLEMENTASI IPunPrefabPool (Dipanggil otomatis oleh PhotonNetwork.Instantiate) ---
+    // Cek apakah prefab terdaftar di daftar pool skill
+    private bool IsPooledSkill(string prefabId)
+    {
+        string cleanId = prefabId.Replace("(Clone)", "").Trim();
+        foreach (var config in poolConfigs)
+        {
+            if (config.prefab != null && config.prefab.name == cleanId)
+                return true;
+        }
+        return false;
+    }
+
     public GameObject Instantiate(string prefabId, Vector3 position, Quaternion rotation)
     {
+        // Jika BUKAN skill yang terdaftar di pool (misal: Prefab Player), spawn normal seperti default Photon
+        if (!IsPooledSkill(prefabId))
+        {
+            GameObject resPrefab = Resources.Load<GameObject>(prefabId);
+            if (resPrefab == null)
+            {
+                Debug.LogError($"[SkillPoolManager] Prefab '{prefabId}' tidak ditemukan di Resources!");
+                return null;
+            }
+            GameObject normalObj = Object.Instantiate(resPrefab, position, rotation);
+            normalObj.SetActive(false); // Tetap wajib false sesuai aturan IPunPrefabPool Photon
+            return normalObj;
+        }
+
         GameObject obj = GetFromPool(prefabId, position, rotation);
-        // Photon mewajibkan objek yang dikembalikan dari IPunPrefabPool dalam keadaan INACTIVE
         obj.SetActive(false);
         return obj;
     }
 
-    // --- IMPLEMENTASI IPunPrefabPool (Dipanggil otomatis oleh PhotonNetwork.Destroy) ---
     public void Destroy(GameObject gameObject)
     {
+        if (gameObject == null) return;
+
+        // Jika bukan skill yang di-pool (misal: Player disconnect), hancurkan permanen
+        if (!IsPooledSkill(gameObject.name))
+        {
+            Object.Destroy(gameObject);
+            return;
+        }
+
         ReturnToPool(gameObject);
     }
 
