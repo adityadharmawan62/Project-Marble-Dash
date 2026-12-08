@@ -237,7 +237,8 @@ public class MarbleSkillController : MonoBehaviourPun
 
         foreach (PlayerMarbleController candidate in PlayerMarbleController.ActiveMarbles)
         {
-            if (candidate == null || candidate == marble) continue;
+            // Abaikan diri sendiri dan lawan yang sudah mencapai garis finish
+            if (candidate == null || candidate == marble || candidate.HasFinished) continue;
 
             int cp = candidate.CurrentCheckpointIndex;
             float distToFinish = finishLineReference != null

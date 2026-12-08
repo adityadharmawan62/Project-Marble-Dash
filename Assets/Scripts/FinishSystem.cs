@@ -86,6 +86,9 @@ public class FinishSystem : MonoBehaviourPun
 
                 if (finishedIdentifiers.Contains(playerId)) return;
 
+                // Tandai player sudah finish agar tidak diincar Missile
+                marble.MarkAsFinished();
+
                 string playerName = string.IsNullOrWhiteSpace(targetView.Owner.NickName)
                     ? "Player " + targetView.Owner.ActorNumber
                     : targetView.Owner.NickName;
@@ -94,21 +97,6 @@ public class FinishSystem : MonoBehaviourPun
 
                 photonView.RPC(nameof(RPC_RecordPlayerFinish), RpcTarget.AllBuffered, playerId, playerName, finishTime);
 
-                HandleLocalPanelDisplay();
-            }
-        }
-        else
-        {
-            // Mode Offline (Player vs AI)
-            bool isPlayer = marble is PlayerMarbleController;
-            string participantId = isPlayer ? "LOCAL_PLAYER" : other.gameObject.name.Replace("AI", "AI_");
-            if (finishedIdentifiers.Contains(participantId)) return;
-
-            float finishTime = LevelGameManager.Instance != null ? LevelGameManager.Instance.CurrentRaceTime : Time.timeSinceLevelLoad;
-            RecordFinishLocal(participantId, other.gameObject.name, finishTime);
-
-            if (marble is PlayerMarbleController player && player.IsLocalControlled)
-            {
                 HandleLocalPanelDisplay();
             }
         }

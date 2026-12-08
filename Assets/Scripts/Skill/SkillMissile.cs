@@ -18,6 +18,7 @@ public class SkillMissile : MonoBehaviourPun
 
     private int ownerViewID = -1;
     private Transform targetTransform;
+    private PlayerMarbleController targetMarble;
     private Rigidbody rb;
     private bool hasExploded = false;
 
@@ -43,7 +44,11 @@ public class SkillMissile : MonoBehaviourPun
         {
             // Fallback untuk mode offline
             ownerViewID = ownerID;
-            if (leadingEnemy != null) targetTransform = leadingEnemy.transform;
+            if (leadingEnemy != null && !leadingEnemy.HasFinished)
+            {
+                targetMarble = leadingEnemy;
+                targetTransform = leadingEnemy.transform;
+            }
         }
 
         if (IsLocallyControlled)
@@ -59,13 +64,27 @@ public class SkillMissile : MonoBehaviourPun
         if (targetID != -1)
         {
             PhotonView targetPV = PhotonView.Find(targetID);
-            if (targetPV != null) targetTransform = targetPV.transform;
+            if (targetPV != null)
+            {
+                targetMarble = targetPV.GetComponent<PlayerMarbleController>();
+                if (targetMarble == null || !targetMarble.HasFinished)
+                {
+                    targetTransform = targetPV.transform;
+                }
+            }
         }
     }
 
     private void FixedUpdate()
     {
         if (!IsLocallyControlled || hasExploded) return;
+
+        // Lepas kunci target jika pemain tersebut baru saja melewati garis finish saat misil terbang
+        if (targetMarble != null && targetMarble.HasFinished)
+        {
+            targetMarble = null;
+            targetTransform = null;
+        }
 
         if (targetTransform != null)
         {

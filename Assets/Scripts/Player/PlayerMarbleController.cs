@@ -39,7 +39,8 @@ public class PlayerMarbleController : MonoBehaviourPun
     private Coroutine freezeCoroutine;
 
     public bool IsFrozen { get; private set; }
-    public bool IsProtected { get; set; } // Dipakai oleh SkillProtectionBall
+    public bool IsProtected { get; set; }
+    public bool HasFinished { get; private set; }
     public int CurrentCheckpointIndex => currentCheckpointIndex;
     public Vector3 CurrentRespawnPosition => currentRespawnPosition;
 
@@ -316,6 +317,23 @@ public class PlayerMarbleController : MonoBehaviourPun
     }
 
     public bool IsLocallySimulated() => IsLocalControlled;
+
+    public void MarkAsFinished()
+    {
+        if (HasFinished) return;
+        HasFinished = true;
+
+        if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom && photonView != null && photonView.IsMine)
+        {
+            photonView.RPC(nameof(RPC_SyncFinished), RpcTarget.OthersBuffered);
+        }
+    }
+
+    [PunRPC]
+    private void RPC_SyncFinished()
+    {
+        HasFinished = true;
+    }
 
     // --- INPUT SYSTEM METHODS ---
 
