@@ -11176,6 +11176,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: -2346120408480344717, guid: ef858565a53841b41b9dd93ceb8434fc, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -2211210718460742519, guid: ef858565a53841b41b9dd93ceb8434fc, type: 3}
       propertyPath: m_LocalScale.x
       value: -1
@@ -11459,6 +11463,10 @@ PrefabInstance:
     - target: {fileID: 4884995154760334853, guid: ef858565a53841b41b9dd93ceb8434fc, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4884995154760334853, guid: ef858565a53841b41b9dd93ceb8434fc, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5141638630720811607, guid: ef858565a53841b41b9dd93ceb8434fc, type: 3}
       propertyPath: m_Layer

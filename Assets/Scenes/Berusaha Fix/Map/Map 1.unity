@@ -1776,15 +1776,31 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
       propertyPath: maxSpeed
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
       propertyPath: minSpeed
-      value: 0.1
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
+      propertyPath: goalpos.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
+      propertyPath: goalpos.z
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
       propertyPath: jumlahIkan
       value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
+      propertyPath: Swimlimit.x
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
+      propertyPath: Swimlimit.z
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
       propertyPath: NeighDistance
@@ -7495,15 +7511,31 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
       propertyPath: maxSpeed
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
       propertyPath: minSpeed
-      value: 0.1
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
+      propertyPath: goalpos.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
+      propertyPath: goalpos.z
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
       propertyPath: jumlahIkan
       value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
+      propertyPath: Swimlimit.x
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
+      propertyPath: Swimlimit.z
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
       propertyPath: NeighDistance
@@ -7829,28 +7861,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2107414101281504989}
   m_Mesh: {fileID: -1454230507317604242, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &112477275490756422
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4373755250589808304}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -6338640164335221619, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &113435584178459560
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -7927,7 +7937,6 @@ GameObject:
   - component: {fileID: 1522686976734753592}
   - component: {fileID: 2211328982933476220}
   - component: {fileID: 485303272327300375}
-  - component: {fileID: 6534074338387934914}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_B_Frond_3
   m_TagString: Untagged
@@ -7954,7 +7963,6 @@ GameObject:
   - component: {fileID: 684495968285089014}
   - component: {fileID: 7881037044249464666}
   - component: {fileID: 1835610453402769591}
-  - component: {fileID: 2204121341447071440}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_A_Frond_3
   m_TagString: Untagged
@@ -8131,7 +8139,6 @@ GameObject:
   - component: {fileID: 6183849398606721571}
   - component: {fileID: 7838864293824382303}
   - component: {fileID: 2518603880563626613}
-  - component: {fileID: 5125617431774845362}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_A_Trunk_5
   m_TagString: Untagged
@@ -8188,28 +8195,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &221203229431041214
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6868552098225621781}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4149164307395594047, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &222071043664394962
 Transform:
   m_ObjectHideFlags: 0
@@ -8241,28 +8226,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3431233523960068833}
   m_Mesh: {fileID: 8536852055502908708, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &230146218684350246
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 297519326377728946}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 8026238796174888615, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &231241769053501460
 GameObject:
   m_ObjectHideFlags: 0
@@ -8274,7 +8237,6 @@ GameObject:
   - component: {fileID: 4535658538896987107}
   - component: {fileID: 113435584178459560}
   - component: {fileID: 2305345558670328952}
-  - component: {fileID: 387674830038322911}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_A_Trunk_2
   m_TagString: Untagged
@@ -8379,7 +8341,6 @@ GameObject:
   - component: {fileID: 1463653661121643918}
   - component: {fileID: 1602866510847285029}
   - component: {fileID: 2035609057074052216}
-  - component: {fileID: 9035031842856514917}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_B_Frond_4
   m_TagString: Untagged
@@ -8398,7 +8359,6 @@ GameObject:
   - component: {fileID: 3213729076800372431}
   - component: {fileID: 1621598983652629736}
   - component: {fileID: 6164969336231196738}
-  - component: {fileID: 230146218684350246}
   m_Layer: 6
   m_Name: Beach_Island_05_Rock_A
   m_TagString: Untagged
@@ -8515,7 +8475,6 @@ GameObject:
   - component: {fileID: 3966111490299916157}
   - component: {fileID: 7424672750615709182}
   - component: {fileID: 2288421113512064296}
-  - component: {fileID: 3112025723738825686}
   m_Layer: 6
   m_Name: Beach_SeaRock_02
   m_TagString: Untagged
@@ -8564,7 +8523,6 @@ GameObject:
   - component: {fileID: 8764152484426513376}
   - component: {fileID: 1438154925689658940}
   - component: {fileID: 9146617629558070647}
-  - component: {fileID: 7517465608463782378}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_A_Trunk_3
   m_TagString: Untagged
@@ -8746,28 +8704,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &387674830038322911
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 231241769053501460}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 3509719816509975891, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &396082729612012309
 GameObject:
   m_ObjectHideFlags: 0
@@ -9107,28 +9043,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4102331433707385484}
   m_Mesh: {fileID: -8558066923457399293, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &503623359666881866
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6915106542800040274}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 1882862879629246920, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!64 &528847669436636614
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -9261,7 +9175,6 @@ Transform:
   - {fileID: 3966111490299916157}
   - {fileID: 3770478409739441799}
   - {fileID: 1392495964791766112}
-  - {fileID: 7954074976029329055}
   - {fileID: 7451432447777947847}
   - {fileID: 4182632519766497443}
   - {fileID: 2554008713873549652}
@@ -9370,50 +9283,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9124305396610811978}
   m_Mesh: {fileID: -4621374441326439402, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &546379127708644649
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5690025213721490853}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -6652670203750599291, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &557098513318803065
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4915852285906558768}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4912156344258256572, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &569572079244322093
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -9422,25 +9291,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4915852285906558768}
   m_Mesh: {fileID: 4912156344258256572, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!1 &573174380835097512
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 7954074976029329055}
-  - component: {fileID: 4946025165704891974}
-  - component: {fileID: 1518306823690093729}
-  - component: {fileID: 5084992241883780003}
-  m_Layer: 6
-  m_Name: Beach_SeaRock_05
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
 --- !u!64 &582233730705580203
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -9730,7 +9580,6 @@ GameObject:
   - component: {fileID: 8893364958109762777}
   - component: {fileID: 790881395655170021}
   - component: {fileID: 5485043913672716402}
-  - component: {fileID: 8554006292838412595}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_A_Trunk_1
   m_TagString: Untagged
@@ -9887,28 +9736,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &709641600237049648
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1813584106162968348}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -3782546502187087404, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &728175566164393257
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -9936,28 +9763,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &744399715710784375
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3421723411491988781}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -4015419889221063861, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &762035294125330035
 GameObject:
   m_ObjectHideFlags: 0
@@ -10164,28 +9969,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &822982435684429153
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1767255960994404805}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -9014325234594106797, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!64 &825047695622051627
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -10223,28 +10006,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2850981512546993690}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &826848201879090946
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8290323950419301578}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 9216155136649788738, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!64 &858283692591121698
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -10298,28 +10059,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7147742326805517279}
   m_Mesh: {fileID: 5290134819306866909, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &904961995054967576
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6375500081866068320}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 6373650004511356476, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &907023687501847238
 GameObject:
   m_ObjectHideFlags: 0
@@ -10363,28 +10102,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &923000459047774016
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8943684689207720827}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 3029019385075956540, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &923714117811044357
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -10498,7 +10215,6 @@ GameObject:
   - component: {fileID: 1562789087742506273}
   - component: {fileID: 3338097282508885392}
   - component: {fileID: 1543874945810139542}
-  - component: {fileID: 4909314534567413516}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_B_Frond_6
   m_TagString: Untagged
@@ -10506,50 +10222,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &1004890235386934696
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1846123801389907521}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -7843673798237448380, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &1004984182651825541
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5155473297730938356}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 9152913860353430738, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &1018455198136333416
 Transform:
   m_ObjectHideFlags: 0
@@ -10595,7 +10267,6 @@ GameObject:
   - component: {fileID: 768906599235253953}
   - component: {fileID: 2359557416666764228}
   - component: {fileID: 4384715815357230557}
-  - component: {fileID: 4433611124256803099}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_B_Frond_3
   m_TagString: Untagged
@@ -10614,7 +10285,6 @@ GameObject:
   - component: {fileID: 2838637209793553951}
   - component: {fileID: 8433715923527284023}
   - component: {fileID: 7536833764394017821}
-  - component: {fileID: 5217306186689617242}
   m_Layer: 6
   m_Name: Beach_Umbrella_03_Pole
   m_TagString: Untagged
@@ -10763,28 +10433,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7219101866641143710}
   m_Mesh: {fileID: 7736768572225991381, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &1084527503391641009
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4335330191210721327}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4983696358577654694, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &1102141921739676709
 Transform:
   m_ObjectHideFlags: 0
@@ -10800,28 +10448,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 543450653358185434}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &1108484612382854357
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5708860901890697637}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 6437327145087053438, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &1111447669133313761
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -10931,7 +10557,6 @@ GameObject:
   - component: {fileID: 701228994366971634}
   - component: {fileID: 863669631212873906}
   - component: {fileID: 1205203017468578198}
-  - component: {fileID: 4232711579768822276}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_B_Trunk_2
   m_TagString: Untagged
@@ -10950,7 +10575,6 @@ GameObject:
   - component: {fileID: 5087655946505985062}
   - component: {fileID: 5139190255490509168}
   - component: {fileID: 357203019172579142}
-  - component: {fileID: 2359344673255108854}
   m_Layer: 6
   m_Name: Beach_Island_04_Rock_A
   m_TagString: Untagged
@@ -10980,28 +10604,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -5814894689003569082, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &1135171356026686885
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7640376168844890554}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -5881706347499463795, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &1139727062469652098
 GameObject:
   m_ObjectHideFlags: 0
@@ -11219,50 +10821,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &1188246801930164086
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5094943977872450743}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 7031135938910481237, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &1194186427064944174
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2366495668638117300}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -5100883108492549227, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &1200699517340920835
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -11445,28 +11003,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5708860901890697637}
   m_Mesh: {fileID: 6437327145087053438, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &1239814210658496742
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4804801654172736824}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -1738928002434367623, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!64 &1244917302519062977
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -11538,28 +11074,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &1252763673016548537
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2532206923769075303}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 8258478116724215709, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &1263115001786360093
 GameObject:
   m_ObjectHideFlags: 0
@@ -11571,7 +11085,6 @@ GameObject:
   - component: {fileID: 793638946519801607}
   - component: {fileID: 5137744157290964827}
   - component: {fileID: 3023188886919300983}
-  - component: {fileID: 5979242561992692127}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_B_Trunk_5
   m_TagString: Untagged
@@ -11690,28 +11203,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6586171687380783832}
   m_Mesh: {fileID: -4616542293083452812, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &1300226530940504134
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3624735602586914432}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4141245285656340160, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &1309386996623503178
 GameObject:
   m_ObjectHideFlags: 0
@@ -11901,7 +11392,6 @@ GameObject:
   - component: {fileID: 5403616485554260725}
   - component: {fileID: 4971728458601271785}
   - component: {fileID: 8726374497674937815}
-  - component: {fileID: 4821584745561919124}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_A_Trunk_3
   m_TagString: Untagged
@@ -11992,7 +11482,6 @@ GameObject:
   - component: {fileID: 3159786514428316476}
   - component: {fileID: 1313203754397740264}
   - component: {fileID: 8608931220867364869}
-  - component: {fileID: 6036338103675688353}
   m_Layer: 6
   m_Name: Beach_SeaRock_01
   m_TagString: Untagged
@@ -12011,7 +11500,6 @@ GameObject:
   - component: {fileID: 1172337473016665734}
   - component: {fileID: 149221219097436787}
   - component: {fileID: 8164285608439070563}
-  - component: {fileID: 8040127011452093778}
   m_Layer: 6
   m_Name: Beach_Sand_Side_Left
   m_TagString: Untagged
@@ -12344,50 +11832,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &1472251967675023470
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1617523598952719837}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -5992086616221339623, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &1477826136459238319
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2435331413523504794}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 7413477777214713589, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &1478332177804895235
 Transform:
   m_ObjectHideFlags: 0
@@ -12577,55 +12021,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 381376905830524463}
   m_Mesh: {fileID: -2114102446104226108, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!23 &1518306823690093729
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 573174380835097512}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: -8774329630640719868, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!4 &1522686976734753592
 Transform:
   m_ObjectHideFlags: 0
@@ -12663,28 +12058,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 3891245972089604918, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &1541690916157954795
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4474189483014280274}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 6898806465203177830, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &1543874945810139542
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -12734,28 +12107,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &1550802446812934210
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4063817791529508432}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -8217165453548365291, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &1558420261627563038
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -12847,7 +12198,6 @@ GameObject:
   - component: {fileID: 2742509246164852451}
   - component: {fileID: 5703198245480495502}
   - component: {fileID: 2016217933913534482}
-  - component: {fileID: 1472251967675023470}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_A_Trunk_3
   m_TagString: Untagged
@@ -12972,7 +12322,6 @@ GameObject:
   - component: {fileID: 8039080616886946932}
   - component: {fileID: 3151789895823230876}
   - component: {fileID: 8564608475791077298}
-  - component: {fileID: 6602589929441285020}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_B_Frond_1
   m_TagString: Untagged
@@ -13006,7 +12355,6 @@ GameObject:
   - component: {fileID: 3246121734060520146}
   - component: {fileID: 174688524253710899}
   - component: {fileID: 242911558922353012}
-  - component: {fileID: 3682954746666646833}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_B_Frond_1
   m_TagString: Untagged
@@ -13014,28 +12362,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &1687823200950920882
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7105968767079945677}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 1353905386727954851, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &1691112101700528234
 Transform:
   m_ObjectHideFlags: 0
@@ -13096,7 +12422,6 @@ GameObject:
   - component: {fileID: 1187127328180289790}
   - component: {fileID: 7801700966619609569}
   - component: {fileID: 5463199864994479615}
-  - component: {fileID: 6685435297022170137}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_A_Trunk_5
   m_TagString: Untagged
@@ -13198,7 +12523,6 @@ GameObject:
   - component: {fileID: 5220235031021938083}
   - component: {fileID: 4348002677927591521}
   - component: {fileID: 6136910819254629034}
-  - component: {fileID: 822982435684429153}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_A_Frond_2
   m_TagString: Untagged
@@ -13311,7 +12635,6 @@ GameObject:
   - component: {fileID: 4422162070259344930}
   - component: {fileID: 7442159738849050117}
   - component: {fileID: 4582097143690436446}
-  - component: {fileID: 709641600237049648}
   m_Layer: 6
   m_Name: Beach_Umbrella_03_Canopy
   m_TagString: Untagged
@@ -13477,7 +12800,6 @@ GameObject:
   - component: {fileID: 479843571310105441}
   - component: {fileID: 5301115225319732145}
   - component: {fileID: 7533515112641351496}
-  - component: {fileID: 1004890235386934696}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_A_Frond_5
   m_TagString: Untagged
@@ -13541,7 +12863,6 @@ GameObject:
   - component: {fileID: 7394339655804256668}
   - component: {fileID: 5589098413303050055}
   - component: {fileID: 2947097578158113213}
-  - component: {fileID: 2582623346427188696}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_A_Frond_4
   m_TagString: Untagged
@@ -13662,7 +12983,6 @@ GameObject:
   - component: {fileID: 6086356711786069073}
   - component: {fileID: 3036881154306439828}
   - component: {fileID: 5136482476511149879}
-  - component: {fileID: 4699027747614589489}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_B_Trunk_3
   m_TagString: Untagged
@@ -13670,28 +12990,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &1970019246082865926
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7386964765110716219}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -800038126803516407, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &1972082956558901454
 Transform:
   m_ObjectHideFlags: 0
@@ -13730,50 +13028,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 304601034480824764}
   m_Mesh: {fileID: 2265594163247681738, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &1976355012223552833
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9043718292135779079}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -1571733780873937322, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &1983442348510787514
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8838607123421416336}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 6524522174428088133, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &1994458691740745741
 Transform:
   m_ObjectHideFlags: 0
@@ -13897,7 +13151,6 @@ GameObject:
   - component: {fileID: 2020192088218465493}
   - component: {fileID: 87508567154041188}
   - component: {fileID: 1837495851281890129}
-  - component: {fileID: 3760496274146865275}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_A_Trunk_4
   m_TagString: Untagged
@@ -14134,7 +13387,6 @@ GameObject:
   - component: {fileID: 2686775079361548501}
   - component: {fileID: 1293519484804935555}
   - component: {fileID: 3291105960002579795}
-  - component: {fileID: 8174020366031491206}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_B_Frond_5
   m_TagString: Untagged
@@ -14142,28 +13394,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &2069937666161381505
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4761688632961574834}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4576914254954745849, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!64 &2071141450069465884
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -14447,28 +13677,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &2204121341447071440
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 153083436193995695}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 8534020080982102052, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &2207923870069448332
 Transform:
   m_ObjectHideFlags: 0
@@ -14654,7 +13862,6 @@ GameObject:
   - component: {fileID: 6437207558605814686}
   - component: {fileID: 8730179216094103764}
   - component: {fileID: 426908173412145412}
-  - component: {fileID: 2765375478070095866}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_B_Trunk_2
   m_TagString: Untagged
@@ -14922,28 +14129,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3284348082775763781}
   m_Mesh: {fileID: 4844633331275677608, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &2359344673255108854
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1131265945507610499}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 1631823402107110946, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &2359557416666764228
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -14963,7 +14148,6 @@ GameObject:
   - component: {fileID: 6995965760358650536}
   - component: {fileID: 5896123725249823085}
   - component: {fileID: 7679560338083999415}
-  - component: {fileID: 1194186427064944174}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_B_Trunk_4
   m_TagString: Untagged
@@ -15046,7 +14230,6 @@ GameObject:
   - component: {fileID: 1972417536952174961}
   - component: {fileID: 5478404175723698770}
   - component: {fileID: 7012465659073033822}
-  - component: {fileID: 7353857450395493598}
   m_Layer: 6
   m_Name: Beach_Island_01_Rock_A
   m_TagString: Untagged
@@ -15153,7 +14336,6 @@ GameObject:
   - component: {fileID: 3866430624133450839}
   - component: {fileID: 6070868165398328958}
   - component: {fileID: 5867486655778863709}
-  - component: {fileID: 8486691290172238298}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_B_Frond_4
   m_TagString: Untagged
@@ -15229,7 +14411,6 @@ GameObject:
   - component: {fileID: 7539625903605570091}
   - component: {fileID: 4346273764209732298}
   - component: {fileID: 3811164946576446713}
-  - component: {fileID: 1477826136459238319}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_A_Frond_6
   m_TagString: Untagged
@@ -15297,7 +14478,6 @@ GameObject:
   - component: {fileID: 1967546442702189085}
   - component: {fileID: 7656168611323070221}
   - component: {fileID: 2077994285908313101}
-  - component: {fileID: 2772186892565521228}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_A_Frond_1
   m_TagString: Untagged
@@ -15404,7 +14584,6 @@ GameObject:
   - component: {fileID: 7353332408912926703}
   - component: {fileID: 8562585528115780331}
   - component: {fileID: 8415951308384699530}
-  - component: {fileID: 5732718835783533556}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_B_Frond_6
   m_TagString: Untagged
@@ -15412,28 +14591,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &2479671063057451144
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5135116023738284398}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -6833521514890819739, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &2482767167464177692
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -15641,7 +14798,6 @@ GameObject:
   - component: {fileID: 7868899575917806768}
   - component: {fileID: 4197776748657819086}
   - component: {fileID: 529746220888842859}
-  - component: {fileID: 1252763673016548537}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_B_Frond_1
   m_TagString: Untagged
@@ -15760,28 +14916,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 543450653358185434}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &2572900996519987952
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8462784542184156311}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 3336016484269016513, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &2574138309735474296
 Transform:
   m_ObjectHideFlags: 0
@@ -15797,28 +14931,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 543450653358185434}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &2582623346427188696
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1905930063769838171}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -5015639223567899877, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &2603197939120324099
 Transform:
   m_ObjectHideFlags: 0
@@ -15886,28 +14998,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -4529663507354900000, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &2679157762075477389
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6100886330434025313}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -6524614257883808643, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &2686775079361548501
 Transform:
   m_ObjectHideFlags: 0
@@ -16182,28 +15272,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3616027986144758135}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &2743342079159612133
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3630423879474981389}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -6724373782299771041, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!64 &2749327642659808564
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -16234,28 +15302,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5861477760284990662}
   m_Mesh: {fileID: -1191660467028298451, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &2757037388864188528
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8416838880700334015}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 662956500624235499, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &2757058188773613221
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -16305,50 +15351,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &2765375478070095866
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2259536826464496689}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -480550543203957951, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &2772186892565521228
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2439086332210012125}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -5012044353525887219, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!64 &2777205760964922229
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -16498,7 +15500,6 @@ GameObject:
   - component: {fileID: 5927697540421974041}
   - component: {fileID: 1157221424180013437}
   - component: {fileID: 2726395232556868861}
-  - component: {fileID: 3224497845817007145}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_B_Trunk_4
   m_TagString: Untagged
@@ -16573,7 +15574,6 @@ GameObject:
   - component: {fileID: 6934087784993598881}
   - component: {fileID: 1799469734049347491}
   - component: {fileID: 3181664765254067120}
-  - component: {fileID: 4462665001723048809}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_A_Frond_3
   m_TagString: Untagged
@@ -16592,7 +15592,6 @@ GameObject:
   - component: {fileID: 4510735030915719146}
   - component: {fileID: 6947105923660220296}
   - component: {fileID: 471002745078688940}
-  - component: {fileID: 5715194194812471639}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_B_Trunk_4
   m_TagString: Untagged
@@ -16652,7 +15651,6 @@ GameObject:
   - component: {fileID: 6121104281112913165}
   - component: {fileID: 2417508192028435944}
   - component: {fileID: 6696823907177976623}
-  - component: {fileID: 7871508336557083236}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_B_Frond_2
   m_TagString: Untagged
@@ -16975,7 +15973,6 @@ GameObject:
   - component: {fileID: 1450606370328736906}
   - component: {fileID: 1515604062406884032}
   - component: {fileID: 7285280991234888565}
-  - component: {fileID: 5982648196685058806}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_B_Frond_2
   m_TagString: Untagged
@@ -17126,7 +16123,6 @@ GameObject:
   - component: {fileID: 1393027670062345031}
   - component: {fileID: 1504807581455887775}
   - component: {fileID: 2757058188773613221}
-  - component: {fileID: 9154994029247594941}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_B_Frond_4
   m_TagString: Untagged
@@ -17194,7 +16190,6 @@ GameObject:
   - component: {fileID: 8253127195851289720}
   - component: {fileID: 7590618135355440048}
   - component: {fileID: 1440669513071156785}
-  - component: {fileID: 4412811343215832029}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_A_Frond_6
   m_TagString: Untagged
@@ -17293,28 +16288,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &3017312347712085026
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7221495157795393671}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 6468168007541210967, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &3023188886919300983
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -17616,28 +16589,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8162547842146567703}
   m_Mesh: {fileID: 7082714696698235039, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &3112025723738825686
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 340829673360615575}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 1341080615992158831, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &3115686084925776748
 Transform:
   m_ObjectHideFlags: 0
@@ -17718,28 +16669,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3441742272378990298}
   m_Mesh: {fileID: 2209545176873122394, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &3149081161104086140
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4286145774567394468}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 7270780411896992987, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &3151789895823230876
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -17835,28 +16764,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &3192836769688579763
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7219101866641143710}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 7736768572225991381, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &3201152005978063183
 GameObject:
   m_ObjectHideFlags: 0
@@ -17868,7 +16775,6 @@ GameObject:
   - component: {fileID: 4672362541806024985}
   - component: {fileID: 3388470189255090273}
   - component: {fileID: 4175542482239383798}
-  - component: {fileID: 5497295445681436912}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_A_Trunk_2
   m_TagString: Untagged
@@ -17955,28 +16861,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 543450653358185434}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &3224497845817007145
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2841807880335283881}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -2198884352343346923, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &3246121734060520146
 Transform:
   m_ObjectHideFlags: 0
@@ -18052,7 +16936,6 @@ GameObject:
   - component: {fileID: 58272536438281577}
   - component: {fileID: 3640701557114598443}
   - component: {fileID: 212344755129151887}
-  - component: {fileID: 5595369894963559297}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_A_Trunk_1
   m_TagString: Untagged
@@ -18106,7 +16989,6 @@ GameObject:
   - component: {fileID: 8237624452943242050}
   - component: {fileID: 4124041734024608780}
   - component: {fileID: 3597935467260986999}
-  - component: {fileID: 4830411976485477586}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_A_Frond_3
   m_TagString: Untagged
@@ -18182,7 +17064,6 @@ GameObject:
   - component: {fileID: 2207923870069448332}
   - component: {fileID: 1912911850640741336}
   - component: {fileID: 1208956517394758014}
-  - component: {fileID: 6667989158644639221}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_B_Frond_6
   m_TagString: Untagged
@@ -18243,7 +17124,6 @@ GameObject:
   - component: {fileID: 1948902467055072418}
   - component: {fileID: 5583201243026934047}
   - component: {fileID: 3671147455914350094}
-  - component: {fileID: 6097318930118266536}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_B_Frond_4
   m_TagString: Untagged
@@ -18251,28 +17131,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &3346163974108063243
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4261525258312853622}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 3098963893193044480, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &3349294534098033544
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -18480,7 +17338,6 @@ GameObject:
   - component: {fileID: 7395114732161076518}
   - component: {fileID: 8591697173463008376}
   - component: {fileID: 8047459421107365903}
-  - component: {fileID: 744399715710784375}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_A_Frond_6
   m_TagString: Untagged
@@ -18499,7 +17356,6 @@ GameObject:
   - component: {fileID: 5078739882082952370}
   - component: {fileID: 7644525632064123087}
   - component: {fileID: 2290365715849616637}
-  - component: {fileID: 6813591800983638545}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_A_Frond_5
   m_TagString: Untagged
@@ -18602,28 +17458,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &3444681798576282099
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3683050015555431420}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2439477640326740139, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &3456895348901780727
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -18681,28 +17515,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &3485217815083064839
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3704183178626843645}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -2279530752976203183, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!64 &3487681806935531074
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -18736,7 +17548,6 @@ GameObject:
   - component: {fileID: 8604380690951119834}
   - component: {fileID: 5681181964309881809}
   - component: {fileID: 3210766854087907856}
-  - component: {fileID: 8808017854880354925}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_A_Frond_1
   m_TagString: Untagged
@@ -18980,28 +17791,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &3562385295660715407
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9028895042082405909}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 6516763498194325593, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &3572200339056214917
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -19062,7 +17851,6 @@ GameObject:
   - component: {fileID: 3115686084925776748}
   - component: {fileID: 4860950261256177957}
   - component: {fileID: 9220602703815621979}
-  - component: {fileID: 8694500139680315395}
   m_Layer: 6
   m_Name: Beach_Umbrella_02_Canopy
   m_TagString: Untagged
@@ -19078,28 +17866,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4261525258312853622}
   m_Mesh: {fileID: 3098963893193044480, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &3588404260277253190
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7762900649173051414}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -4081700017860724008, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &3589245001819546041
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -19209,7 +17975,6 @@ GameObject:
   - component: {fileID: 2325882024852987522}
   - component: {fileID: 1219312553499288670}
   - component: {fileID: 3405004919303756978}
-  - component: {fileID: 1300226530940504134}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_A_Frond_4
   m_TagString: Untagged
@@ -19244,7 +18009,6 @@ GameObject:
   - component: {fileID: 6745021331647102026}
   - component: {fileID: 5391784267940602870}
   - component: {fileID: 1635805920349812577}
-  - component: {fileID: 2743342079159612133}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_B_Trunk_3
   m_TagString: Untagged
@@ -19380,28 +18144,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 5615885820652589305, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &3682954746666646833
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1652008637964239695}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -847078738026283286, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &3683050015555431420
 GameObject:
   m_ObjectHideFlags: 0
@@ -19413,7 +18155,6 @@ GameObject:
   - component: {fileID: 2818757826270887211}
   - component: {fileID: 6504452609076962159}
   - component: {fileID: 1051711658499596868}
-  - component: {fileID: 3444681798576282099}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_B_Trunk_1
   m_TagString: Untagged
@@ -19481,7 +18222,6 @@ GameObject:
   - component: {fileID: 2397312366656109344}
   - component: {fileID: 7099911344875394262}
   - component: {fileID: 6999141620954210382}
-  - component: {fileID: 3485217815083064839}
   m_Layer: 6
   m_Name: Beach_Island_02
   m_TagString: Untagged
@@ -19489,28 +18229,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &3709444306116440278
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7529447553488466810}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 1951701289380253271, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &3711550353806037984
 Transform:
   m_ObjectHideFlags: 0
@@ -19537,7 +18255,6 @@ GameObject:
   - component: {fileID: 4953707392648568323}
   - component: {fileID: 1263610277745098473}
   - component: {fileID: 1620817686527968683}
-  - component: {fileID: 7168672455295762126}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_B_Trunk_2
   m_TagString: Untagged
@@ -19584,28 +18301,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6392412494017639691}
   m_Mesh: {fileID: 8323243102973907633, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &3760496274146865275
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2032550517471275229}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -2108144315835082245, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &3764364562826534603
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -19818,28 +18513,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &3831887620124801594
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8868989168392091972}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -373494886715420520, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &3850380559088339791
 GameObject:
   m_ObjectHideFlags: 0
@@ -20251,7 +18924,6 @@ GameObject:
   - component: {fileID: 3770478409739441799}
   - component: {fileID: 5990179295443406158}
   - component: {fileID: 3799467289213989693}
-  - component: {fileID: 1550802446812934210}
   m_Layer: 6
   m_Name: Beach_SeaRock_03
   m_TagString: Untagged
@@ -20315,7 +18987,6 @@ GameObject:
   - component: {fileID: 6508062022530813551}
   - component: {fileID: 495861309071642742}
   - component: {fileID: 403489431033168592}
-  - component: {fileID: 6465384586811590563}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_A_Trunk_3
   m_TagString: Untagged
@@ -20391,7 +19062,6 @@ GameObject:
   - component: {fileID: 1453645459737233431}
   - component: {fileID: 6129124283435928261}
   - component: {fileID: 8143376065985698992}
-  - component: {fileID: 5802000387679162839}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_B_Frond_2
   m_TagString: Untagged
@@ -20612,28 +19282,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &4232711579768822276
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1115362136913342379}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 3142624304585000378, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &4246208268227240488
 GameObject:
   m_ObjectHideFlags: 0
@@ -20664,7 +19312,6 @@ GameObject:
   - component: {fileID: 7335608387541189482}
   - component: {fileID: 4870328868637445337}
   - component: {fileID: 2545114330739624716}
-  - component: {fileID: 8409522403002751525}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_B_Frond_3
   m_TagString: Untagged
@@ -20698,7 +19345,6 @@ GameObject:
   - component: {fileID: 6113909645651956445}
   - component: {fileID: 3587352186412552217}
   - component: {fileID: 1752117209942571002}
-  - component: {fileID: 3346163974108063243}
   m_Layer: 6
   m_Name: Beach_Umbrella_04_Canopy
   m_TagString: Untagged
@@ -20774,7 +19420,6 @@ GameObject:
   - component: {fileID: 3252196689614263777}
   - component: {fileID: 5218899143474475149}
   - component: {fileID: 1200699517340920835}
-  - component: {fileID: 4319190735960667879}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_A_Frond_3
   m_TagString: Untagged
@@ -20793,7 +19438,6 @@ GameObject:
   - component: {fileID: 1691112101700528234}
   - component: {fileID: 3456895348901780727}
   - component: {fileID: 2321885701603333445}
-  - component: {fileID: 3149081161104086140}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_A_Trunk_1
   m_TagString: Untagged
@@ -20824,50 +19468,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7422331788258927258}
   m_Mesh: {fileID: 4699365799420861466, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &4318898873245615735
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8685428139280658465}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 3211078569171861260, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &4319190735960667879
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4286107832817492237}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -9000419419899204295, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &4325707598570551231
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -20902,7 +19502,6 @@ GameObject:
   - component: {fileID: 4093485282064149837}
   - component: {fileID: 6445748069092314857}
   - component: {fileID: 8591927555593099347}
-  - component: {fileID: 8212999972452991999}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_B_Trunk_1
   m_TagString: Untagged
@@ -20921,7 +19520,6 @@ GameObject:
   - component: {fileID: 3711550353806037984}
   - component: {fileID: 1411271532894091911}
   - component: {fileID: 2903107269671676138}
-  - component: {fileID: 1084527503391641009}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_B_Trunk_4
   m_TagString: Untagged
@@ -20964,7 +19562,6 @@ GameObject:
   - component: {fileID: 1392495964791766112}
   - component: {fileID: 7199276459306475528}
   - component: {fileID: 4805446335321065314}
-  - component: {fileID: 5995337657386242789}
   m_Layer: 6
   m_Name: Beach_SeaRock_04
   m_TagString: Untagged
@@ -21003,28 +19600,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &4360653584450675405
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7372515689703675049}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -8845657639594993729, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &4373755250589808304
 GameObject:
   m_ObjectHideFlags: 0
@@ -21036,7 +19611,6 @@ GameObject:
   - component: {fileID: 8167737407996387116}
   - component: {fileID: 5210932420125689989}
   - component: {fileID: 373066140727778979}
-  - component: {fileID: 112477275490756422}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_A_Frond_4
   m_TagString: Untagged
@@ -21055,7 +19629,6 @@ GameObject:
   - component: {fileID: 5550555620140604958}
   - component: {fileID: 7535518209199644290}
   - component: {fileID: 6654385458126067177}
-  - component: {fileID: 8481655965956111164}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_A_Trunk_4
   m_TagString: Untagged
@@ -21200,28 +19773,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &4412811343215832029
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2978526710186806971}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2989597404876659295, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &4422162070259344930
 Transform:
   m_ObjectHideFlags: 0
@@ -21308,28 +19859,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -5002206334143091076, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &4433611124256803099
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1024308296963096185}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 908569555675674432, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &4442276413721039349
 Transform:
   m_ObjectHideFlags: 0
@@ -21375,28 +19904,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7195660943284027977}
   m_Mesh: {fileID: -6415228964779864797, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &4462665001723048809
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2852598382972530237}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -814426957538705103, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &4474189483014280274
 GameObject:
   m_ObjectHideFlags: 0
@@ -21408,7 +19915,6 @@ GameObject:
   - component: {fileID: 5466468439184066405}
   - component: {fileID: 6283946755636687358}
   - component: {fileID: 5449310537460223218}
-  - component: {fileID: 1541690916157954795}
   m_Layer: 6
   m_Name: Beach_Umbrella_02_Pole
   m_TagString: Untagged
@@ -21440,28 +19946,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2993498835519344803}
   m_Mesh: {fileID: 5187093176639124119, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &4502971282206671694
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6290953055078277883}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 3066742571710684221, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &4510735030915719146
 Transform:
   m_ObjectHideFlags: 0
@@ -21939,28 +20423,6 @@ Transform:
   - {fileID: 442438475964331214}
   m_Father: {fileID: 543450653358185434}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &4699027747614589489
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1968247742168004534}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4332900928691081104, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &4724840978417520768
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -22094,7 +20556,6 @@ GameObject:
   - component: {fileID: 1798070733764663698}
   - component: {fileID: 4724840978417520768}
   - component: {fileID: 1461385194103743056}
-  - component: {fileID: 2069937666161381505}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_A_Trunk_2
   m_TagString: Untagged
@@ -22128,7 +20589,6 @@ GameObject:
   - component: {fileID: 3066919328161687389}
   - component: {fileID: 7691420019641351793}
   - component: {fileID: 5445185974668845098}
-  - component: {fileID: 1239814210658496742}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_B_Trunk_3
   m_TagString: Untagged
@@ -22185,28 +20645,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &4807883403862348666
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5221357072180551685}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -1453776127074173358, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &4821035208736812017
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -22256,28 +20694,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &4821584745561919124
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1395414387929462051}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -7647306292168607495, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &4826872876211049228
 GameObject:
   m_ObjectHideFlags: 0
@@ -22297,28 +20713,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &4830411976485477586
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3290473554530780417}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4063333160223297867, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &4840012943009354471
 GameObject:
   m_ObjectHideFlags: 0
@@ -22330,7 +20724,6 @@ GameObject:
   - component: {fileID: 7439018637032783203}
   - component: {fileID: 8192121964231845370}
   - component: {fileID: 7918216785980947286}
-  - component: {fileID: 8653044740093640101}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_B_Frond_6
   m_TagString: Untagged
@@ -22478,28 +20871,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3039052932420816740}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &4909314534567413516
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1000901285174991093}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -4638350573143702115, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &4915852285906558768
 GameObject:
   m_ObjectHideFlags: 0
@@ -22511,7 +20882,6 @@ GameObject:
   - component: {fileID: 826040973693451952}
   - component: {fileID: 569572079244322093}
   - component: {fileID: 4951160409776964100}
-  - component: {fileID: 557098513318803065}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_B_Frond_5
   m_TagString: Untagged
@@ -22519,28 +20889,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &4922241024396945172
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7214196858817954971}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -2455192353990902267, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!64 &4925880567209404837
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -22634,14 +20982,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &4946025165704891974
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 573174380835097512}
-  m_Mesh: {fileID: -2960334952749274218, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &4951160409776964100
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -22691,28 +21031,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &4952613870475116836
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6996077249006745670}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -4869276476123257515, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &4953707392648568323
 Transform:
   m_ObjectHideFlags: 0
@@ -22739,7 +21057,6 @@ GameObject:
   - component: {fileID: 6463253158710177719}
   - component: {fileID: 3047577135371515123}
   - component: {fileID: 1314991436524440657}
-  - component: {fileID: 8259289584172164910}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_B_Trunk_5
   m_TagString: Untagged
@@ -22835,7 +21152,6 @@ GameObject:
   - component: {fileID: 4351491625887349137}
   - component: {fileID: 4647525641108194248}
   - component: {fileID: 6559014480792740182}
-  - component: {fileID: 6825624811809971738}
   m_Layer: 6
   m_Name: Beach_Island_03_Rock_A
   m_TagString: Untagged
@@ -22876,7 +21192,6 @@ GameObject:
   - component: {fileID: 4860217933553053646}
   - component: {fileID: 3397732563048002765}
   - component: {fileID: 5496068304404361707}
-  - component: {fileID: 6005516304737259046}
   m_Layer: 6
   m_Name: Beach_Island_02_Rock_A
   m_TagString: Untagged
@@ -22972,28 +21287,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4688576374149705847}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &5084992241883780003
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 573174380835097512}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -2960334952749274218, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &5086755759450349515
 Transform:
   m_ObjectHideFlags: 0
@@ -23069,6 +21362,8 @@ MonoBehaviour:
   knockbackForce: 15
   upwardForce: 5
   knockbackDuration: 0.25
+  useSingleDirection: 0
+  pushAxis: 0
   playerTag: Player
 --- !u!1 &5094943977872450743
 GameObject:
@@ -23081,7 +21376,6 @@ GameObject:
   - component: {fileID: 1491688433605686115}
   - component: {fileID: 3349294534098033544}
   - component: {fileID: 7399830065481797465}
-  - component: {fileID: 1188246801930164086}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_A_Frond_5
   m_TagString: Untagged
@@ -23100,7 +21394,6 @@ GameObject:
   - component: {fileID: 8167483407561429949}
   - component: {fileID: 1374809611335264193}
   - component: {fileID: 8328319917762870300}
-  - component: {fileID: 8958354213955181427}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_A_Trunk_1
   m_TagString: Untagged
@@ -23248,28 +21541,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &5125617431774845362
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 210876296898106227}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -9194864613945078289, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &5135116023738284398
 GameObject:
   m_ObjectHideFlags: 0
@@ -23281,7 +21552,6 @@ GameObject:
   - component: {fileID: 3510157268967166612}
   - component: {fileID: 939362801254563385}
   - component: {fileID: 5715253786919243357}
-  - component: {fileID: 2479671063057451144}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_B_Trunk_1
   m_TagString: Untagged
@@ -23414,7 +21684,6 @@ GameObject:
   - component: {fileID: 3257318897908901029}
   - component: {fileID: 4754585383577597979}
   - component: {fileID: 4888223796816166733}
-  - component: {fileID: 1004984182651825541}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_A_Frond_5
   m_TagString: Untagged
@@ -23543,28 +21812,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &5217306186689617242
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1039576111512201208}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -3844246173009696721, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!64 &5217365198380786130
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -23621,7 +21868,6 @@ GameObject:
   - component: {fileID: 6995825004731017218}
   - component: {fileID: 9164583382602769169}
   - component: {fileID: 6658402334960240985}
-  - component: {fileID: 4807883403862348666}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_A_Trunk_4
   m_TagString: Untagged
@@ -23724,7 +21970,6 @@ GameObject:
   - component: {fileID: 4288212131768174324}
   - component: {fileID: 379024311099815630}
   - component: {fileID: 7539398812211874229}
-  - component: {fileID: 8999320523882081365}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_A_Frond_2
   m_TagString: Untagged
@@ -24521,28 +22766,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &5497295445681436912
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3201152005978063183}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 6288531605282854060, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &5503647321928083258
 GameObject:
   m_ObjectHideFlags: 0
@@ -24573,7 +22796,6 @@ GameObject:
   - component: {fileID: 3741634553650912809}
   - component: {fileID: 1445770750436500116}
   - component: {fileID: 2384561062647231168}
-  - component: {fileID: 6142268910495728830}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_A_Frond_1
   m_TagString: Untagged
@@ -24732,28 +22954,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1905930063769838171}
   m_Mesh: {fileID: -5015639223567899877, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &5595369894963559297
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3280040683395817342}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -4467960772650836927, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &5595511998526933402
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -24773,7 +22973,6 @@ GameObject:
   - component: {fileID: 6895344864097759570}
   - component: {fileID: 479493641464054036}
   - component: {fileID: 9006557227929247259}
-  - component: {fileID: 9074527222147642138}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_A_Trunk_3
   m_TagString: Untagged
@@ -24792,7 +22991,6 @@ GameObject:
   - component: {fileID: 6545705865932749213}
   - component: {fileID: 5897967905120891678}
   - component: {fileID: 1152678465105695272}
-  - component: {fileID: 7047752893427470979}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_A_Frond_2
   m_TagString: Untagged
@@ -24898,7 +23096,6 @@ GameObject:
   - component: {fileID: 890089457028581373}
   - component: {fileID: 7391187806317865064}
   - component: {fileID: 1187577895142178739}
-  - component: {fileID: 546379127708644649}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_A_Frond_6
   m_TagString: Untagged
@@ -24962,7 +23159,6 @@ GameObject:
   - component: {fileID: 4908991465940842628}
   - component: {fileID: 1236782772470892395}
   - component: {fileID: 3641085795056853477}
-  - component: {fileID: 1108484612382854357}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_A_Trunk_5
   m_TagString: Untagged
@@ -25003,7 +23199,6 @@ GameObject:
   - component: {fileID: 336886867972613174}
   - component: {fileID: 2458968580812396642}
   - component: {fileID: 4423982665383456024}
-  - component: {fileID: 6608364829114369860}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_B_Frond_4
   m_TagString: Untagged
@@ -25011,28 +23206,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &5715194194812471639
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2852718465267667957}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -3497979102493872481, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &5715253786919243357
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -25146,28 +23319,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 543450653358185434}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &5732718835783533556
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2459559959479845428}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 7525470499049535329, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &5755612608348742502
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -25239,28 +23390,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &5802000387679162839
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4154136864217066282}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 8108892093011394024, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &5810317408452801885
 GameObject:
   m_ObjectHideFlags: 0
@@ -25675,50 +23804,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6849435841922766332}
   m_Mesh: {fileID: 8209009915841445107, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &5979242561992692127
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1263115001786360093}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 3895321960198322422, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &5982648196685058806
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2919543229940460287}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -6582512937108560461, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &5985071344409826712
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -25792,28 +23877,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4063817791529508432}
   m_Mesh: {fileID: -8217165453548365291, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &5995337657386242789
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4348521201561175015}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 6738153683650990366, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!64 &5995997013115519722
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -25836,28 +23899,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 8982016606341081306, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &6005516304737259046
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5035295139279936593}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -1695429855057163317, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &6013131688545694615
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -26024,28 +24065,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &6036338103675688353
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1414984324540364135}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 3996981795941600803, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &6044780608007318536
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -26159,28 +24178,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 543450653358185434}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &6061675309929645470
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9220088448417539580}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -3056481680015732427, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &6062105184613829415
 GameObject:
   m_ObjectHideFlags: 0
@@ -26192,7 +24189,6 @@ GameObject:
   - component: {fileID: 2161548408097134040}
   - component: {fileID: 2817254979376585379}
   - component: {fileID: 6620848071262554726}
-  - component: {fileID: 6963305356754445379}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_B_Frond_2
   m_TagString: Untagged
@@ -26227,28 +24223,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &6082204211048439329
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6740519600125508258}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 7085002424687230970, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &6083740122443010476
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -26395,28 +24369,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1129187417676984818, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &6097318930118266536
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3342917623206172340}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -2324362062506023591, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &6099397422007185198
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -26436,7 +24388,6 @@ GameObject:
   - component: {fileID: 6397741996137267648}
   - component: {fileID: 6581156639023833079}
   - component: {fileID: 2509533921923432141}
-  - component: {fileID: 2679157762075477389}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_B_Trunk_5
   m_TagString: Untagged
@@ -26494,6 +24445,8 @@ MonoBehaviour:
   knockbackForce: 15
   upwardForce: 5
   knockbackDuration: 0.25
+  useSingleDirection: 0
+  pushAxis: 0
   playerTag: Player
 --- !u!4 &6121104281112913165
 Transform:
@@ -26594,28 +24547,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &6142268910495728830
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5511980918957881329}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -4959953837367949392, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &6143116039828387897
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -26838,7 +24769,6 @@ GameObject:
   - component: {fileID: 8384666021012001681}
   - component: {fileID: 4973687381262460632}
   - component: {fileID: 5147037338632198446}
-  - component: {fileID: 8110914533976306758}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_B_Frond_1
   m_TagString: Untagged
@@ -26906,7 +24836,6 @@ GameObject:
   - component: {fileID: 3373769189750604829}
   - component: {fileID: 5854896621445721859}
   - component: {fileID: 7514232739882787441}
-  - component: {fileID: 4502971282206671694}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_B_Frond_5
   m_TagString: Untagged
@@ -27147,7 +25076,6 @@ GameObject:
   - component: {fileID: 1961096885738863937}
   - component: {fileID: 3431057847077944284}
   - component: {fileID: 2911051310359247442}
-  - component: {fileID: 904961995054967576}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_A_Frond_4
   m_TagString: Untagged
@@ -27166,7 +25094,6 @@ GameObject:
   - component: {fileID: 8000028616810300049}
   - component: {fileID: 3747028177529314914}
   - component: {fileID: 639170607855242574}
-  - component: {fileID: 9110650068555815012}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_A_Trunk_2
   m_TagString: Untagged
@@ -27313,50 +25240,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1994458691740745741}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &6465384586811590563
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4102331433707385484}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -8558066923457399293, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &6466467510773038057
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7265639048037158860}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -1351879324060471086, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &6497983371604782880
 Transform:
   m_ObjectHideFlags: 0
@@ -27417,28 +25300,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3341626460476605148}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &6534074338387934914
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 145657558596471779}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 6373175346594193076, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &6535411205224824882
 GameObject:
   m_ObjectHideFlags: 0
@@ -27450,7 +25311,6 @@ GameObject:
   - component: {fileID: 5479367405060709244}
   - component: {fileID: 2191849113577592177}
   - component: {fileID: 173391776264013105}
-  - component: {fileID: 6982317883455223290}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_A_Trunk_4
   m_TagString: Untagged
@@ -27557,7 +25417,6 @@ GameObject:
   - component: {fileID: 2912007780248339356}
   - component: {fileID: 1296218334117468659}
   - component: {fileID: 171939952799516289}
-  - component: {fileID: 8943350660998677865}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_B_Trunk_2
   m_TagString: Untagged
@@ -27629,72 +25488,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &6602589929441285020
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1638081686271641420}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2395648462907076631, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &6605311473527268987
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8796037989411697347}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4144541774210647583, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &6608364829114369860
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5714714767050845204}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -3929734647215096643, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &6620848071262554726
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -28007,50 +25800,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3428219444561362243, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &6667989158644639221
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3324197407250764778}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4937098173858503829, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &6685435297022170137
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1729095277276287236}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 353912654845732289, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &6694009467304845394
 Transform:
   m_ObjectHideFlags: 0
@@ -28168,7 +25917,6 @@ GameObject:
   - component: {fileID: 2227702053696872115}
   - component: {fileID: 4882305143384068518}
   - component: {fileID: 6143116039828387897}
-  - component: {fileID: 6082204211048439329}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_B_Trunk_4
   m_TagString: Untagged
@@ -28322,28 +26070,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &6813591800983638545
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3424018458288514546}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -1665596688431421303, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &6824746026097946483
 GameObject:
   m_ObjectHideFlags: 0
@@ -28363,28 +26089,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &6825624811809971738
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5021290376242644520}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10089094311876584, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &6837217120134273737
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -28446,7 +26150,6 @@ GameObject:
   - component: {fileID: 7994825215358887862}
   - component: {fileID: 7178685911194793854}
   - component: {fileID: 4735980489046302974}
-  - component: {fileID: 221203229431041214}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_B_Frond_3
   m_TagString: Untagged
@@ -28507,7 +26210,6 @@ GameObject:
   - component: {fileID: 6960178946106322082}
   - component: {fileID: 4665060300723959363}
   - component: {fileID: 2432420782335364043}
-  - component: {fileID: 7782458060555420943}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_A_Frond_1
   m_TagString: Untagged
@@ -28526,7 +26228,6 @@ GameObject:
   - component: {fileID: 4775499317917663004}
   - component: {fileID: 1278858547370718732}
   - component: {fileID: 4929930044679612548}
-  - component: {fileID: 503623359666881866}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_A_Frond_1
   m_TagString: Untagged
@@ -28549,28 +26250,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3341626460476605148}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &6936241356627074048
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8271412423782935916}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -6262499423415305224, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &6947105923660220296
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -28602,28 +26281,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3341626460476605148}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &6963305356754445379
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6062105184613829415}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -8577697670923516103, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &6970308253792015091
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -28700,28 +26357,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8290323950419301578}
   m_Mesh: {fileID: 9216155136649788738, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &6982317883455223290
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6535411205224824882}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -625924779108315307, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &6992685278111512598
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -28815,7 +26450,6 @@ GameObject:
   - component: {fileID: 1717200427441465533}
   - component: {fileID: 2614007291249831637}
   - component: {fileID: 1440620575939474628}
-  - component: {fileID: 4952613870475116836}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_A_Frond_3
   m_TagString: Untagged
@@ -28983,28 +26617,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1220786220788819910}
   m_Mesh: {fileID: 5615885820652589305, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &7047752893427470979
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5611950814435085611}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -1482127072106601823, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &7058697138859549958
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -29058,7 +26670,6 @@ GameObject:
   - component: {fileID: 3041603869102762673}
   - component: {fileID: 1928225486378045914}
   - component: {fileID: 2934141268912290029}
-  - component: {fileID: 7982421149242410193}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_A_Frond_4
   m_TagString: Untagged
@@ -29106,7 +26717,6 @@ GameObject:
   - component: {fileID: 348250711302589347}
   - component: {fileID: 3764890196235487666}
   - component: {fileID: 1266216936007257850}
-  - component: {fileID: 1687823200950920882}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_B_Trunk_1
   m_TagString: Untagged
@@ -29221,28 +26831,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &7168672455295762126
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3718720929573387220}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 6604033051393411782, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!64 &7170301976362319877
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -29308,6 +26896,8 @@ MonoBehaviour:
   knockbackForce: 15
   upwardForce: 5
   knockbackDuration: 0.25
+  useSingleDirection: 0
+  pushAxis: 0
   playerTag: Player
 --- !u!33 &7199276459306475528
 MeshFilter:
@@ -29328,7 +26918,6 @@ GameObject:
   - component: {fileID: 3863320023837931250}
   - component: {fileID: 646681439282073376}
   - component: {fileID: 7794798613174192465}
-  - component: {fileID: 4922241024396945172}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_A_Frond_5
   m_TagString: Untagged
@@ -29347,7 +26936,6 @@ GameObject:
   - component: {fileID: 184643186949288216}
   - component: {fileID: 1082056502633937730}
   - component: {fileID: 2698597847590147484}
-  - component: {fileID: 3192836769688579763}
   m_Layer: 6
   m_Name: Beach_Sand_Back_Shore
   m_TagString: Untagged
@@ -29366,7 +26954,6 @@ GameObject:
   - component: {fileID: 4087465482916402065}
   - component: {fileID: 6305590548299823916}
   - component: {fileID: 7485665293723619328}
-  - component: {fileID: 3017312347712085026}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_A_Trunk_5
   m_TagString: Untagged
@@ -29409,6 +26996,8 @@ MonoBehaviour:
   knockbackForce: 15
   upwardForce: 5
   knockbackDuration: 0.25
+  useSingleDirection: 0
+  pushAxis: 0
   playerTag: Player
 --- !u!4 &7247350933682705724
 Transform:
@@ -29466,7 +27055,6 @@ GameObject:
   - component: {fileID: 802746677997751792}
   - component: {fileID: 7811466682337181896}
   - component: {fileID: 4596041347750866770}
-  - component: {fileID: 6466467510773038057}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_B_Frond_1
   m_TagString: Untagged
@@ -29612,28 +27200,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3939822279168143644}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &7353857450395493598
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2389415089904537417}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -2378581974239843956, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &7372515689703675049
 GameObject:
   m_ObjectHideFlags: 0
@@ -29645,7 +27211,6 @@ GameObject:
   - component: {fileID: 1857247142672433685}
   - component: {fileID: 4523752118383704096}
   - component: {fileID: 3433930707798523542}
-  - component: {fileID: 4360653584450675405}
   m_Layer: 6
   m_Name: Beach_Umbrella_04_Pole
   m_TagString: Untagged
@@ -29764,7 +27329,6 @@ GameObject:
   - component: {fileID: 8273147664588181170}
   - component: {fileID: 5101713103442821647}
   - component: {fileID: 75850869996447472}
-  - component: {fileID: 1970019246082865926}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_A_Frond_2
   m_TagString: Untagged
@@ -30188,28 +27752,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &7517465608463782378
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 348366052914526253}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 8986650452688634858, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &7528661663049395965
 GameObject:
   m_ObjectHideFlags: 0
@@ -30240,7 +27782,6 @@ GameObject:
   - component: {fileID: 3606290819455884148}
   - component: {fileID: 915561334885415705}
   - component: {fileID: 923714117811044357}
-  - component: {fileID: 3709444306116440278}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_B_Trunk_5
   m_TagString: Untagged
@@ -30248,28 +27789,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &7532021986327740716
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8323432911724273254}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 3895243771841172140, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &7533515112641351496
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -30527,7 +28046,6 @@ GameObject:
   - component: {fileID: 5634973465638502374}
   - component: {fileID: 5623217837796042274}
   - component: {fileID: 1250104072132684632}
-  - component: {fileID: 1135171356026686885}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_B_Trunk_3
   m_TagString: Untagged
@@ -30754,28 +28272,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &7730405203426018602
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7911086652140348871}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -6775243035499670770, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &7754789260572569221
 GameObject:
   m_ObjectHideFlags: 0
@@ -30806,7 +28302,6 @@ GameObject:
   - component: {fileID: 5301798856434200261}
   - component: {fileID: 7348781110627847411}
   - component: {fileID: 4402381891110782391}
-  - component: {fileID: 3588404260277253190}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_A_Trunk_1
   m_TagString: Untagged
@@ -30829,28 +28324,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3939822279168143644}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &7782458060555420943
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6914472951220386014}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -3486879088372919217, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &7794798613174192465
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -31037,28 +28510,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3939822279168143644}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &7871508336557083236
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2882035708384385333}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 3144969865942576371, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &7881037044249464666
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -31078,7 +28529,6 @@ GameObject:
   - component: {fileID: 6497983371604782880}
   - component: {fileID: 8489859428195223084}
   - component: {fileID: 4265975727990413408}
-  - component: {fileID: 7730405203426018602}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_B_Trunk_2
   m_TagString: Untagged
@@ -31237,21 +28687,6 @@ MonoBehaviour:
   stayTopTime: 2.5
   stayBottomTime: 2.5
   initialDelay: 0
---- !u!4 &7954074976029329055
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 573174380835097512}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: 6, y: -3.1, z: -78}
-  m_LocalScale: {x: 100, y: 100, z: 100}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 543450653358185434}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &7960315574050493681
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -31381,28 +28816,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &7982421149242410193
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7086285322656665887}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 3151984121058779849, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &7986952731619227343
 GameObject:
   m_ObjectHideFlags: 0
@@ -31471,7 +28884,6 @@ GameObject:
   - component: {fileID: 7247350933682705724}
   - component: {fileID: 2419068059513247496}
   - component: {fileID: 6790438684266646184}
-  - component: {fileID: 8332169828857372009}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_B_Trunk_3
   m_TagString: Untagged
@@ -31570,50 +28982,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2850981512546993690}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &8040127011452093778
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1425014559386702003}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -7312542839116173517, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &8041611635807263089
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8729858865132659266}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 1717865959520842725, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &8046882698305470263
 GameObject:
   m_ObjectHideFlags: 0
@@ -31741,28 +29109,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8336402843944399762}
   m_Mesh: {fileID: -1641558135513655060, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &8110914533976306758
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6195787401535712507}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 1147296152966862592, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!64 &8136865983003129335
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -32014,28 +29360,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1013294187}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &8174020366031491206
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2067542552821067461}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 7874280999506052511, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &8188149370024444497
 Transform:
   m_ObjectHideFlags: 0
@@ -32075,28 +29399,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &8212999972452991999
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4333577513452503173}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -1265695726948216124, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &8213416999077208540
 GameObject:
   m_ObjectHideFlags: 0
@@ -32158,28 +29460,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3039052932420816740}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &8259289584172164910
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4959863729791379841}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 1940184046398447213, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &8271412423782935916
 GameObject:
   m_ObjectHideFlags: 0
@@ -32191,7 +29471,6 @@ GameObject:
   - component: {fileID: 2919529591948692081}
   - component: {fileID: 7407976146067239587}
   - component: {fileID: 6597228478341505280}
-  - component: {fileID: 6936241356627074048}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_B_Frond_3
   m_TagString: Untagged
@@ -32225,7 +29504,6 @@ GameObject:
   - component: {fileID: 7775756633204090383}
   - component: {fileID: 6977049068506007547}
   - component: {fileID: 8989483354434780750}
-  - component: {fileID: 826848201879090946}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_B_Frond_5
   m_TagString: Untagged
@@ -32383,7 +29661,6 @@ GameObject:
   - component: {fileID: 3800304802042526305}
   - component: {fileID: 2433521249222849530}
   - component: {fileID: 8722786784025780148}
-  - component: {fileID: 7532021986327740716}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_B_Frond_2
   m_TagString: Untagged
@@ -32440,28 +29717,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &8332169828857372009
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8011701476231132256}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -1847856666398830600, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &8336402843944399762
 GameObject:
   m_ObjectHideFlags: 0
@@ -32473,7 +29728,6 @@ GameObject:
   - component: {fileID: 299108927357440842}
   - component: {fileID: 8110641215286262996}
   - component: {fileID: 5110588101108100509}
-  - component: {fileID: 8669302816738789580}
   m_Layer: 6
   m_Name: Beach_Umbrella_01_Pole
   m_TagString: Untagged
@@ -32561,28 +29815,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2335426158454199194}
   m_Mesh: {fileID: -976668266387486466, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &8409522403002751525
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4247514016833916552}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -3729930305955629361, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &8415951308384699530
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -32662,7 +29894,6 @@ GameObject:
   - component: {fileID: 6025353833724497997}
   - component: {fileID: 6860166642452661954}
   - component: {fileID: 2438499182729775798}
-  - component: {fileID: 2757037388864188528}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_B_Frond_5
   m_TagString: Untagged
@@ -32704,7 +29935,6 @@ GameObject:
   - component: {fileID: 5957473799130856227}
   - component: {fileID: 2847635443447005380}
   - component: {fileID: 91889935363480901}
-  - component: {fileID: 2572900996519987952}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_B_Trunk_1
   m_TagString: Untagged
@@ -32712,50 +29942,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &8481655965956111164
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4382992438336144764}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 3503946927982632110, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &8486691290172238298
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2425031549086890893}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -1510101527743239491, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &8487145833611526794
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -32947,28 +30133,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 5290134819306866909, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &8554006292838412595
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 665718310114974459}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 3490532013844388957, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &8562585528115780331
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -33214,6 +30378,8 @@ MonoBehaviour:
   knockbackForce: 15
   upwardForce: 5
   knockbackDuration: 0.25
+  useSingleDirection: 0
+  pushAxis: 0
   playerTag: Player
 --- !u!23 &8629429837398919638
 MeshRenderer:
@@ -33328,28 +30494,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &8653044740093640101
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4840012943009354471}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -1214985947431511964, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &8668960431725707849
 Transform:
   m_ObjectHideFlags: 0
@@ -33365,28 +30509,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 543450653358185434}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &8669302816738789580
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8336402843944399762}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -1641558135513655060, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &8678118545225554357
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -33447,7 +30569,6 @@ GameObject:
   - component: {fileID: 5850692955976565269}
   - component: {fileID: 6908218321222317569}
   - component: {fileID: 2244198454915339571}
-  - component: {fileID: 4318898873245615735}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_A_Trunk_2
   m_TagString: Untagged
@@ -33504,28 +30625,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &8694500139680315395
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3576736214917921728}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -8495993097706645306, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &8706041315688424058
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -33670,6 +30769,8 @@ MonoBehaviour:
   knockbackForce: 15
   upwardForce: 5
   knockbackDuration: 0.25
+  useSingleDirection: 0
+  pushAxis: 0
   playerTag: Player
 --- !u!23 &8726374497674937815
 MeshRenderer:
@@ -33731,7 +30832,6 @@ GameObject:
   - component: {fileID: 2171063389540796361}
   - component: {fileID: 3144312884925777939}
   - component: {fileID: 24892781393401138}
-  - component: {fileID: 8041611635807263089}
   m_Layer: 6
   m_Name: Beach_Island_05_Palm_B_Trunk_5
   m_TagString: Untagged
@@ -33903,7 +31003,6 @@ GameObject:
   - component: {fileID: 9079443957195388294}
   - component: {fileID: 2729982138403196882}
   - component: {fileID: 6044780608007318536}
-  - component: {fileID: 6605311473527268987}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_A_Frond_2
   m_TagString: Untagged
@@ -33911,28 +31010,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &8808017854880354925
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3496783100030556369}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 8510758173226105143, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &8838607123421416336
 GameObject:
   m_ObjectHideFlags: 0
@@ -33944,7 +31021,6 @@ GameObject:
   - component: {fileID: 8347010400746405820}
   - component: {fileID: 7031478107786100433}
   - component: {fileID: 5377965044568243514}
-  - component: {fileID: 1983442348510787514}
   m_Layer: 6
   m_Name: Beach_Island_05
   m_TagString: Untagged
@@ -34047,7 +31123,6 @@ GameObject:
   - component: {fileID: 7690767669876317083}
   - component: {fileID: 1165693054299558362}
   - component: {fileID: 4736198864316718303}
-  - component: {fileID: 3831887620124801594}
   m_Layer: 6
   m_Name: Beach_Island_04_Palm_B_Frond_6
   m_TagString: Untagged
@@ -34108,28 +31183,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9220088448417539580}
   m_Mesh: {fileID: -3056481680015732427, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &8943350660998677865
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6586171687380783832}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -4616542293083452812, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &8943684689207720827
 GameObject:
   m_ObjectHideFlags: 0
@@ -34141,7 +31194,6 @@ GameObject:
   - component: {fileID: 1749950355539748905}
   - component: {fileID: 115301205503895542}
   - component: {fileID: 3035644669721319756}
-  - component: {fileID: 923000459047774016}
   m_Layer: 6
   m_Name: Beach_Umbrella_01_Canopy
   m_TagString: Untagged
@@ -34149,28 +31201,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &8958354213955181427
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5101154980094989767}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -1635374479948720904, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!4 &8976826377902019733
 Transform:
   m_ObjectHideFlags: 0
@@ -34235,28 +31265,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &8999320523882081365
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5269630227126864921}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 8301454665061346587, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &9001611634126165845
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -34423,7 +31431,6 @@ GameObject:
   - component: {fileID: 1406426279282923864}
   - component: {fileID: 3975310072286214189}
   - component: {fileID: 121959980289877262}
-  - component: {fileID: 3562385295660715407}
   m_Layer: 6
   m_Name: Beach_Island_03_Palm_A_Trunk_4
   m_TagString: Untagged
@@ -34431,28 +31438,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &9035031842856514917
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 288409651041021706}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -107196237586488811, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!64 &9035986522638037732
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -34486,7 +31471,6 @@ GameObject:
   - component: {fileID: 3085513849671959252}
   - component: {fileID: 8070057308924131170}
   - component: {fileID: 1112030469126526294}
-  - component: {fileID: 1976355012223552833}
   m_Layer: 6
   m_Name: Beach_Island_02_Palm_A_Frond_6
   m_TagString: Untagged
@@ -34494,28 +31478,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &9074527222147642138
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5596542664413671108}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 3110531375368816837, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!23 &9078627515883534808
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -34699,28 +31661,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dd47ad1d7bd5d124683dd985f899f1ed, type: 3}
---- !u!64 &9110650068555815012
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6392412494017639691}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 8323243102973907633, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!1 &9111346212395491749
 GameObject:
   m_ObjectHideFlags: 0
@@ -34813,28 +31753,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4539127609762413026}
   m_Mesh: {fileID: 771398861657867449, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
---- !u!64 &9154994029247594941
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2955228437632922864}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -3913226064193147555, guid: 756fc3dc7e00a104fbf3666d808aefc1, type: 3}
 --- !u!33 &9164583382602769169
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -34940,7 +31858,6 @@ GameObject:
   - component: {fileID: 442438475964331214}
   - component: {fileID: 8912892659673252256}
   - component: {fileID: 7961957837627368248}
-  - component: {fileID: 6061675309929645470}
   m_Layer: 6
   m_Name: Beach_Island_01_Palm_A_Trunk_5
   m_TagString: Untagged
