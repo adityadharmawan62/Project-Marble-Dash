@@ -15,9 +15,9 @@ GameObject:
   - component: {fileID: -7729079418437788705}
   - component: {fileID: -1249886440933283595}
   - component: {fileID: -6089063913241025294}
+  - component: {fileID: 5331815875047370921}
   - component: {fileID: 1344131594704694632}
   - component: {fileID: -4564140892362524650}
-  - component: {fileID: 5331815875047370921}
   m_Layer: 0
   m_Name: Marble 1
   m_TagString: Player
@@ -198,6 +198,29 @@ MonoBehaviour:
   visualMesh: {fileID: 3729375036148833907}
   ballRadius: 0.5
   lookInput: {x: 0, y: 0}
+--- !u!114 &5331815875047370921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3410830924689292676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bd1c0aa9a65264479a1f7b7281efa83, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MarbleSkillController
+  rouletteDuration: 2
+  postSkillCooldown: 1
+  bombPrefab: {fileID: 7049051548576592505, guid: 668e76748589afc41a3bd402d30e2647, type: 3}
+  missilePrefab: {fileID: 8800941753423372530, guid: 81d75fd5105e0f14d9ab80d7f7295dbf, type: 3}
+  protectionBallPrefab: {fileID: 7555889843614354824, guid: b6d7f66c442133341953cb278bd3586c, type: 3}
+  bulletPrefab: {fileID: 6859078405726383484, guid: dbdc85cac6b396342bf72c7c96649b63, type: 3}
+  freezeVisualPrefab: {fileID: 4880663809103519194, guid: 0de09c5381d35134a961a5a7cc904c8a, type: 3}
+  freezeDuration: 3
+  protectionDuration: 6
+  bombSpawnOffsetBack: 1.2
+  finishLineReference: {fileID: 0}
 --- !u!114 &1344131594704694632
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,26 +260,3 @@ MonoBehaviour:
   m_SynchronizeRotation: 1
   m_SynchronizeScale: 0
   m_UseLocal: 1
---- !u!114 &5331815875047370921
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3410830924689292676}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0bd1c0aa9a65264479a1f7b7281efa83, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MarbleSkillController
-  rouletteDuration: 2
-  postSkillCooldown: 1
-  bombPrefab: {fileID: 7049051548576592505, guid: 668e76748589afc41a3bd402d30e2647, type: 3}
-  missilePrefab: {fileID: 8800941753423372530, guid: 81d75fd5105e0f14d9ab80d7f7295dbf, type: 3}
-  protectionBallPrefab: {fileID: 7555889843614354824, guid: b6d7f66c442133341953cb278bd3586c, type: 3}
-  bulletPrefab: {fileID: 6859078405726383484, guid: dbdc85cac6b396342bf72c7c96649b63, type: 3}
-  freezeVisualPrefab: {fileID: 4880663809103519194, guid: 0de09c5381d35134a961a5a7cc904c8a, type: 3}
-  freezeDuration: 3
-  protectionDuration: 6
-  bombSpawnOffsetBack: 1.2
-  finishLineReference: {fileID: 0}

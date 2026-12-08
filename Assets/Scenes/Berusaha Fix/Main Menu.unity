@@ -4432,6 +4432,10 @@ MonoBehaviour:
   - {fileID: 1834091120}
   - {fileID: 1329087842}
   - {fileID: 1633466536}
+  mainMenuSceneName: Main Menu
+  map1SceneName: Map 1
+  map2SceneName: Map 2
+  map3SceneName: Map 3
 --- !u!1 &1070821118
 GameObject:
   m_ObjectHideFlags: 0
