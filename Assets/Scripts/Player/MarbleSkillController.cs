@@ -23,7 +23,7 @@ public class MarbleSkillController : MonoBehaviourPun
     [SerializeField] private GameObject missilePrefab;
     [SerializeField] private GameObject protectionBallPrefab;
     [SerializeField] private GameObject bulletPrefab;
-    [SerializeField] private GameObject freezeVisualPrefab; // <-- TAMBAHAN: Prefab bongkahan es / efek freeze
+    [SerializeField] private GameObject freezeVisualPrefab;
 
     [Header("Parameter Skill")]
     [SerializeField] private float freezeDuration = 3f;
@@ -170,6 +170,15 @@ public class MarbleSkillController : MonoBehaviourPun
         if (targetView != null)
         {
             AttachFreezeVisual(targetView.transform, duration);
+
+            // Putar SFX freeze hanya jika kelereng yang terkena efek adalah local player
+            if (targetView.TryGetComponent(out PlayerMarbleController targetMarble) && targetMarble.IsLocalControlled)
+            {
+                if (AudioManager.instance != null)
+                {
+                    AudioManager.instance.PlaySound(SoundType.sfxFreeze);
+                }
+            }
         }
     }
 
@@ -177,6 +186,12 @@ public class MarbleSkillController : MonoBehaviourPun
     {
         target.SetFrozen(true);
         AttachFreezeVisual(target.transform, duration); // Pasang visual saat offline
+
+        // Putar SFX freeze saat offline jika target adalah local player
+        if (target.IsLocalControlled && AudioManager.instance != null)
+        {
+            AudioManager.instance.PlaySound(SoundType.sfxFreeze);
+        }
 
         yield return new WaitForSeconds(duration);
         if (target != null) target.SetFrozen(false);
@@ -250,6 +265,15 @@ public class MarbleSkillController : MonoBehaviourPun
 
     private void Spawn8Bullets()
     {
+        if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom && photonView != null)
+        {
+            photonView.RPC(nameof(RPC_PlayBulletSFX), RpcTarget.All);
+        }
+        else
+        {
+            RPC_PlayBulletSFX();
+        }
+
         for (int i = 0; i < 8; i++)
         {
             float angle = i * 45f;
@@ -262,6 +286,15 @@ public class MarbleSkillController : MonoBehaviourPun
             {
                 bullet.Initialize(marble, dir);
             }
+        }
+    }
+
+    [PunRPC]
+    private void RPC_PlayBulletSFX()
+    {
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.PlaySound(SoundType.sfxBullet);
         }
     }
 

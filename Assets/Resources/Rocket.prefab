@@ -642,12 +642,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 433a63cd0edb8694697ba07667a57695, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkillMissile
-  speed: 22
+  speed: 25
   turnSpeed: 6
   hoverHeightOffset: 0.4
   knockbackForce: 50
   upwardLift: 7
-  maxLifeTime: 10
+  maxLifeTime: 5
   explosionPrefab: {fileID: 1121192042590650, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
   explosionDuration: 1.5
 --- !u!114 &2697864595950951181

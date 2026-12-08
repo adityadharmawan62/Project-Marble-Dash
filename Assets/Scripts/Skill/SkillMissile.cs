@@ -130,6 +130,12 @@ public class SkillMissile : MonoBehaviourPun
     private void RPC_Explode(Vector3 explodePos)
     {
         hasExploded = true;
+
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.PlaySound(SoundType.sfxExplosion);
+        }
+
         if (explosionPrefab != null)
         {
             GameObject vfx = Instantiate(explosionPrefab, explodePos, Quaternion.identity);

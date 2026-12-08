@@ -57,6 +57,7 @@ MonoBehaviour:
   - RPC_InitProtection
   - RPC_SyncBounce
   - RPC_SpawnFreezeVisual
+  - RPC_PlayBulletSFX
   DisableAutoOpenWizard: 1
   ShowSettings: 0
   DevRegionSetOnce: 0

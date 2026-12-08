@@ -47,6 +47,12 @@ public class SkillProtectionBall : MonoBehaviourPun
         if (owner != null)
         {
             owner.IsProtected = true;
+
+            // Putar SFX protection hanya untuk local player yang mendapatkan skill ini
+            if (owner.IsLocalControlled && AudioManager.instance != null)
+            {
+                AudioManager.instance.PlaySound(SoundType.sfxProtection);
+            }
         }
 
         // Hanya pemilik skill yang berhak menghancurkan objek jaringan setelah durasi habis
