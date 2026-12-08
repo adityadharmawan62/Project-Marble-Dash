@@ -142,8 +142,8 @@ public class SkillMissile : MonoBehaviourPun
 
             DestroySelf();
         }
-        // Meledak jika menabrak tembok/rintangan, tapi abaikan lantai ("Ground")
-        else if (!other.CompareTag("Ground"))
+        // Meledak jika menabrak tembok/rintangan, tapi abaikan layer "Ground"
+        else if (other.gameObject.layer != LayerMask.NameToLayer("Ground"))
         {
             hasExploded = true;
             TriggerExplosionNetworkOrLocal(transform.position);
