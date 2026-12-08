@@ -197,20 +197,37 @@ public class MarbleSkillController : MonoBehaviourPun
         if (target != null) target.SetFrozen(false);
     }
 
-    // Fungsi pembantu untuk menempelkan visual es ke objek target & menghancurkannya setelah durasi habis
+    // Fungsi pembantu untuk menempelkan visual es dari Pool & mengembalikannya setelah durasi habis
     private void AttachFreezeVisual(Transform targetTransform, float duration)
     {
         if (freezeVisualPrefab == null || targetTransform == null) return;
 
-        // Munculkan prefab es tepat di posisi target
-        GameObject iceObj = Instantiate(freezeVisualPrefab, targetTransform.position, Quaternion.identity);
+        GameObject iceObj = SkillPoolManager.Instance != null
+            ? SkillPoolManager.Instance.SpawnLocal(freezeVisualPrefab, targetTransform.position, Quaternion.identity)
+            : Instantiate(freezeVisualPrefab, targetTransform.position, Quaternion.identity);
 
-        // Jadikan child dari target (atau gunakan script follow jika kelereng berputar terlalu cepat)
         iceObj.transform.SetParent(targetTransform);
         iceObj.transform.localPosition = Vector3.zero;
+        iceObj.transform.localRotation = Quaternion.identity;
 
-        // Hancurkan visual es secara otomatis setelah durasi freeze selesai
-        Destroy(iceObj, duration);
+        StartCoroutine(ReturnFreezeVisualRoutine(iceObj, duration));
+    }
+
+    private IEnumerator ReturnFreezeVisualRoutine(GameObject iceObj, float duration)
+    {
+        yield return new WaitForSeconds(duration);
+
+        if (iceObj != null)
+        {
+            if (SkillPoolManager.Instance != null)
+            {
+                SkillPoolManager.Instance.DespawnLocal(iceObj);
+            }
+            else
+            {
+                Destroy(iceObj);
+            }
+        }
     }
 
     private void SpawnMissile()
@@ -305,8 +322,15 @@ public class MarbleSkillController : MonoBehaviourPun
 
         if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
         {
+            // Otomatis menggunakan SkillPoolManager karena sudah didaftarkan ke PhotonNetwork.PrefabPool
             return PhotonNetwork.Instantiate(prefab.name, pos, rot);
         }
+
+        if (SkillPoolManager.Instance != null)
+        {
+            return SkillPoolManager.Instance.SpawnLocal(prefab, pos, rot);
+        }
+
         return Instantiate(prefab, pos, rot);
     }
 }

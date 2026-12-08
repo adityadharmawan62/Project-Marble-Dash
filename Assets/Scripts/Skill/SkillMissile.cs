@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 using Photon.Pun;
 
 [RequireComponent(typeof(PhotonView), typeof(PhotonTransformView), typeof(Rigidbody))]
@@ -29,6 +30,23 @@ public class SkillMissile : MonoBehaviourPun
     {
         rb = GetComponent<Rigidbody>();
         rb.useGravity = false; // Pastikan gravitasi mati otomatis
+    }
+
+    private void OnEnable()
+    {
+        hasExploded = false;
+        targetTransform = null;
+        targetMarble = null;
+        if (rb != null && !rb.isKinematic)
+        {
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+        }
+    }
+
+    private void OnDisable()
+    {
+        CancelInvoke();
     }
 
     public void Initialize(PlayerMarbleController ownerMarble, PlayerMarbleController leadingEnemy)
@@ -157,16 +175,28 @@ public class SkillMissile : MonoBehaviourPun
 
         if (explosionPrefab != null)
         {
-            GameObject vfx = Instantiate(explosionPrefab, explodePos, Quaternion.identity);
-            Destroy(vfx, explosionDuration);
+            if (SkillPoolManager.Instance != null)
+            {
+                SkillPoolManager.Instance.SpawnLocalTimed(explosionPrefab, explodePos, Quaternion.identity, explosionDuration);
+            }
+            else
+            {
+                GameObject vfx = Instantiate(explosionPrefab, explodePos, Quaternion.identity);
+                Destroy(vfx, explosionDuration);
+            }
         }
     }
 
     private void DestroySelf()
     {
+        CancelInvoke();
         if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
         {
             if (photonView.IsMine) PhotonNetwork.Destroy(gameObject);
+        }
+        else if (SkillPoolManager.Instance != null)
+        {
+            SkillPoolManager.Instance.DespawnLocal(gameObject);
         }
         else
         {

@@ -11,6 +11,31 @@ public class SkillBullet : MonoBehaviourPun
     private Rigidbody rb;
     private Vector3 currentDirection;
     private bool isInitialized = false;
+    private Collider ignoredOwnerCollider;
+
+    private void OnDisable()
+    {
+        CancelInvoke();
+        isInitialized = false;
+
+        if (rb != null && !rb.isKinematic)
+        {
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+        }
+
+        if (TryGetComponent(out TrailRenderer trail))
+        {
+            trail.Clear();
+        }
+
+        // Pulihkan tabrakan fisik jika peluru nanti dipakai oleh player lain
+        if (ignoredOwnerCollider != null && TryGetComponent(out Collider myCol))
+        {
+            Physics.IgnoreCollision(myCol, ignoredOwnerCollider, false);
+            ignoredOwnerCollider = null;
+        }
+    }
 
     private void Awake()
     {
@@ -143,9 +168,14 @@ public class SkillBullet : MonoBehaviourPun
 
     private void DestroySelf()
     {
+        CancelInvoke();
         if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
         {
             if (photonView.IsMine) PhotonNetwork.Destroy(gameObject);
+        }
+        else if (SkillPoolManager.Instance != null)
+        {
+            SkillPoolManager.Instance.DespawnLocal(gameObject);
         }
         else
         {

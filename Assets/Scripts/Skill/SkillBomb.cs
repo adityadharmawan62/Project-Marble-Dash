@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 using Photon.Pun;
 
 [RequireComponent(typeof(PhotonView))]
@@ -17,6 +18,17 @@ public class SkillBomb : MonoBehaviourPun
     private int ownerViewID = -1;
     private float spawnTime;
     private bool hasExploded = false;
+
+    private void OnEnable()
+    {
+        hasExploded = false;
+        spawnTime = Time.time;
+    }
+
+    private void OnDisable()
+    {
+        CancelInvoke();
+    }
 
     public void Initialize(PlayerMarbleController ownerMarble)
     {
@@ -85,16 +97,32 @@ public class SkillBomb : MonoBehaviourPun
 
         if (explosionPrefab != null)
         {
-            GameObject vfx = Instantiate(explosionPrefab, explodePos, Quaternion.identity);
-            Destroy(vfx, explosionDuration);
+            if (SkillPoolManager.Instance != null)
+            {
+                SkillPoolManager.Instance.SpawnLocalTimed(explosionPrefab, explodePos, Quaternion.identity, explosionDuration);
+            }
+            else
+            {
+                GameObject vfx = Instantiate(explosionPrefab, explodePos, Quaternion.identity);
+                Destroy(vfx, explosionDuration);
+            }
         }
     }
-
+    
     private void DestroySelf()
     {
-        if (PhotonNetwork.IsConnected && photonView.IsMine)
+        CancelInvoke();
+        if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
         {
-            PhotonNetwork.Destroy(gameObject);
+            if (photonView.IsMine) PhotonNetwork.Destroy(gameObject);
+        }
+        else if (SkillPoolManager.Instance != null)
+        {
+            SkillPoolManager.Instance.DespawnLocal(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
         }
     }
 }

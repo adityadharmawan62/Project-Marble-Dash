@@ -14,6 +14,25 @@ public class SkillProtectionBall : MonoBehaviourPun
     private float currentAngle;
     private bool isInitialized = false;
 
+    private void OnEnable()
+    {
+        currentAngle = 0f;
+        isInitialized = false;
+    }
+
+    private void OnDisable()
+    {
+        CancelInvoke();
+        isInitialized = false;
+
+        // Cabut status kebal saat objek dikembalikan ke pool
+        if (owner != null)
+        {
+            owner.IsProtected = false;
+            owner = null;
+        }
+    }
+
     public void Initialize(PlayerMarbleController ownerMarble, float duration)
     {
         if (ownerMarble != null && ownerMarble.TryGetComponent(out PhotonView oPV))
@@ -123,12 +142,17 @@ public class SkillProtectionBall : MonoBehaviourPun
 
     private void DestroySelf()
     {
+        CancelInvoke();
         if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
         {
             if (photonView.IsMine)
             {
                 PhotonNetwork.Destroy(gameObject);
             }
+        }
+        else if (SkillPoolManager.Instance != null)
+        {
+            SkillPoolManager.Instance.DespawnLocal(gameObject);
         }
         else
         {
