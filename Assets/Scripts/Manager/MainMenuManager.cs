@@ -99,9 +99,16 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
 
     private void InitializeUI()
     {
-        string savedName = PlayerPrefs.GetString(PREF_PLAYER_NAME, "Player_" + Random.Range(100, 999));
+        string savedName = PlayerPrefs.GetString(PREF_PLAYER_NAME, "");
         playerNameInput.text = savedName;
-        PhotonNetwork.NickName = savedName;
+
+        // Set teks placeholder jika kosong
+        if (playerNameInput.placeholder is TMP_Text placeholderText)
+        {
+            placeholderText.text = "Player 1";
+        }
+
+        PhotonNetwork.NickName = string.IsNullOrWhiteSpace(savedName) ? "Player 1" : savedName;
 
         currentMarbleIndex = Mathf.Clamp(PlayerPrefs.GetInt(PREF_MARBLE_INDEX, 0), 0, Mathf.Max(0, marbleSprites.Length - 1));
         currentMapIndex = Mathf.Clamp(PlayerPrefs.GetInt(PREF_MAP_INDEX, 0), 0, Mathf.Max(0, availableMapScenes.Length - 1));
@@ -203,9 +210,18 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
 
     private void OnPlayerNameChanged(string newName)
     {
-        string finalName = string.IsNullOrWhiteSpace(newName) ? "Player" : newName;
-        PhotonNetwork.NickName = finalName;
-        PlayerPrefs.SetString(PREF_PLAYER_NAME, finalName);
+        if (string.IsNullOrWhiteSpace(newName))
+        {
+            // Hapus penyimpanan nama kustom agar sistem auto-name aktif kembali
+            PlayerPrefs.DeleteKey(PREF_PLAYER_NAME);
+            PhotonNetwork.NickName = PhotonNetwork.InRoom ? GetAvailablePlayerName() : "Player 1";
+        }
+        else
+        {
+            string trimmedName = newName.Trim();
+            PhotonNetwork.NickName = trimmedName;
+            PlayerPrefs.SetString(PREF_PLAYER_NAME, trimmedName);
+        }
     }
 
     private void ChangeMarble(int direction)
@@ -293,7 +309,9 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
         foreach (Transform child in pvpPlayerListContainer)
             Destroy(child.gameObject);
 
-        string localName = string.IsNullOrWhiteSpace(playerNameInput.text) ? "Player" : playerNameInput.text;
+        // Jika kosong, otomatis menjadi "Player 1" karena pembuat room adalah player pertama
+        string localName = string.IsNullOrWhiteSpace(playerNameInput.text) ? "Player 1" : playerNameInput.text.Trim();
+        PhotonNetwork.NickName = localName;
         SpawnPlayerItem(pvpPlayerListContainer, localName);
 
         PhotonNetwork.LocalPlayer.SetCustomProperties(new Hashtable { { PREF_MARBLE_INDEX, currentMarbleIndex } });
@@ -336,9 +354,10 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
         foreach (Transform child in pvpPlayerListContainer)
             Destroy(child.gameObject);
 
-        foreach (Player p in PhotonNetwork.PlayerList)
+        for (int i = 0; i < PhotonNetwork.PlayerList.Length; i++)
         {
-            string displayName = string.IsNullOrEmpty(p.NickName) ? "Player" : p.NickName;
+            Player p = PhotonNetwork.PlayerList[i];
+            string displayName = string.IsNullOrWhiteSpace(p.NickName) ? "Player " + (i + 1) : p.NickName;
             SpawnPlayerItem(pvpPlayerListContainer, displayName);
         }
     }
@@ -386,6 +405,12 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
 
     public override void OnJoinedRoom()
     {
+        // Jika input nama dibiarkan kosong, cari urutan "Player 1", "Player 2", dst. yang belum terpakai di room
+        if (string.IsNullOrWhiteSpace(playerNameInput.text))
+        {
+            PhotonNetwork.NickName = GetAvailablePlayerName();
+        }
+
         ShowOnlyPanel(roomPvpPanel);
         SyncMapIndexFromRoom();
         UpdateMarbleDisplay();
@@ -398,6 +423,31 @@ public class MainMenuManager : MonoBehaviourPunCallbacks
             PhotonNetwork.CurrentRoom.MaxPlayers = (byte)currentMaxPlayers;
             PhotonNetwork.CurrentRoom.SetCustomProperties(new Hashtable { { PREF_MAP_INDEX, currentMapIndex } });
         }
+    }
+
+    private string GetAvailablePlayerName()
+    {
+        // Kumpulkan semua nama pemain lain yang sudah ada di dalam room
+        HashSet<string> usedNames = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+        if (PhotonNetwork.InRoom)
+        {
+            foreach (Player p in PhotonNetwork.PlayerListOthers)
+            {
+                if (!string.IsNullOrWhiteSpace(p.NickName))
+                {
+                    usedNames.Add(p.NickName.Trim());
+                }
+            }
+        }
+
+        // Cari angka terkecil mulai dari 1 yang belum digunakan ("Player 1", "Player 2", dst.)
+        int number = 1;
+        while (usedNames.Contains("Player " + number))
+        {
+            number++;
+        }
+
+        return "Player " + number;
     }
 
     public override void OnRoomPropertiesUpdate(Hashtable propertiesThatChanged)
