@@ -292,17 +292,28 @@ public class MarbleSkillController : MonoBehaviourPun
             RPC_PlayBulletSFX();
         }
 
+        int ownerID = (marble != null && marble.photonView != null) ? marble.photonView.ViewID : -1;
+
         for (int i = 0; i < 8; i++)
         {
             float angle = i * 45f;
             Quaternion rot = Quaternion.Euler(0f, angle, 0f);
             Vector3 dir = rot * Vector3.forward;
-            Vector3 spawnPos = transform.position + dir * 0.9f;
+            Vector3 spawnPos = transform.position + dir * 1.1f; // Perlebar sedikit jarak spawn agar tidak menyentuh collider pemilik
 
-            GameObject bulletObj = InstantiateNetworkOrLocal(bulletPrefab, spawnPos, rot);
-            if (bulletObj != null && bulletObj.TryGetComponent(out SkillBullet bullet))
+            if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
             {
-                bullet.Initialize(marble, dir);
+                // Kirim ownerID dan arah langsung lewat InstantiationData (anti race-condition & tanpa AllBuffered)
+                object[] customData = new object[] { ownerID, dir };
+                PhotonNetwork.Instantiate(bulletPrefab.name, spawnPos, rot, 0, customData);
+            }
+            else
+            {
+                GameObject bulletObj = InstantiateNetworkOrLocal(bulletPrefab, spawnPos, rot);
+                if (bulletObj != null && bulletObj.TryGetComponent(out SkillBullet bullet))
+                {
+                    bullet.Initialize(marble, dir);
+                }
             }
         }
     }
