@@ -106,6 +106,8 @@ public class PlayerMarbleController : MonoBehaviourPun
 
     private void Update()
     {
+        if (HasFinished) return;
+
         RotateVisualBall();
 
         if (!IsLocalControlled) return;
@@ -118,7 +120,7 @@ public class PlayerMarbleController : MonoBehaviourPun
 
     private void FixedUpdate()
     {
-        if (IsFrozen) return;
+        if (HasFinished || IsFrozen) return;
         if (!IsLocalControlled) return;
 
         Vector3 finalMoveDirection;
@@ -149,7 +151,7 @@ public class PlayerMarbleController : MonoBehaviourPun
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (!IsLocalControlled) return;
+        if (HasFinished || !IsLocalControlled) return;
 
         if (collision.gameObject.CompareTag("Spike"))
         {
@@ -198,7 +200,7 @@ public class PlayerMarbleController : MonoBehaviourPun
 
     public void ActivateSpeedBoost(float multiplier, float duration, Vector3 boostDirection)
     {
-        if (!IsLocalControlled || IsFrozen) return;
+        if (HasFinished || !IsLocalControlled || IsFrozen) return;
 
         if (boostCoroutine != null)
         {
@@ -239,7 +241,7 @@ public class PlayerMarbleController : MonoBehaviourPun
     [PunRPC]
     public void RPC_ApplyFreezeDuration(float duration)
     {
-        if (!IsLocalControlled || IsProtected) return;
+        if (HasFinished || !IsLocalControlled || IsProtected) return;
 
         if (freezeCoroutine != null) StopCoroutine(freezeCoroutine);
         freezeCoroutine = StartCoroutine(FreezeSelfRoutine(duration));
@@ -266,7 +268,7 @@ public class PlayerMarbleController : MonoBehaviourPun
     [PunRPC]
     public void RPC_ApplyExternalKnockback(Vector3 force)
     {
-        if (!IsLocalControlled || IsProtected) return;
+        if (HasFinished || !IsLocalControlled || IsProtected) return;
         ApplyExternalKnockback(force);
     }
 
@@ -305,12 +307,14 @@ public class PlayerMarbleController : MonoBehaviourPun
     [PunRPC]
     public void RPC_Respawn()
     {
-        if (!IsLocalControlled || IsProtected) return;
+        if (HasFinished || !IsLocalControlled || IsProtected) return;
         Respawn();
     }
 
     public void Respawn()
     {
+        if (HasFinished) return;
+
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
         transform.position = currentRespawnPosition;
@@ -321,7 +325,8 @@ public class PlayerMarbleController : MonoBehaviourPun
     public void MarkAsFinished()
     {
         if (HasFinished) return;
-        HasFinished = true;
+
+        HideAndDisableMarble();
 
         if (PhotonNetwork.IsConnected && PhotonNetwork.InRoom && photonView != null && photonView.IsMine)
         {
@@ -332,23 +337,73 @@ public class PlayerMarbleController : MonoBehaviourPun
     [PunRPC]
     private void RPC_SyncFinished()
     {
+        HideAndDisableMarble();
+    }
+
+    private void HideAndDisableMarble()
+    {
+        if (HasFinished) return;
         HasFinished = true;
+        IsProtected = true;
+
+        // 1. Keluarkan dari daftar target aktif (agar tidak terkena skill Freeze, Missile, dll.)
+        ActiveMarbles.Remove(this);
+
+        // 2. Hentikan semua coroutine efek yang sedang berjalan
+        StopAllCoroutines();
+        IsFrozen = false;
+        speedMultiplier = 1f;
+        moveDir = Vector2.zero;
+        jumpRequested = false;
+
+        // 3. Hentikan total pergerakan fisika & nonaktifkan input
+        if (rb != null)
+        {
+            if (!rb.isKinematic)
+            {
+                rb.linearVelocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+            }
+            rb.isKinematic = true;
+        }
+
+        if (TryGetComponent(out PlayerInput playerInput))
+        {
+            playerInput.enabled = false;
+        }
+
+        // 4. Matikan semua Collider agar tidak bisa ditabrak kelereng lain, peluru, atau bom
+        foreach (Collider col in GetComponentsInChildren<Collider>(true))
+        {
+            col.enabled = false;
+        }
+
+        // 5. Sembunyikan seluruh visual mesh, efek trail, dan UI di atas kepala kelereng
+        foreach (Renderer rend in GetComponentsInChildren<Renderer>(true))
+        {
+            rend.enabled = false;
+        }
+
+        foreach (Canvas canvas in GetComponentsInChildren<Canvas>(true))
+        {
+            canvas.gameObject.SetActive(false);
+        }
     }
 
     // --- INPUT SYSTEM METHODS ---
 
     public void OnMove(InputValue value)
     {
-        if (IsLocalControlled) moveDir = value.Get<Vector2>();
+        if (!HasFinished && IsLocalControlled) moveDir = value.Get<Vector2>();
     }
 
     public void OnJump(InputValue value)
     {
-        if (IsLocalControlled && value.isPressed) jumpRequested = true;
+        if (!HasFinished && IsLocalControlled && value.isPressed) jumpRequested = true;
     }
 
     public void OnLook(InputValue value)
     {
-        if (IsLocalControlled) lookInput = value.Get<Vector2>();
+        if (!HasFinished && IsLocalControlled) lookInput = value.Get<Vector2>();
     }
 }

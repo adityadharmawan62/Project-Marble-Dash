@@ -6072,16 +6072,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b119fc1b486605d42b0319e5f0afe6a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GamepadVirtualKeyboard
-  targetInputField: {fileID: 1209867654}
-  virtualKeyboardPanel: {fileID: 0}
-  keysContainer: {fileID: 0}
-  keyButtonPrefab: {fileID: 8775774162631157001, guid: 2296a8ca95ed1be4faca1665a989561b, type: 3}
-  spaceBtn: {fileID: 0}
-  backspaceBtn: {fileID: 0}
-  doneBtn: {fileID: 0}
-  characters: QWERTYUIOPASDFGHJKLZXCVBNM1234567890
-  firstGeneratedButton: {fileID: 0}
-  isInitialized: 0
 --- !u!95 &1209867658
 Animator:
   serializedVersion: 7
@@ -10695,7 +10685,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e14efe29d2885c46a2d5a9798a8c7aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PanelFocus
-  firstSelectedInPanel: {fileID: 1265761000}
+  firstSelectedInPanel: {fileID: 2050892909}
 --- !u!1 &2118678624
 GameObject:
   m_ObjectHideFlags: 0
