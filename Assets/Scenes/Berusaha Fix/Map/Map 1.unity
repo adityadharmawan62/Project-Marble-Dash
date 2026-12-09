@@ -1774,40 +1774,8 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
-      propertyPath: maxSpeed
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
       propertyPath: minSpeed
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
-      propertyPath: goalpos.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
-      propertyPath: goalpos.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
-      propertyPath: jumlahIkan
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
-      propertyPath: Swimlimit.x
-      value: 200
-      objectReference: {fileID: 0}
-    - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
-      propertyPath: Swimlimit.z
-      value: 200
-      objectReference: {fileID: 0}
-    - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
-      propertyPath: NeighDistance
-      value: 50
-      objectReference: {fileID: 0}
-    - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
-      propertyPath: RotationSpeed
-      value: 2
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 4730483657269459191, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7244,7 +7212,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
       propertyPath: minSpeed
-      value: 0.5
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 3020935771253408714, guid: ad942451d49cce74ebed78d5ec26f2cb, type: 3}
       propertyPath: goalpos.y

@@ -45,11 +45,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlockManager
   prefabIkan: {fileID: 3910607806527004393, guid: 0a5f150852439d544b6c3f88189d0b2c, type: 3}
-  jumlahIkan: 200
+  jumlahIkan: 100
   allFish: []
-  Swimlimit: {x: 100, y: 0, z: 100}
-  minSpeed: 1
-  maxSpeed: 10
+  Swimlimit: {x: 200, y: 0, z: 200}
+  minSpeed: 0.5
+  maxSpeed: 1
   NeighDistance: 50
   RotationSpeed: 2
-  goalpos: {x: 0, y: -5, z: -30}
+  goalpos: {x: 0, y: 0, z: 0}

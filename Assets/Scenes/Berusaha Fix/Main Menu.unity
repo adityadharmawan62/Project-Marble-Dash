@@ -1061,8 +1061,6 @@ GameObject:
   - component: {fileID: 218951049}
   - component: {fileID: 218951048}
   - component: {fileID: 218951052}
-  - component: {fileID: 218951051}
-  - component: {fileID: 218951053}
   m_Layer: 5
   m_Name: ExitBtn
   m_TagString: Untagged
@@ -1106,7 +1104,7 @@ MonoBehaviour:
     m_Mode: 4
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 1369984797}
-    m_SelectOnDown: {fileID: 1209867654}
+    m_SelectOnDown: {fileID: 1133065722}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -1172,28 +1170,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 218951046}
   m_CullTransparentMesh: 1
---- !u!95 &218951051
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 218951046}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 017ac7f657c84ae4d8f961b2797152e0, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &218951052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1201,7 +1177,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 218951046}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
   m_Name: 
@@ -1211,7 +1187,7 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 218951053}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: PlayButtonAnimSelect, Assembly-CSharp
           m_MethodName: Play
           m_Mode: 1
@@ -1223,18 +1199,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!114 &218951053
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 218951046}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53ae685a7fd53f94ca5762e0ed365769, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayButtonAnimSelect
 --- !u!1 &221831750
 GameObject:
   m_ObjectHideFlags: 0
@@ -1443,8 +1407,6 @@ GameObject:
   - component: {fileID: 283927980}
   - component: {fileID: 283927979}
   - component: {fileID: 283927984}
-  - component: {fileID: 283927983}
-  - component: {fileID: 283927982}
   m_Layer: 5
   m_Name: CloseBtn
   m_TagString: Untagged
@@ -1566,40 +1528,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 283927977}
   m_CullTransparentMesh: 1
---- !u!114 &283927982
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 283927977}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53ae685a7fd53f94ca5762e0ed365769, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonScaleEffect
---- !u!95 &283927983
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 283927977}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 017ac7f657c84ae4d8f961b2797152e0, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &283927984
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1607,7 +1535,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 283927977}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
   m_Name: 
@@ -1617,7 +1545,7 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 283927982}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: PlayButtonAnimSelect, Assembly-CSharp
           m_MethodName: Play
           m_Mode: 1
@@ -2384,9 +2312,7 @@ GameObject:
   - component: {fileID: 499340966}
   - component: {fileID: 499340965}
   - component: {fileID: 499340964}
-  - component: {fileID: 499340969}
   - component: {fileID: 499340968}
-  - component: {fileID: 499340967}
   m_Layer: 5
   m_Name: YesBtn
   m_TagString: Untagged
@@ -2496,18 +2422,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 499340962}
   m_CullTransparentMesh: 1
---- !u!114 &499340967
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 499340962}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53ae685a7fd53f94ca5762e0ed365769, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonScaleEffect
 --- !u!114 &499340968
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2515,7 +2429,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 499340962}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
   m_Name: 
@@ -2525,7 +2439,7 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 499340967}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: PlayButtonAnimSelect, Assembly-CSharp
           m_MethodName: Play
           m_Mode: 1
@@ -2537,28 +2451,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!95 &499340969
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 499340962}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 017ac7f657c84ae4d8f961b2797152e0, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &507599415
 GameObject:
   m_ObjectHideFlags: 0
@@ -5464,8 +5356,6 @@ GameObject:
   - component: {fileID: 1133065723}
   - component: {fileID: 1133065722}
   - component: {fileID: 1133065727}
-  - component: {fileID: 1133065726}
-  - component: {fileID: 1133065728}
   m_Layer: 5
   m_Name: CreateRoomBtn
   m_TagString: Untagged
@@ -5508,7 +5398,7 @@ MonoBehaviour:
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 1209867654}
+    m_SelectOnUp: {fileID: 218951048}
     m_SelectOnDown: {fileID: 2084759237}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
@@ -5575,28 +5465,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1133065720}
   m_CullTransparentMesh: 1
---- !u!95 &1133065726
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1133065720}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 017ac7f657c84ae4d8f961b2797152e0, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1133065727
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5604,7 +5472,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1133065720}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
   m_Name: 
@@ -5614,7 +5482,7 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1133065728}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: PlayButtonAnimSelect, Assembly-CSharp
           m_MethodName: Play
           m_Mode: 1
@@ -5626,18 +5494,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!114 &1133065728
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1133065720}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53ae685a7fd53f94ca5762e0ed365769, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayButtonAnimSelect
 --- !u!1 &1142548360
 GameObject:
   m_ObjectHideFlags: 0
@@ -6224,6 +6080,8 @@ MonoBehaviour:
   backspaceBtn: {fileID: 0}
   doneBtn: {fileID: 0}
   characters: QWERTYUIOPASDFGHJKLZXCVBNM1234567890
+  firstGeneratedButton: {fileID: 0}
+  isInitialized: 0
 --- !u!95 &1209867658
 Animator:
   serializedVersion: 7
@@ -6385,9 +6243,7 @@ GameObject:
   - component: {fileID: 1262501726}
   - component: {fileID: 1262501725}
   - component: {fileID: 1262501724}
-  - component: {fileID: 1262501729}
   - component: {fileID: 1262501728}
-  - component: {fileID: 1262501727}
   m_Layer: 5
   m_Name: CloseBtn
   m_TagString: Untagged
@@ -6509,18 +6365,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1262501722}
   m_CullTransparentMesh: 1
---- !u!114 &1262501727
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1262501722}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53ae685a7fd53f94ca5762e0ed365769, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonScaleEffect
 --- !u!114 &1262501728
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6538,7 +6382,7 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1262501727}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: PlayButtonAnimSelect, Assembly-CSharp
           m_MethodName: Play
           m_Mode: 1
@@ -6550,28 +6394,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!95 &1262501729
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1262501722}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 017ac7f657c84ae4d8f961b2797152e0, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1265761000
 GameObject:
   m_ObjectHideFlags: 0
@@ -6584,9 +6406,7 @@ GameObject:
   - component: {fileID: 1265761004}
   - component: {fileID: 1265761003}
   - component: {fileID: 1265761002}
-  - component: {fileID: 1265761007}
   - component: {fileID: 1265761006}
-  - component: {fileID: 1265761005}
   m_Layer: 5
   m_Name: StartBtn
   m_TagString: Untagged
@@ -6696,18 +6516,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1265761000}
   m_CullTransparentMesh: 1
---- !u!114 &1265761005
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1265761000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53ae685a7fd53f94ca5762e0ed365769, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayButtonAnimSelect
 --- !u!114 &1265761006
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6715,7 +6523,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1265761000}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
   m_Name: 
@@ -6725,7 +6533,7 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1265761005}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: PlayButtonAnimSelect, Assembly-CSharp
           m_MethodName: Play
           m_Mode: 1
@@ -6737,28 +6545,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!95 &1265761007
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1265761000}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 017ac7f657c84ae4d8f961b2797152e0, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1269242523
 GameObject:
   m_ObjectHideFlags: 0
@@ -7674,8 +7460,6 @@ GameObject:
   - component: {fileID: 1369984798}
   - component: {fileID: 1369984797}
   - component: {fileID: 1369984801}
-  - component: {fileID: 1369984800}
-  - component: {fileID: 1369984802}
   m_Layer: 5
   m_Name: CreditBtn
   m_TagString: Untagged
@@ -7785,28 +7569,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1369984795}
   m_CullTransparentMesh: 1
---- !u!95 &1369984800
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1369984795}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 017ac7f657c84ae4d8f961b2797152e0, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1369984801
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7814,7 +7576,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1369984795}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
   m_Name: 
@@ -7824,7 +7586,7 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1369984802}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: PlayButtonAnimSelect, Assembly-CSharp
           m_MethodName: Play
           m_Mode: 1
@@ -7836,18 +7598,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!114 &1369984802
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1369984795}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53ae685a7fd53f94ca5762e0ed365769, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayButtonAnimSelect
 --- !u!1 &1372932863
 GameObject:
   m_ObjectHideFlags: 0
@@ -10021,9 +9771,7 @@ GameObject:
   - component: {fileID: 1946541983}
   - component: {fileID: 1946541982}
   - component: {fileID: 1946541981}
-  - component: {fileID: 1946541986}
   - component: {fileID: 1946541985}
-  - component: {fileID: 1946541984}
   m_Layer: 5
   m_Name: NoBtn
   m_TagString: Untagged
@@ -10133,18 +9881,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1946541979}
   m_CullTransparentMesh: 1
---- !u!114 &1946541984
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1946541979}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53ae685a7fd53f94ca5762e0ed365769, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonScaleEffect
 --- !u!114 &1946541985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10152,7 +9888,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1946541979}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
   m_Name: 
@@ -10162,7 +9898,7 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1946541984}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: PlayButtonAnimSelect, Assembly-CSharp
           m_MethodName: Play
           m_Mode: 1
@@ -10174,28 +9910,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!95 &1946541986
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1946541979}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 017ac7f657c84ae4d8f961b2797152e0, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1954831150
 GameObject:
   m_ObjectHideFlags: 0
@@ -10495,9 +10209,7 @@ GameObject:
   - component: {fileID: 2050892913}
   - component: {fileID: 2050892912}
   - component: {fileID: 2050892911}
-  - component: {fileID: 2050892916}
   - component: {fileID: 2050892915}
-  - component: {fileID: 2050892914}
   m_Layer: 5
   m_Name: ExitRoomBtn
   m_TagString: Untagged
@@ -10607,18 +10319,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2050892909}
   m_CullTransparentMesh: 1
---- !u!114 &2050892914
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2050892909}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53ae685a7fd53f94ca5762e0ed365769, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayButtonAnimSelect
 --- !u!114 &2050892915
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10626,7 +10326,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2050892909}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
   m_Name: 
@@ -10636,7 +10336,7 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 2050892914}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: PlayButtonAnimSelect, Assembly-CSharp
           m_MethodName: Play
           m_Mode: 1
@@ -10648,28 +10348,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!95 &2050892916
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2050892909}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 017ac7f657c84ae4d8f961b2797152e0, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2071240751
 GameObject:
   m_ObjectHideFlags: 0
@@ -10821,8 +10499,6 @@ GameObject:
   - component: {fileID: 2084759238}
   - component: {fileID: 2084759237}
   - component: {fileID: 2084759241}
-  - component: {fileID: 2084759240}
-  - component: {fileID: 2084759242}
   m_Layer: 5
   m_Name: JoinRoomBtn
   m_TagString: Untagged
@@ -10932,28 +10608,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2084759235}
   m_CullTransparentMesh: 1
---- !u!95 &2084759240
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2084759235}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 017ac7f657c84ae4d8f961b2797152e0, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &2084759241
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10961,7 +10615,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2084759235}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
   m_Name: 
@@ -10971,7 +10625,7 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 2084759242}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: PlayButtonAnimSelect, Assembly-CSharp
           m_MethodName: Play
           m_Mode: 1
@@ -10983,18 +10637,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!114 &2084759242
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2084759235}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53ae685a7fd53f94ca5762e0ed365769, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayButtonAnimSelect
 --- !u!1 &2094274592
 GameObject:
   m_ObjectHideFlags: 0
@@ -11067,8 +10709,6 @@ GameObject:
   - component: {fileID: 2118678627}
   - component: {fileID: 2118678626}
   - component: {fileID: 2118678630}
-  - component: {fileID: 2118678629}
-  - component: {fileID: 2118678631}
   m_Layer: 5
   m_Name: OptionBtn
   m_TagString: Untagged
@@ -11178,28 +10818,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2118678624}
   m_CullTransparentMesh: 1
---- !u!95 &2118678629
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2118678624}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 017ac7f657c84ae4d8f961b2797152e0, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &2118678630
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11207,7 +10825,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2118678624}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
   m_Name: 
@@ -11217,7 +10835,7 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 2118678631}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: PlayButtonAnimSelect, Assembly-CSharp
           m_MethodName: Play
           m_Mode: 1
@@ -11229,18 +10847,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!114 &2118678631
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2118678624}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53ae685a7fd53f94ca5762e0ed365769, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayButtonAnimSelect
 --- !u!1 &2126498103
 GameObject:
   m_ObjectHideFlags: 0
