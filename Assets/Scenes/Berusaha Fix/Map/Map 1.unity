@@ -7834,7 +7834,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.16862746, g: 1, b: 0, a: 1}
+    m_SelectedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -26097,7 +26097,6 @@ GameObject:
   - component: {fileID: 2196468591043301522}
   - component: {fileID: 2773484129472955256}
   - component: {fileID: 1358888978817331494}
-  - component: {fileID: 6831716420821079900}
   m_Layer: 5
   m_Name: WinLoseLevelPanel
   m_TagString: Untagged
@@ -26105,19 +26104,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
---- !u!114 &6831716420821079900
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6831716420821079899}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e14efe29d2885c46a2d5a9798a8c7aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PanelFocus
-  firstSelectedInPanel: {fileID: 7677711168632071114}
 --- !u!33 &6837217120134273737
 MeshFilter:
   m_ObjectHideFlags: 0
