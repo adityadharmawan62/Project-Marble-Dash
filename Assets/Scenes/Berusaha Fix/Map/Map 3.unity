@@ -17600,6 +17600,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   moveOffset: {x: 0, y: -5, z: 0}
   speed: 1
+  timeOffset: 0
 --- !u!4 &769148716
 Transform:
   m_ObjectHideFlags: 0
@@ -22903,6 +22904,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   moveOffset: {x: 0, y: -5, z: 0}
   speed: 1
+  timeOffset: 0
 --- !u!4 &973783012
 Transform:
   m_ObjectHideFlags: 0
@@ -23282,6 +23284,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   moveOffset: {x: 0, y: -5, z: 0}
   speed: 2
+  timeOffset: 0
 --- !u!4 &987507945
 Transform:
   m_ObjectHideFlags: 0
@@ -26571,6 +26574,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   moveOffset: {x: 0, y: -5, z: 0}
   speed: 1
+  timeOffset: 0
 --- !u!4 &1171058291
 Transform:
   m_ObjectHideFlags: 0
@@ -35143,6 +35147,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   moveOffset: {x: 0, y: -5, z: 0}
   speed: 1
+  timeOffset: 0
 --- !u!4 &1568796177
 Transform:
   m_ObjectHideFlags: 0
@@ -35871,6 +35876,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   moveOffset: {x: 0, y: -5, z: 0}
   speed: 2
+  timeOffset: 0
 --- !u!4 &1631455330
 Transform:
   m_ObjectHideFlags: 0
@@ -41665,6 +41671,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   moveOffset: {x: 0, y: -5, z: 0}
   speed: 2
+  timeOffset: 0
 --- !u!1001 &1940867679
 PrefabInstance:
   m_ObjectHideFlags: 0

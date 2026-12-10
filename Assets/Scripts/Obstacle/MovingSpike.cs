@@ -1,5 +1,5 @@
-using System.Collections;
 using UnityEngine;
+using Photon.Pun;
 
 public class MovingSpike : MonoBehaviour
 {
@@ -20,66 +20,72 @@ public class MovingSpike : MonoBehaviour
     public float stayBottomTime = 1.5f;
 
     [Header("Opsi Tambahan")]
-    [Tooltip("Jeda awal sebelum spike mulai bergerak pertama kali")]
+    [Tooltip("Jeda awal/pergeseran fase agar pola spike bisa bergantian")]
     public float initialDelay = 0.0f;
 
     private Vector3 startPos;
     private Vector3 topPos;
 
-    void Start()
+    private void Start()
     {
-        // Menyimpan posisi awal sebagai titik bawah
         startPos = transform.position;
-        // Menghitung posisi puncak berdasarkan jarak yang ditentukan
         topPos = startPos + Vector3.up * moveDistance;
-
-        // Memulai siklus pergerakan
-        StartCoroutine(SpikeRoutine());
     }
 
-    IEnumerator SpikeRoutine()
+    private void Update()
     {
-        // Jeda awal jika diperlukan (berguna untuk membuat pola spike bergantian)
-        if (initialDelay > 0f)
+        // Hitung durasi masing-masing fase
+        double moveUpDuration = (moveUpSpeed > 0f) ? (moveDistance / moveUpSpeed) : 0.0;
+        double moveDownDuration = (moveDownSpeed > 0f) ? (moveDistance / moveDownSpeed) : 0.0;
+        double totalCycle = stayBottomTime + moveUpDuration + stayTopTime + moveDownDuration;
+
+        if (totalCycle <= 0.0) return;
+
+        double currentTime = (PhotonNetwork.IsConnected && PhotonNetwork.InRoom)
+            ? PhotonNetwork.Time
+            : Time.timeAsDouble;
+
+        // Modulo positif agar tetap aman meski currentTime < initialDelay
+        double shiftedTime = currentTime - initialDelay;
+        double cyclePos = ((shiftedTime % totalCycle) + totalCycle) % totalCycle;
+
+        // Fase 1: Diam di bawah
+        if (cyclePos < stayBottomTime)
         {
-            yield return new WaitForSeconds(initialDelay);
+            transform.position = startPos;
+            return;
         }
+        cyclePos -= stayBottomTime;
 
-        while (true)
+        // Fase 2: Bergerak naik
+        if (cyclePos < moveUpDuration)
         {
-            // 1. Diam di posisi bawah
-            yield return new WaitForSeconds(stayBottomTime);
+            float t = (float)(cyclePos / moveUpDuration);
+            transform.position = Vector3.Lerp(startPos, topPos, t);
+            return;
+        }
+        cyclePos -= moveUpDuration;
 
-            // 2. Bergerak naik menuju topPos
-            while (Vector3.Distance(transform.position, topPos) > 0.001f)
-            {
-                transform.position = Vector3.MoveTowards(
-                    transform.position, 
-                    topPos, 
-                    moveUpSpeed * Time.deltaTime
-                );
-                yield return null;
-            }
-            transform.position = topPos; // Memastikan posisi tepat di puncak
+        // Fase 3: Diam di puncak
+        if (cyclePos < stayTopTime)
+        {
+            transform.position = topPos;
+            return;
+        }
+        cyclePos -= stayTopTime;
 
-            // 3. Diam di posisi atas
-            yield return new WaitForSeconds(stayTopTime);
-
-            // 4. Bergerak turun kembali ke startPos
-            while (Vector3.Distance(transform.position, startPos) > 0.001f)
-            {
-                transform.position = Vector3.MoveTowards(
-                    transform.position, 
-                    startPos, 
-                    moveDownSpeed * Time.deltaTime
-                );
-                yield return null;
-            }
-            transform.position = startPos; // Memastikan posisi tepat di bawah
+        // Fase 4: Bergerak turun
+        if (moveDownDuration > 0.0)
+        {
+            float t = (float)(cyclePos / moveDownDuration);
+            transform.position = Vector3.Lerp(topPos, startPos, t);
+        }
+        else
+        {
+            transform.position = startPos;
         }
     }
 
-    // Menggambar garis bantu di Scene View agar mudah melihat batas gerak spike
     private void OnDrawGizmosSelected()
     {
         Vector3 basePosition = Application.isPlaying ? startPos : transform.position;

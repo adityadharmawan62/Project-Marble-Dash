@@ -28740,8 +28740,8 @@ MonoBehaviour:
   moveDistance: 0.6
   moveUpSpeed: 5
   moveDownSpeed: 5
-  stayTopTime: 2.5
-  stayBottomTime: 2.5
+  stayTopTime: 3
+  stayBottomTime: 3
   initialDelay: 0
 --- !u!33 &7960315574050493681
 MeshFilter:
@@ -31019,9 +31019,9 @@ MonoBehaviour:
   moveDistance: 0.6
   moveUpSpeed: 5
   moveDownSpeed: 5
-  stayTopTime: 2.5
-  stayBottomTime: 2.5
-  initialDelay: 2.5
+  stayTopTime: 3
+  stayBottomTime: 3
+  initialDelay: 3
 --- !u!64 &8779931949559304101
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -31059,8 +31059,8 @@ MonoBehaviour:
   moveDistance: 0.6
   moveUpSpeed: 5
   moveDownSpeed: 5
-  stayTopTime: 2.5
-  stayBottomTime: 2.5
+  stayTopTime: 3
+  stayBottomTime: 3
   initialDelay: 0
 --- !u!4 &8784813417363309530
 Transform:
